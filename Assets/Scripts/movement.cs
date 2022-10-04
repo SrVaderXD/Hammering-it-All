@@ -35,6 +35,7 @@ public class movement : MonoBehaviour
         if ((Input.touchCount > 0) && (Input.GetTouch(0).phase == TouchPhase.Began))
         {
             touch = Input.GetTouch(0);
+            detectTouched(touch);
             previousDistanceToTouchPos = 0f;
             currentDistanceToTouchPos = 0f;
             isMoving = true;
@@ -59,5 +60,22 @@ public class movement : MonoBehaviour
         {
             previousDistanceToTouchPos = (touchPosition - transform.position).magnitude;
         }
+    }
+
+    private void detectTouched(Touch touch)
+    {
+        Ray ray = Camera.main.ScreenPointToRay(touch.position);
+        RaycastHit raycastHit;
+        Debug.DrawRay(ray.origin, ray.direction * 100, Color.yellow, 0.2f);
+        if (Physics.Raycast(ray, out raycastHit))
+        {
+            if (raycastHit.collider.CompareTag("TouchableObject"))
+            {
+                Debug.Log("Destination touched!!");
+                //return true;
+            }
+        }
+        //else
+            //return false;
     }
 }
