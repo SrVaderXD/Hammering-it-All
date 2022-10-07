@@ -1,23 +1,47 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Pathfinding;
 
 public class movement : MonoBehaviour
 {
-    [SerializeField] public float speed;
+    [SerializeField] float speed;
+    [SerializeField] float nextWayPointDistance = -3f;
     Rigidbody2D rb;
     Touch touch;
-    Vector3 touchPosition, destination;
-    bool isMoving;
-    float previousDistanceToTouchPos, currentDistanceToTouchPos;
+    detectTouch detectTouch;
+    Transform target;
+    Path path;
+    int currentWayPoint = 0;
+    bool reachedEndOfPath = false;
+    Seeker seeker;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        detectTouch = FindObjectOfType<detectTouch>();
+        seeker = GetComponent<Seeker>();
     }
 
-    void Update()
+    void FollowPath()
     {
-        moveToTouch();
+        if (target != null)
+            seeker.StartPath(rb.position, target.position, OnPathComplete);
+    }
+
+    void OnPathComplete(Path p)
+    {
+        if (!p.error)
+        {
+            path = p;
+            currentWayPoint = 0;
+        }
+    }
+
+    void FixedUpdate()
+    {
+        BeingTouched();
+        AStarMove();
     }
 
     void OnCollisionEnter2D(Collision2D col)
@@ -25,57 +49,43 @@ public class movement : MonoBehaviour
         Debug.Log("Colliding!!");
     }
 
-    private void moveToTouch()
+    void BeingTouched()
     {
-        if (isMoving)
-        {
-            currentDistanceToTouchPos = (touchPosition - transform.position).magnitude;
-        }
-
         if ((Input.touchCount > 0) && (Input.GetTouch(0).phase == TouchPhase.Began))
         {
             touch = Input.GetTouch(0);
-            detectTouched(touch);
-            previousDistanceToTouchPos = 0f;
-            currentDistanceToTouchPos = 0f;
-            isMoving = true;
-            touchPosition = Camera.main.ScreenToWorldPoint(touch.position);
-            touchPosition.z = 0f;
-            destination = (touchPosition - transform.position).normalized;
-            rb.velocity = new Vector2
-            (
-                destination.x * speed,
-                destination.y * speed
-            );
-
-        }
-
-        if (currentDistanceToTouchPos > previousDistanceToTouchPos)
-        {
-            isMoving = false;
-            rb.velocity = Vector2.zero;
-        }
-
-        if (isMoving)
-        {
-            previousDistanceToTouchPos = (touchPosition - transform.position).magnitude;
+            target = detectTouch.DetectTouchedObject(touch);
+            FollowPath();
         }
     }
 
-    private void detectTouched(Touch touch)
+    void AStarMove()
     {
-        Ray ray = Camera.main.ScreenPointToRay(touch.position);
-        RaycastHit raycastHit;
-        Debug.DrawRay(ray.origin, ray.direction * 100, Color.yellow, 0.2f);
-        if (Physics.Raycast(ray, out raycastHit))
+        if (path == null)
+            return;
+
+        if (currentWayPoint >= path.vectorPath.Count)
         {
-            if (raycastHit.collider.CompareTag("TouchableObject"))
-            {
-                Debug.Log("Destination touched!!");
-                //return true;
-            }
+            reachedEndOfPath = true;
+            target = null;
+            return;
         }
-        //else
-            //return false;
+
+        else
+        {
+            reachedEndOfPath = false;
+        }
+
+        Vector2 direction = ((Vector2)path.vectorPath[currentWayPoint] - rb.position).normalized;
+        Vector2 velocity = direction * speed;
+
+        rb.velocity = velocity;
+
+        float distance = Vector2.Distance(rb.position, path.vectorPath[currentWayPoint]);
+
+        if (distance <= nextWayPointDistance)
+        {
+            currentWayPoint++;
+        }
     }
 }
