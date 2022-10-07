@@ -11,6 +11,7 @@ public class movement : MonoBehaviour
     Touch touch;
     detectTouch detectTouch;
     Transform target;
+    Transform currentTarget;
     Path path;
     int currentWayPoint = 0;
     bool reachedEndOfPath = false;
@@ -21,12 +22,6 @@ public class movement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         detectTouch = FindObjectOfType<detectTouch>();
         seeker = GetComponent<Seeker>();
-    }
-
-    void FollowPath()
-    {
-        if (target != null)
-            seeker.StartPath(rb.position, target.position, OnPathComplete);
     }
 
     void OnPathComplete(Path p)
@@ -55,7 +50,12 @@ public class movement : MonoBehaviour
         {
             touch = Input.GetTouch(0);
             target = detectTouch.DetectTouchedObject(touch);
-            FollowPath();
+
+            if (currentTarget == null || currentTarget != target)
+            {
+                currentTarget = target;
+                FollowPath();
+            }
         }
     }
 
@@ -87,5 +87,11 @@ public class movement : MonoBehaviour
         {
             currentWayPoint++;
         }
+    }
+
+    void FollowPath()
+    {
+        if (currentTarget != null)
+            seeker.StartPath(rb.position, currentTarget.position, OnPathComplete);
     }
 }
