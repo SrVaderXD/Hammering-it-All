@@ -6,15 +6,11 @@ using Pathfinding;
 public class movement : MonoBehaviour
 {
     [SerializeField] float speed;
+    [SerializeField] float nextWayPointDistance = -3f;
     Rigidbody2D rb;
     Touch touch;
-    Vector3 touchPosition, destination;
-    bool isMoving;
-    float previousDistanceToTouchPos, currentDistanceToTouchPos;
     detectTouch detectTouch;
-
-    public Transform target;
-    public float nextWayPointDistance = -3f;
+    Transform target;
     Path path;
     int currentWayPoint = 0;
     bool reachedEndOfPath = false;
@@ -25,13 +21,17 @@ public class movement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         detectTouch = FindObjectOfType<detectTouch>();
         seeker = GetComponent<Seeker>();
-
-        seeker.StartPath(rb.position, target.position, OnPathComplete);
     }
 
-    void OnPathComplete(Path p) 
+    void FollowPath()
     {
-        if(!p.error)
+        if (target != null)
+            seeker.StartPath(rb.position, target.position, OnPathComplete);
+    }
+
+    void OnPathComplete(Path p)
+    {
+        if (!p.error)
         {
             path = p;
             currentWayPoint = 0;
@@ -40,7 +40,7 @@ public class movement : MonoBehaviour
 
     void FixedUpdate()
     {
-        //moveToTouch();
+        BeingTouched();
         AStarMove();
     }
 
@@ -49,41 +49,13 @@ public class movement : MonoBehaviour
         Debug.Log("Colliding!!");
     }
 
-    private void moveToTouch()
+    void BeingTouched()
     {
-        if (isMoving)
-        {
-            currentDistanceToTouchPos = (touchPosition - transform.position).magnitude;
-        }
-
         if ((Input.touchCount > 0) && (Input.GetTouch(0).phase == TouchPhase.Began))
         {
             touch = Input.GetTouch(0);
-            if (detectTouch.detectTouched(touch))
-            {
-                previousDistanceToTouchPos = 0f;
-                currentDistanceToTouchPos = 0f;
-                isMoving = true;
-                touchPosition = Camera.main.ScreenToWorldPoint(touch.position);
-                touchPosition.z = 0f;
-                destination = (touchPosition - transform.position).normalized;
-                rb.velocity = new Vector2
-                (
-                    destination.x * speed,
-                    destination.y * speed
-                );
-            }
-        }
-
-        if (currentDistanceToTouchPos > previousDistanceToTouchPos)
-        {
-            isMoving = false;
-            rb.velocity = Vector2.zero;
-        }
-
-        if (isMoving)
-        {
-            previousDistanceToTouchPos = (touchPosition - transform.position).magnitude;
+            target = detectTouch.DetectTouchedObject(touch);
+            FollowPath();
         }
     }
 
@@ -91,10 +63,11 @@ public class movement : MonoBehaviour
     {
         if (path == null)
             return;
-        
+
         if (currentWayPoint >= path.vectorPath.Count)
         {
             reachedEndOfPath = true;
+            target = null;
             return;
         }
 

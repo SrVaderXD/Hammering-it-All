@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class detectTouch : MonoBehaviour
 {
-    public bool detectTouched(Touch touch)
+    public Transform DetectTouchedObject(Touch touch)
     {
         Ray ray = Camera.main.ScreenPointToRay(touch.position);
         RaycastHit raycastHit;
@@ -14,16 +14,16 @@ public class detectTouch : MonoBehaviour
             if (raycastHit.collider.CompareTag("TouchableObjectA"))
             {
                 Debug.Log("Destination A");
-                return true;
+                return GameObject.FindGameObjectsWithTag("TouchableObjectA")[0].transform.Find("Waypoint");
             }
             else if (raycastHit.collider.CompareTag("TouchableObjectB"))
             {
                 Debug.Log("Destination B");
-                return true;
+                return GameObject.FindGameObjectsWithTag("TouchableObjectB")[0].transform.Find("Waypoint");
             }
             else
-                return false;
+                return null;
         }
-        return false;
+        return null;
     }
 }
