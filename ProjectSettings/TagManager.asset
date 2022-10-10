@@ -4,8 +4,14 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - TouchableObjectB
-  - TouchableObjectA
+  - MiscChest
+  - IngotPile
+  - Furnace1
+  - Furnace2
+  - SmithingTable
+  - Anvil
+  - DeliverPoint
+  - Balcony
   layers:
   - Default
   - TransparentFX
