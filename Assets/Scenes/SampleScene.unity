@@ -3023,7 +3023,8 @@ GameObject:
   - component: {fileID: 1127310253}
   - component: {fileID: 1127310255}
   - component: {fileID: 1127310254}
-  m_Layer: 0
+  - component: {fileID: 1127310256}
+  m_Layer: 6
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3596,6 +3597,22 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!19719996 &1127310256
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1127310252}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0.00001
 --- !u!1 &1133985048
 GameObject:
   m_ObjectHideFlags: 0
@@ -3642,7 +3659,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   version: 1
   data:
-    dataString: UEsDBBQAAAgIAACon+tn8tIUVwIAABAFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VEuP2jAQ/ivI51KFsFrY3lpe2wML2rTaCxdjTxILx45sh9eK/96xk5CUqieGb76Z+ebhfBKhbAnMabMygq81B/JtQLxNvgw65yucaaZVIq7Qcj4Ed7kn0cB5p05oxEc+zOoCnBHsu8qkJ0cIVkqk2hQLnsFMW2cRTqm0gC6jnY9WCH0OyBl/hi8+5IJWPPHWFa2XaHBDk4FyYDpqS2xpNatSTNKiBO4ld+Q4btijmqawmYbhhTMtpbCNEuIuZeg0KXMw4FvlgmJjoXr0dYpADiLLnU/cj96kqQXXaDL0MhcGJ1SnJT90PbaC2kMt7Ehl5Qs9PwVNdc71P+7hKLhTo4vXtuwo8iVcLtjhnV4Yta431j4875SPwnhOVB7oXsJHDupNr4yuFEenM5UPrSzE8+7vvbNZDuzQ4bXUB7Aq/78c38MtNH+eSVHswyCfaiCROsw7rB4MbuYnCg6HYZsUiHoVvy38oln/ghrHUhjr0NV0qby8va6Mp5IlGn7wrHIzbRQEtNFcgqLSXbaYxT0u8MHXq/rgWVL/VJraja99AQ8hAe74UfTg2urTfVc216c12HxTOSkUdKK94w3HNNNK1ffVH0kbllQmpawXllWC/31ZJJoC5/vxGJ7TKYtjOmRsMp7y/WRMo/2E05iE0xMK+6RyWwttxoNLU11yhWfWfkEGK0PLcOvc0NNKXAvdG7lQqU6YAVCbOsNdOBgsgo+SL7jAASXgnFBh3eRzR6RmB+C7e6Jd6HRxdob2wVIctfPAjszCF2NHPHy/5K2Bo4CTr92G3cjtD1BLAwQUAAAICAAAqJ/rv2Pm2W0AAAB4AAAACQAkAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAatWKkstKs7Mz1OyUjDRM9IzNNdRUEovSizIKAaKGII4pZkpIHa0koFFakpKkrFxqlmaRbKRUaJucrK5sUVKkrlxokGSeUqikVIsUH1JZUGqX2JuKkRPQGJJRlpmXkpmXrqee1FmijvIaKXYWgBQSwECLQAUAAAICAAAqJ/rZ/LSFFcCAAAQBQAACwAkAAAAAAAAAAAAAAAAAAAAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwECLQAUAAAICAAAqJ/rv2Pm2W0AAAB4AAAACQAkAAAAAAAAAAAAAACkAgAAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsFBgAAAAACAAIAuAAAAFwDAAAAAA==
+    dataString: UEsDBBQAAAgIAACon+u4/ko6WwIAABIFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VEuP2jAQ/ivI51KFsFrY3trw2B5Y0NJqL7kYe0IsHDuyHV4r/nvHTkJSqp4Yvvlm5puH80mEsiUwp83SCL7SHMi3AfE2+TLonK9wpnuttuIKLedDcJd7Eg2cd+qERnzkw6wuwBnBvqu99OQIwUqJTJtizveQaOsswhmVFtBltPPRCqHPATnjz/DFh1zQiifeuqL1Eg1uaDJQDkxHbYktrWZViklalMC95I4cxw17VNMUNtMwvHCmpRS2UULcpQydbsscDPhWuaDYWKgefZ0ikIPY584n7kevs8yCazQZepkJgxOq05Ifuh5bQe2hFnaksvKFnp+Cpjrn6h/3cBTcmdHFa1t2FPkSLhfs8E4vjFrXG2sfnnXKR2E8JyoPdCfhIwf1ppdGV4qj05nKh1YW4ln3995ZkgM7dHgt9QGsyv8vx/dwC82fEymKXRjkUw1spQ7zDqsHg5v5iYLDYdgmBaJexW8Lv+i+f0GNYyGMdehqulRe3k5XxlPJAg0/eFa5RBsFAW00l6CodJcNZnGPC3zw9ao+eBbUP5WmduNrX8BDSIA7fhQ9uDb6dN+VzfVpBTZfV04KBZ1o73jDMSVaqfq++iNpw7aVySjrhe0rwf++LBJNgfPdeAzP2ZTFMR0yNhlP+W4yptFuwmlMwukJhX1SuamFBuGI4tZUl13hnbWfkMHS0DIcOzf0tBTXQvdmLlSmt8wAqHWd4a4cDFbBV8nnXOCEtuCcUGHf5DMlUrMD8PSeKA2tzs/O0LTLkpJSHLXzSEqS8M1IiYfvt7wxcBRw8sXbZDdy+wNQSwMEFAAACAgAAKif679j5tltAAAAeAAAAAkAJABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGrVipLLSrOzM9TslIw0TPSMzTXUVBKL0osyCgGihiCOKWZKSB2tJKBRWpKSpKxcapZmkWykVGibnKyubFFSpK5caJBknlKopFSLFB9SWVBql9ibipET0BiSUZaZl5KZl66nntRZoo7yGil2FoAUEsBAi0AFAAACAgAAKif67j+SjpbAgAAEgUAAAsAJAAAAAAAAAAAAAAAAAAAAGdyYXBoMC5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsBAi0AFAAACAgAAKif679j5tltAAAAeAAAAAkAJAAAAAAAAAAAAAAAqAIAAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLBQYAAAAAAgACALgAAABgAwAAAAA=
     upgradeData: 
     file_cachedStartup: {fileID: 0}
     data_cachedStartup: 
@@ -3851,17 +3868,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 934007761}
     m_Modifications:
+    - target: {fileID: 1619274393026764579, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.036
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619274393026764579, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.635
+      objectReference: {fileID: 0}
     - target: {fileID: 1619274393660020824, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
       propertyPath: m_RootOrder
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1619274393660020824, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619274393660020824, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619274393660020824, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.4
+      value: -7.305
       objectReference: {fileID: 0}
     - target: {fileID: 1619274393660020824, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.35
+      value: -4.171
       objectReference: {fileID: 0}
     - target: {fileID: 1619274393660020824, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3895,6 +3928,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3667569382512837332, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
+      propertyPath: m_Size.y
+      value: 2.0864174
+      objectReference: {fileID: 0}
+    - target: {fileID: 3667569382512837332, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.4052452
+      objectReference: {fileID: 0}
     - target: {fileID: 8576471743779738610, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
       propertyPath: m_Name
       value: SmithingTable
@@ -3914,11 +3955,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3493561900397772381, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.57
+      value: 5.77
       objectReference: {fileID: 0}
     - target: {fileID: 3493561900397772381, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.21
+      value: -2.57
       objectReference: {fileID: 0}
     - target: {fileID: 3493561900397772381, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
       propertyPath: m_LocalPosition.z
