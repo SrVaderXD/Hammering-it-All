@@ -2,16 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MaterialItem : MonoBehaviour
+public class MaterialItemOutdated : MonoBehaviour
 {
-    [SerializeField] string name;
+    /*[SerializeField] string name;
     [SerializeField] string type;
     [SerializeField] Sprite itemSprite;
     [SerializeField] float cost;
     [SerializeField] float harndness;
     [SerializeField] bool isMelted;
     [SerializeField] MaterialItemData materialItemData;
-    
+
     void Start() {
         name = materialItemData.name;
         type = materialItemData.type;
@@ -20,4 +20,5 @@ public class MaterialItem : MonoBehaviour
         harndness = materialItemData.harndness;
         isMelted = materialItemData.isMelted;
     }
+    */
 }

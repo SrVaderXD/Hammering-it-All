@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e33c3de697c414fa9d81361378e162, type: 3}
   m_Name: Iron
   m_EditorClassIdentifier: 
-  name: 
-  type: 
-  cost: 0
-  harndness: 0
+  name: Iron
+  type: ingot
+  itemSprite: {fileID: 21300000, guid: 2aef61bd56a9a4ee693621710a1d3096, type: 3}
+  cost: 2
+  harndness: 2
   isMelted: 0
