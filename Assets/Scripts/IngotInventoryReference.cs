@@ -7,9 +7,9 @@ public class IngotInventoryReference : MonoBehaviour
 {
     public Image Icon;
     public Text CountText;
-    public Item _Item {get; private set;}
+    public ItemSO _Item {get; private set;}
 
-    public void SetValues(Item item)
+    public void SetValues(ItemSO item)
     {
         _Item = item;
         Icon.sprite = item.itemSprite;

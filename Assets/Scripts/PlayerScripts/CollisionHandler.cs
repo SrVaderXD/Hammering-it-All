@@ -35,7 +35,7 @@ public class CollisionHandler : MonoBehaviour
         else if (col.gameObject.CompareTag("IngotPile"))
         {
             Debug.Log("Open IngotPile Menu");
-            //playerInventory.PickItem();
+            playerInventory.PickItem();
         }
     }
 }

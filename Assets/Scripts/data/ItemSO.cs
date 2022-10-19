@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Items/IngotItem")]
-public class Item : ScriptableObject 
+public class ItemSO : ScriptableObject 
 {
-    public string name;
+    public string itemName;
     public string type;
     public Sprite itemSprite;
     public float cost;

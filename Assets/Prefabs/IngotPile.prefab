@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6210739362035056013}
   - component: {fileID: 5375625065115179970}
   - component: {fileID: 4309977995287659459}
+  - component: {fileID: 1709266640}
   m_Layer: 6
   m_Name: IngotPile
   m_TagString: IngotPile
@@ -100,6 +101,20 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 4.075533, y: 1.8921388, z: 0.20000003}
   m_Center: {x: 0.26998812, y: -0.44606975, z: 0.000000006652304}
+--- !u!114 &1709266640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4837282970109825143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e23a8c179885a4707b2f51c24cd11c32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ingots:
+  - {fileID: 11400000, guid: 6bb0808bf586b488ba1fc479d1c76438, type: 2}
 --- !u!1 &6210739361867468513
 GameObject:
   m_ObjectHideFlags: 0
