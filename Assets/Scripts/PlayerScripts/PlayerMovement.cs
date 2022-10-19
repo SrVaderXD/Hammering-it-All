@@ -9,7 +9,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float nextWayPointDistance = -3f;
     Rigidbody2D rb;
     Touch touch;
-    detectTouch detectTouch;
+    DetectTouch detectTouch;
     Transform target;
     Transform currentTarget;
     Path path;
@@ -20,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        detectTouch = FindObjectOfType<detectTouch>();
+        detectTouch = FindObjectOfType<DetectTouch>();
         seeker = GetComponent<Seeker>();
     }
 
