@@ -5,14 +5,14 @@ using UnityEngine;
 public class Item : MonoBehaviour
 {
     SpriteRenderer spriteRenderer;
-    public string itemName;
-    public string type;
-    public Sprite itemSprite;
-    public float cost;
-    public float profit;
-    public int hardness;
-    public bool isMelted;
-    public float quality;
+    [SerializeField] string itemName;
+    [SerializeField] string type;
+    [SerializeField] Sprite itemSprite;
+    [SerializeField] float cost;
+    [SerializeField] float profit;
+    [SerializeField] int hardness;
+    [SerializeField] bool isMelted;
+    [SerializeField] float quality;
 
     //GETTERS
     public string GetItemName()
