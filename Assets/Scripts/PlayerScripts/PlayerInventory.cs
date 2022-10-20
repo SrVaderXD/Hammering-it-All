@@ -18,7 +18,7 @@ public class PlayerInventory : MonoBehaviour
         if (heldItem == null)
         {
             Instantiate(itemPrefab, transform);
-            heldItem = itemPrefab.GetComponent<Item>();
+            heldItem = this.GetComponentInChildren<Item>();
             heldItem.SetItemName(ingotPileInventory.ingots[0].itemName);
             heldItem.SetItemType(ingotPileInventory.ingots[0].type);
             heldItem.SetItemSprite(ingotPileInventory.ingots[0].itemSprite);
