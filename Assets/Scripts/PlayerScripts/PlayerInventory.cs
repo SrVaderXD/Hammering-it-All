@@ -30,4 +30,9 @@ public class PlayerInventory : MonoBehaviour
             heldItem.ChangeSprite();
         }
     }
+
+    public void DestroyChildren()
+    {
+        Destroy(transform.GetChild(0).gameObject);
+    }
 }

@@ -42,6 +42,8 @@ GameObject:
   - component: {fileID: 1191768824842134623}
   - component: {fileID: 8239634449011581666}
   - component: {fileID: 82804823683273690}
+  - component: {fileID: 1730784251718696136}
+  - component: {fileID: -6460395298996174113}
   m_Layer: 6
   m_Name: Furnace2
   m_TagString: Furnace2
@@ -131,6 +133,31 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1.8568313, y: 1.1995072, z: 0.20000002}
   m_Center: {x: -0.01862657, y: -0.36591554, z: 0}
+--- !u!114 &1730784251718696136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2662507107308041033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2f303e1089e94714ba38efeb17689e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-6460395298996174113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2662507107308041033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aa952d948a794e81a4396d8ecb956f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isBroken: 1
 --- !u!1 &6901967225692545206
 GameObject:
   m_ObjectHideFlags: 0
