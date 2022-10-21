@@ -15,14 +15,14 @@ public class IngotProcessor : MonoBehaviour
     {
         if (playerInventory.heldItem != null && !furnaceState.GetIsBroken())
         {
-            if (playerInventory.heldItem.type == "ingot")
+            if (playerInventory.heldItem.GetItemType() == "ingot")
             {
                 Debug.Log("Ingot Placed in the furnace.");
                 playerInventory.heldItem = null;
                 playerInventory.DestroyChildren();
             }
 
-            else if (playerInventory.heldItem.type == "misc")
+            else if (playerInventory.heldItem.GetItemType() == "misc")
             {
                 Debug.Log("Lost money ;D");
             }

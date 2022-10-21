@@ -13,11 +13,4 @@ public class ItemSO : ScriptableObject
     public int hardness;
     public bool isMelted;
     public float quality;
-
-    public int Count { get {
-        return 
-            FindObjectOfType<FakeIngotInventory>()._Inventory.FindAll(
-                x => x.name == this.name).Count;
-        }
-    }
 }
