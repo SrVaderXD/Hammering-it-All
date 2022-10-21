@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class detectTouch : MonoBehaviour
+public class DetectTouch : MonoBehaviour
 {
     public Transform DetectTouchedObject(Touch touch)
     {

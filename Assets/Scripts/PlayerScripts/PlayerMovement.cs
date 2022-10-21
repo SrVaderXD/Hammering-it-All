@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using Pathfinding;
 
-public class movement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] float speed;
     [SerializeField] float nextWayPointDistance = -3f;
     Rigidbody2D rb;
     Touch touch;
-    detectTouch detectTouch;
+    DetectTouch detectTouch;
     Transform target;
     Transform currentTarget;
     Path path;
@@ -20,7 +20,7 @@ public class movement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        detectTouch = FindObjectOfType<detectTouch>();
+        detectTouch = FindObjectOfType<DetectTouch>();
         seeker = GetComponent<Seeker>();
     }
 
@@ -37,34 +37,6 @@ public class movement : MonoBehaviour
     {
         BeingTouched();
         AStarMove();
-    }
-
-    void OnCollisionEnter2D(Collision2D col)
-    {
-        if (col.gameObject.CompareTag("Anvil"))
-        {
-            Debug.Log("Open Anvil Menu");
-        }
-        else if (col.gameObject.CompareTag("Furnace1"))
-        {
-            Debug.Log("Open Furnace1 Menu");
-        }
-        else if (col.gameObject.CompareTag("Furnace2"))
-        {
-            Debug.Log("Open Furnace2 Menu");
-        }
-        else if (col.gameObject.CompareTag("SmithingTable"))
-        {
-            Debug.Log("Open SmithingTable Menu");
-        }
-        else if (col.gameObject.CompareTag("MiscChest"))
-        {
-            Debug.Log("Open MiscChest Menu");
-        }
-        else if (col.gameObject.CompareTag("IngotPile"))
-        {
-            Debug.Log("Open IngotPile Menu");
-        }
     }
 
     void BeingTouched()
