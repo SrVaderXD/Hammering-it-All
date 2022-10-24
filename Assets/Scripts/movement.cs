@@ -17,6 +17,9 @@ public class movement : MonoBehaviour
     bool reachedEndOfPath = false;
     Seeker seeker;
 
+    private Inventory inventory;
+    [SerializeField] private UI_Inventory uiInventory;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -59,10 +62,14 @@ public class movement : MonoBehaviour
         }
         else if (col.gameObject.CompareTag("MiscChest"))
         {
+            inventory = new Inventory();
+            uiInventory.SetInventory(inventory, Item.ItemType.Misc, true);
             Debug.Log("Open MiscChest Menu");
         }
         else if (col.gameObject.CompareTag("IngotPile"))
         {
+            inventory = new Inventory();
+            uiInventory.SetInventory(inventory, Item.ItemType.Ingot, true);
             Debug.Log("Open IngotPile Menu");
         }
     }
