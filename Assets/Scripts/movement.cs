@@ -11,22 +11,20 @@ public class movement : MonoBehaviour
     Touch touch;
     detectTouch detectTouch;
     Transform target;
+    Transform currentTarget;
     Path path;
     int currentWayPoint = 0;
     bool reachedEndOfPath = false;
     Seeker seeker;
+
+    private Inventory inventory;
+    [SerializeField] private UI_Inventory uiInventory;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         detectTouch = FindObjectOfType<detectTouch>();
         seeker = GetComponent<Seeker>();
-    }
-
-    void FollowPath()
-    {
-        if (target != null)
-            seeker.StartPath(rb.position, target.position, OnPathComplete);
     }
 
     void OnPathComplete(Path p)
@@ -46,7 +44,34 @@ public class movement : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D col)
     {
-        Debug.Log("Colliding!!");
+        if (col.gameObject.CompareTag("Anvil"))
+        {
+            Debug.Log("Open Anvil Menu");
+        }
+        else if (col.gameObject.CompareTag("Furnace1"))
+        {
+            Debug.Log("Open Furnace1 Menu");
+        }
+        else if (col.gameObject.CompareTag("Furnace2"))
+        {
+            Debug.Log("Open Furnace2 Menu");
+        }
+        else if (col.gameObject.CompareTag("SmithingTable"))
+        {
+            Debug.Log("Open SmithingTable Menu");
+        }
+        else if (col.gameObject.CompareTag("MiscChest"))
+        {
+            inventory = new Inventory();
+            uiInventory.SetInventory(inventory, Item.ItemType.Misc, true);
+            Debug.Log("Open MiscChest Menu");
+        }
+        else if (col.gameObject.CompareTag("IngotPile"))
+        {
+            inventory = new Inventory();
+            uiInventory.SetInventory(inventory, Item.ItemType.Ingot, true);
+            Debug.Log("Open IngotPile Menu");
+        }
     }
 
     void BeingTouched()
@@ -55,7 +80,12 @@ public class movement : MonoBehaviour
         {
             touch = Input.GetTouch(0);
             target = detectTouch.DetectTouchedObject(touch);
-            FollowPath();
+
+            if (currentTarget == null || currentTarget != target)
+            {
+                currentTarget = target;
+                FollowPath();
+            }
         }
     }
 
@@ -87,5 +117,11 @@ public class movement : MonoBehaviour
         {
             currentWayPoint++;
         }
+    }
+
+    void FollowPath()
+    {
+        if (currentTarget != null)
+            seeker.StartPath(rb.position, currentTarget.position, OnPathComplete);
     }
 }

@@ -11,15 +11,35 @@ public class detectTouch : MonoBehaviour
         Debug.DrawRay(ray.origin, ray.direction * 100, Color.yellow, 0.2f);
         if (Physics.Raycast(ray, out raycastHit))
         {
-            if (raycastHit.collider.CompareTag("TouchableObjectA"))
+            if (raycastHit.collider.CompareTag("Furnace1"))
             {
-                Debug.Log("Destination A");
-                return GameObject.FindGameObjectsWithTag("TouchableObjectA")[0].transform.Find("Waypoint");
+                Debug.Log("Destination Furnace1");
+                return GameObject.FindGameObjectsWithTag("Furnace1")[0].transform.Find("Waypoint");
             }
-            else if (raycastHit.collider.CompareTag("TouchableObjectB"))
+            else if (raycastHit.collider.CompareTag("Furnace2"))
             {
-                Debug.Log("Destination B");
-                return GameObject.FindGameObjectsWithTag("TouchableObjectB")[0].transform.Find("Waypoint");
+                Debug.Log("Destination Furnace2");
+                return GameObject.FindGameObjectsWithTag("Furnace2")[0].transform.Find("Waypoint");
+            }
+            else if (raycastHit.collider.CompareTag("Anvil"))
+            {
+                Debug.Log("Destination Anvil");
+                return GameObject.FindGameObjectsWithTag("Anvil")[0].transform.Find("Waypoint");
+            }
+            else if (raycastHit.collider.CompareTag("MiscChest"))
+            {
+                Debug.Log("Destination MiscChest");
+                return GameObject.FindGameObjectsWithTag("MiscChest")[0].transform.Find("Waypoint");
+            }
+            else if (raycastHit.collider.CompareTag("IngotPile"))
+            {
+                Debug.Log("Destination IngotPile");
+                return GameObject.FindGameObjectsWithTag("IngotPile")[0].transform.Find("Waypoint");
+            }
+            else if (raycastHit.collider.CompareTag("SmithingTable"))
+            {
+                Debug.Log("Destination SmithingTable");
+                return GameObject.FindGameObjectsWithTag("SmithingTable")[0].transform.Find("Waypoint");
             }
             else
                 return null;
