@@ -444,10 +444,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e57c91d4ac7b4018a18015cdf7f7fe6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  arrayInventory:
-  - {fileID: 11400000, guid: 1e7eb1fe44d16429899ec1d2b1105c02, type: 2}
-  - {fileID: 11400000, guid: 6bb0808bf586b488ba1fc479d1c76438, type: 2}
-  - {fileID: 11400000, guid: 17971a6d4f2844021a09e3fc35c2ddcb, type: 2}
 --- !u!4 &104346240
 Transform:
   m_ObjectHideFlags: 0
@@ -1097,8 +1093,8 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1231730821
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}

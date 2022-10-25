@@ -7,13 +7,41 @@ public class IngotProcessor : MonoBehaviour
     FurnaceState furnaceState;
     Item inFurnace;
     bool isBusy;
+    SpriteRenderer spriteRenderer;
+    [SerializeField] bool itemIsPickable;
+    [SerializeField] Sprite furnaceSprite;
+    [SerializeField] Sprite furnaceIsReadyToPick;
+    [SerializeField] Sprite meltedIngot;
 
     void Awake()
     {
         furnaceState = GetComponent<FurnaceState>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    public void CheckPlayerItem(PlayerInventory playerInventory)
+    //GETTERS
+    public bool GetIsBusy()
+    {
+        return isBusy;
+    }
+
+    public bool GetItemIsPickable()
+    {
+        return itemIsPickable;
+    }
+
+    //SETTERS
+    public void SetIsBusy(bool isBusy)
+    {
+        this.isBusy = isBusy;
+    }
+
+    public void SetItemIsPickable(bool itemIsPickable)
+    {
+        this.itemIsPickable = itemIsPickable;
+    }
+
+    public void ValidateInputInFurnace(PlayerInventory playerInventory)
     {
         if (playerInventory.heldItem != null && !furnaceState.GetIsBroken())
         {
@@ -21,13 +49,13 @@ public class IngotProcessor : MonoBehaviour
             {
                 Debug.Log("Ingot Placed in the furnace.");
                 isBusy = true;
-                GetIngot(playerInventory);
+                PlaceIngotInFurnace(playerInventory);
                 playerInventory.heldItem = null;
             }
 
             else if (playerInventory.heldItem.GetItemType() == "misc" && !isBusy)
             {
-                Debug.Log("Lost money ;D");
+                Debug.Log("I have lost money ;D");
             }
 
             else
@@ -38,15 +66,38 @@ public class IngotProcessor : MonoBehaviour
 
         else
         {
-            Debug.Log("Furnace is broken or empty handed");
+            Debug.Log("Furnace is broken or i am empty handed");
         }
     }
 
-    void GetIngot(PlayerInventory playerInventory)
+    void PlaceIngotInFurnace(PlayerInventory playerInventory)
     {
         Transform child = playerInventory.transform.GetChild(0);
         child.SetParent(this.transform);
-        child.transform.position = Vector3.zero;
         inFurnace = GetComponentInChildren<Item>();
+        child.transform.parent = this.transform;
+        child.localPosition = Vector3.zero;
+        ChangeOrderInLayer("Back");
+        MeltIngot(); //TODO: timer to melt
+    }
+
+    void MeltIngot()
+    {
+        spriteRenderer.sprite = furnaceIsReadyToPick;
+        inFurnace.SetItemSprite(meltedIngot);
+        inFurnace.ChangeSprite();
+        SetItemIsPickable(true);
+    }
+
+    public void ChangeSpriteBack()
+    {
+        spriteRenderer.sprite = furnaceSprite;
+    }
+
+    public void ChangeOrderInLayer(string newLayer)
+    {
+        SpriteRenderer childSpriteRenderer;
+        childSpriteRenderer = transform.GetChild(2).GetComponent<SpriteRenderer>();
+        childSpriteRenderer.sortingLayerName = newLayer;
     }
 }

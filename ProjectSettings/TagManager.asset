@@ -20,8 +20,8 @@ TagManager:
   - Water
   - UI
   - TouchableObject
-  - 
-  - 
+  - Player
+  - Item
   - 
   - 
   - 
@@ -46,6 +46,21 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Back
+    uniqueID: 1231730821
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: FurnacePile
+    uniqueID: 2274040143
+    locked: 0
+  - name: Player
+    uniqueID: 3680436133
+    locked: 0
+  - name: Item
+    uniqueID: 971061305
+    locked: 0
+  - name: TableAnvilChest
+    uniqueID: 4100198789
     locked: 0

@@ -21,13 +21,15 @@ public class CollisionHandler : MonoBehaviour
         {
             Debug.Log("Open Furnace1 Menu");
             ingotProcessor = col.gameObject.transform.parent.GetComponent<IngotProcessor>();
-            ingotProcessor.CheckPlayerItem(playerInventory);
+            ingotProcessor.ValidateInputInFurnace(playerInventory);
+            playerInventory.PickItemFromFurnace(ingotProcessor);
         }
         else if (col.gameObject.CompareTag("Furnace2"))
         {
             Debug.Log("Open Furnace2 Menu");
             ingotProcessor = col.gameObject.transform.parent.GetComponent<IngotProcessor>();
-            ingotProcessor.CheckPlayerItem(playerInventory);
+            ingotProcessor.ValidateInputInFurnace(playerInventory);
+            playerInventory.PickItemFromFurnace(ingotProcessor);
         }
         else if (col.gameObject.CompareTag("SmithingTable"))
         {
@@ -40,7 +42,7 @@ public class CollisionHandler : MonoBehaviour
         else if (col.gameObject.CompareTag("IngotPile"))
         {
             Debug.Log("Open IngotPile Menu");
-            playerInventory.PickItem();
+            playerInventory.PickItemFromStorage();
         }
     }
 }

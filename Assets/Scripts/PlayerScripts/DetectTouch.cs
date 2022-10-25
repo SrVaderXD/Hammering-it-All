@@ -8,7 +8,6 @@ public class DetectTouch : MonoBehaviour
     {
         Ray ray = Camera.main.ScreenPointToRay(touch.position);
         RaycastHit raycastHit;
-        Debug.DrawRay(ray.origin, ray.direction * 100, Color.yellow, 0.2f);
         if (Physics.Raycast(ray, out raycastHit))
         {
             if (raycastHit.collider.CompareTag("Furnace1"))

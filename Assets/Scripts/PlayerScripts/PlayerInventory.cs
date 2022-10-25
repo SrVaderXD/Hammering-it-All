@@ -13,7 +13,7 @@ public class PlayerInventory : MonoBehaviour
         ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
     }
 
-    public void PickItem()
+    public void PickItemFromStorage()
     {
         if (heldItem == null)
         {
@@ -28,6 +28,28 @@ public class PlayerInventory : MonoBehaviour
             heldItem.SetIsMelted(ingotPileInventory.ingots[0].isMelted);
             heldItem.SetItemQuality(ingotPileInventory.ingots[0].quality);
             heldItem.ChangeSprite();
+        }
+    }
+
+    public void PickItemFromFurnace(IngotProcessor ingotProcessor)
+    {
+        Debug.Log(ingotProcessor.GetItemIsPickable());
+        if (heldItem == null && ingotProcessor.GetItemIsPickable())
+        {
+            ingotProcessor.ChangeOrderInLayer("Item");
+            Transform child = ingotProcessor.transform.GetChild(2);
+            child.SetParent(this.transform);
+            child.transform.parent = this.transform;
+            child.transform.localPosition = new Vector3(0f, -0.35f, 0);
+            heldItem = GetComponentInChildren<Item>();
+            ingotProcessor.SetItemIsPickable(false);
+            ingotProcessor.SetIsBusy(false);
+            ingotProcessor.ChangeSpriteBack();
+        }
+
+        else
+        {
+            Debug.Log("Or i am holding something or it's not ready yet!");
         }
     }
 
