@@ -13,7 +13,7 @@ public class PlayerInventory : MonoBehaviour
         ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
     }
 
-    public void PickItem()
+    public void PickItemFromStorage()
     {
         if (heldItem == null)
         {
@@ -29,5 +29,34 @@ public class PlayerInventory : MonoBehaviour
             heldItem.SetItemQuality(ingotPileInventory.ingots[0].quality);
             heldItem.ChangeSprite();
         }
+    }
+
+    public void PickItemFromFurnace(IngotProcessor ingotProcessor) 
+    //TODO: tocar no forno quando estiver pronto para pegar, 
+        //talvez colocar uma hitbox que fica ativa quando isPickable = true
+    {
+        if (heldItem == null && ingotProcessor.GetItemIsPickable())
+        {
+            ingotProcessor.ChangeOrderInLayer("Item");
+            Transform child = ingotProcessor.transform.GetChild(2);
+            child.SetParent(this.transform);
+            child.transform.parent = this.transform;
+            child.transform.localPosition = new Vector3(0f, -0.35f, 0);
+            heldItem = GetComponentInChildren<Item>();
+            ingotProcessor.SetItemIsPickable(false);
+            ingotProcessor.SetIsBusy(false);
+            ingotProcessor.ChangeSpriteBack();
+            ingotProcessor.ResetFurnaceInventory();
+        }
+
+        else
+        {
+            Debug.Log("I am holding something or it's not ready yet!");
+        }
+    }
+
+    public void DestroyChildren()
+    {
+        Destroy(transform.GetChild(0).gameObject);
     }
 }

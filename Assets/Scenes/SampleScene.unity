@@ -415,54 +415,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 282dabce6a9804b6790eaada27bdaee4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &104346238
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 104346240}
-  - component: {fileID: 104346239}
-  m_Layer: 0
-  m_Name: Fake Ingot Inventory
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &104346239
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 104346238}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e57c91d4ac7b4018a18015cdf7f7fe6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  arrayInventory:
-  - {fileID: 11400000, guid: 1e7eb1fe44d16429899ec1d2b1105c02, type: 2}
-  - {fileID: 11400000, guid: 6bb0808bf586b488ba1fc479d1c76438, type: 2}
-  - {fileID: 11400000, guid: 17971a6d4f2844021a09e3fc35c2ddcb, type: 2}
---- !u!4 &104346240
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 104346238}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.4856567, y: 0.730896, z: 0.039830074}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 6
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &172584969
 GameObject:
   m_ObjectHideFlags: 0
@@ -1097,8 +1049,8 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1231730821
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
