@@ -48,31 +48,36 @@ public class IngotProcessor : MonoBehaviour
 
     public void ValidateInputInFurnace(PlayerInventory playerInventory)
     {
-        if (playerInventory.heldItem != null && !furnaceState.GetIsBroken() 
-                                                    && !playerInventory.heldItem.GetIsMelted())
+        if (!isBusy && !furnaceState.GetIsBroken())
         {
-            if (playerInventory.heldItem.GetItemType() == "ingot" && !isBusy)
+            if (playerInventory.heldItem != null && !playerInventory.heldItem.GetIsMelted())
             {
-                Debug.Log("Ingot Placed in the furnace.");
-                isBusy = true;
-                PlaceIngotInFurnace(playerInventory);
-                playerInventory.heldItem = null;
-            }
+                if (playerInventory.heldItem.GetItemType() == "ingot" && !isBusy)
+                {
+                    Debug.Log("Ingot Placed in the furnace.");
+                    isBusy = true;
+                    PlaceIngotInFurnace(playerInventory);
+                    playerInventory.heldItem = null;
+                }
 
-            else if (playerInventory.heldItem.GetItemType() == "misc" && !isBusy)
-            {
-                Debug.Log("I have lost money ;D");
+                else if (playerInventory.heldItem.GetItemType() == "misc" && !isBusy)
+                {
+                    Debug.Log("I have lost money ;D");
+                }
+
+                else
+                {
+                    Debug.Log("Can't put it in there!");
+                }
             }
 
             else
-            {
-                Debug.Log("Can't put it in there!");
-            }
+                Debug.Log("i'm empty handed or its not the right place");
         }
 
         else
         {
-            Debug.Log("Furnace is broken or i am empty handed");
+            Debug.Log("Furnace is broken or its busy");
         }
     }
 
@@ -84,7 +89,7 @@ public class IngotProcessor : MonoBehaviour
         child.transform.parent = this.transform;
         child.localPosition = Vector3.zero;
         ChangeOrderInLayer("Back");
-        MeltIngot(); //TODO: timer to melt
+        StartCoroutine(WaitMeltTiming());
     }
 
     void MeltIngot()
@@ -105,5 +110,11 @@ public class IngotProcessor : MonoBehaviour
         SpriteRenderer childSpriteRenderer;
         childSpriteRenderer = transform.GetChild(2).GetComponent<SpriteRenderer>();
         childSpriteRenderer.sortingLayerName = newLayer;
+    }
+
+    IEnumerator WaitMeltTiming()
+    {
+        yield return new WaitForSeconds(4);
+        MeltIngot();
     }
 }

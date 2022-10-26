@@ -32,7 +32,8 @@ public class PlayerInventory : MonoBehaviour
     }
 
     public void PickItemFromFurnace(IngotProcessor ingotProcessor) 
-    //TODO: tocar no forno quando estiver pronto para pegar
+    //TODO: tocar no forno quando estiver pronto para pegar, 
+        //talvez colocar uma hitbox que fica ativa quando isPickable = true
     {
         if (heldItem == null && ingotProcessor.GetItemIsPickable())
         {
