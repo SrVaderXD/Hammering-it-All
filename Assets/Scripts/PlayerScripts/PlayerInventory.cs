@@ -31,9 +31,9 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    public void PickItemFromFurnace(IngotProcessor ingotProcessor)
+    public void PickItemFromFurnace(IngotProcessor ingotProcessor) 
+    //TODO: tocar no forno quando estiver pronto para pegar
     {
-        Debug.Log(ingotProcessor.GetItemIsPickable());
         if (heldItem == null && ingotProcessor.GetItemIsPickable())
         {
             ingotProcessor.ChangeOrderInLayer("Item");
@@ -45,11 +45,12 @@ public class PlayerInventory : MonoBehaviour
             ingotProcessor.SetItemIsPickable(false);
             ingotProcessor.SetIsBusy(false);
             ingotProcessor.ChangeSpriteBack();
+            ingotProcessor.ResetFurnaceInventory();
         }
 
         else
         {
-            Debug.Log("Or i am holding something or it's not ready yet!");
+            Debug.Log("I am holding something or it's not ready yet!");
         }
     }
 

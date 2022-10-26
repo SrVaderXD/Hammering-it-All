@@ -41,9 +41,15 @@ public class IngotProcessor : MonoBehaviour
         this.itemIsPickable = itemIsPickable;
     }
 
+    public void ResetFurnaceInventory()
+    {
+        inFurnace = null;
+    }
+
     public void ValidateInputInFurnace(PlayerInventory playerInventory)
     {
-        if (playerInventory.heldItem != null && !furnaceState.GetIsBroken())
+        if (playerInventory.heldItem != null && !furnaceState.GetIsBroken() 
+                                                    && !playerInventory.heldItem.GetIsMelted())
         {
             if (playerInventory.heldItem.GetItemType() == "ingot" && !isBusy)
             {
