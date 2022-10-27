@@ -122,6 +122,8 @@ GameObject:
   - component: {fileID: 5211486910563972396}
   - component: {fileID: 5211486910563972398}
   - component: {fileID: 5211486910563972399}
+  - component: {fileID: -5827416470789600644}
+  - component: {fileID: 8436309729985481356}
   m_Layer: 6
   m_Name: Furnace1
   m_TagString: Furnace1
@@ -184,8 +186,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -2020927153
+  m_SortingLayer: 1
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: bdcdd2f9571eb4ef7b7ed6b1350611ba, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -211,3 +213,32 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1.8940854, y: 1.1571805, z: 0.20000002}
   m_Center: {x: -0.00000023841858, y: -0.35732353, z: 0}
+--- !u!114 &-5827416470789600644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5211486910581886013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2f303e1089e94714ba38efeb17689e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemIsPickable: 0
+  furnaceSprite: {fileID: 21300000, guid: bdcdd2f9571eb4ef7b7ed6b1350611ba, type: 3}
+  furnaceIsReadyToPick: {fileID: 21300000, guid: 99c08c209314644f7a8e4955921167bc, type: 3}
+  meltedIngot: {fileID: 21300000, guid: a2bb4983d25944daca9a92389b388fdc, type: 3}
+--- !u!114 &8436309729985481356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5211486910581886013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aa952d948a794e81a4396d8ecb956f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isBroken: 0

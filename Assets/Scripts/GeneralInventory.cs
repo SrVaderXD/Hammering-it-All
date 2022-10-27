@@ -9,6 +9,6 @@ public class GeneralInventory : MonoBehaviour
 
     private void Awake(){
         inventory = new Inventory();
-        uiInventory.SetInventory(inventory, Item.ItemType.Ingot, true);
+        // uiInventory.SetInventory(inventory, "ingot", true);
     }
 }
