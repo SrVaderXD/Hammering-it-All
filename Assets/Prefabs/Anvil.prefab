@@ -122,6 +122,8 @@ GameObject:
   - component: {fileID: 7716241690759381395}
   - component: {fileID: 7716241690759381397}
   - component: {fileID: 7716241690759381394}
+  - component: {fileID: 853549819617433973}
+  - component: {fileID: 853549819617433972}
   m_Layer: 6
   m_Name: Anvil
   m_TagString: Anvil
@@ -211,3 +213,31 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 0.8619532, z: 0.20000003}
   m_Center: {x: 0, y: -0.0690234, z: 0}
+--- !u!114 &853549819617433973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7716241690880322141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97a86e028076c4620ab53e0c7b34eea3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &853549819617433972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7716241690880322141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f2046678851d4eb1807aa810a445a42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blades:
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 742a2d3d193cb40a2b4b468e3a1801d7, type: 3}
+  - {fileID: 0}

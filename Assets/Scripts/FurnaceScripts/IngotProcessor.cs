@@ -8,7 +8,7 @@ public class IngotProcessor : MonoBehaviour
     Item inFurnace;
     bool isBusy;
     SpriteRenderer spriteRenderer;
-    [SerializeField] bool itemIsPickable;
+    bool itemIsPickable;
     [SerializeField] Sprite furnaceSprite;
     [SerializeField] Sprite furnaceIsReadyToPick;
     [SerializeField] Sprite meltedIngot;
@@ -97,6 +97,7 @@ public class IngotProcessor : MonoBehaviour
         spriteRenderer.sprite = furnaceIsReadyToPick;
         inFurnace.SetItemSprite(meltedIngot);
         inFurnace.ChangeSprite();
+        inFurnace.SetIsMelted(true);
         SetItemIsPickable(true);
     }
 

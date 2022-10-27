@@ -16,7 +16,7 @@ MonoBehaviour:
   type: ingot
   itemSprite: {fileID: 21300000, guid: 057301a4a88e742f987611787b95b6fe, type: 3}
   cost: 2
-  profit: 0
-  hardness: 0
+  profit: 100
+  hardness: 2
   isMelted: 0
   quality: 0
