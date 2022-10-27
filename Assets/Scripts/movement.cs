@@ -9,7 +9,7 @@ public class movement : MonoBehaviour
     [SerializeField] float nextWayPointDistance = -3f;
     Rigidbody2D rb;
     Touch touch;
-    detectTouch detectTouch;
+    DetectTouch detectTouch;
     Transform target;
     Transform currentTarget;
     Path path;
@@ -23,7 +23,7 @@ public class movement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        detectTouch = FindObjectOfType<detectTouch>();
+        detectTouch = FindObjectOfType<DetectTouch>();
         seeker = GetComponent<Seeker>();
     }
 
@@ -63,13 +63,13 @@ public class movement : MonoBehaviour
         else if (col.gameObject.CompareTag("MiscChest"))
         {
             inventory = new Inventory();
-            uiInventory.SetInventory(inventory, Item.ItemType.Misc, true);
+            uiInventory.SetInventory(inventory, "misc", true);
             Debug.Log("Open MiscChest Menu");
         }
         else if (col.gameObject.CompareTag("IngotPile"))
         {
             inventory = new Inventory();
-            uiInventory.SetInventory(inventory, Item.ItemType.Ingot, true);
+            uiInventory.SetInventory(inventory, "ingot", true);
             Debug.Log("Open IngotPile Menu");
         }
     }

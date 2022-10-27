@@ -9,21 +9,40 @@ public class Inventory
    public float shopExpanses {get; private set; }
    public Inventory() {
       itemList = new List<Item>();
-      AddItem(new Item {itemName = Item.ItemName.bronzeIngot, itemType = Item.ItemType.Ingot, cost = 1.0f, profit = 0.0f, hardness = 1, isMelted = false, quality = 0});
-      AddItem(new Item {itemName = Item.ItemName.ironIngot, itemType = Item.ItemType.Ingot, cost = 1.0f, profit = 0.0f, hardness = 1, isMelted = false, quality = 0});
-      AddItem(new Item {itemName = Item.ItemName.goldIngot, itemType = Item.ItemType.Ingot, cost = 1.0f, profit = 0.0f, hardness = 1, isMelted = false, quality = 0});
-      AddItem(new Item {itemName = Item.ItemName.woodMisc, itemType = Item.ItemType.Misc, cost = 1.0f, profit = 0.0f, hardness = 1, isMelted = false, quality = 0});
-      
+      Item bronzeIngot = new Item();
+      bronzeIngot.SetItemName("bronzeIngot");
+      bronzeIngot.SetItemType("ingot");
+      // bronzeIngot.SetItemSprite();
+      bronzeIngot.SetItemCost(1.0f);
+      bronzeIngot.SetItemProfit(0.0f);
+      bronzeIngot.SetItemHardness(1);
+      bronzeIngot.SetIsMelted(false);
+      bronzeIngot.SetItemQuality(0.0f);
 
-   //    public string name;
-   //  public string type;
-   //  public Sprite itemSprite;
-   //  public float cost;
-   //  public float profit;
-   //  public int hardness;
-   //  public bool isMelted;
-   //  public float quality;
-      Debug.Log(itemList.Count);
+      Item ironIngot = new Item();
+      ironIngot.SetItemName("ironIngot");
+      ironIngot.SetItemType("ingot");
+      // ironIngot.SetItemSprite();
+      ironIngot.SetItemCost(2.0f);
+      ironIngot.SetItemProfit(0.0f);
+      ironIngot.SetItemHardness(2);
+      ironIngot.SetIsMelted(false);
+      ironIngot.SetItemQuality(0.0f);
+
+      Item goldIngot = new Item();
+      goldIngot.SetItemName("goldIngot");
+      goldIngot.SetItemType("ingot");
+      // goldIngot.SetItemSprite();
+      goldIngot.SetItemCost(3.0f);
+      goldIngot.SetItemProfit(0.0f);
+      goldIngot.SetItemHardness(3);
+      goldIngot.SetIsMelted(false);
+      goldIngot.SetItemQuality(0.0f);
+
+      AddItem(bronzeIngot);
+      AddItem(ironIngot);
+      AddItem(goldIngot);
+      Debug.Log("Itens no inventario: " + itemList.Count);
    }
 
    public void AddItem(Item item){
@@ -34,17 +53,31 @@ public class Inventory
       return itemList;
    }
 
-   public void addExpenses(Item item)
+   public List<Item> GetIngotPileItems()
    {
-      this.shopExpanses += item.cost;
+      List<Item> resultList = new List<Item>();
+      foreach (Item aitem in GetItemList()){
+            if(aitem.GetItemType() == "ingot")
+            {
+               resultList.Add(aitem);
+            }
+      }
+      return resultList;
    }
 
-   public void removeExpenses(Item item)
+   public void addExpenses(float cost)
    {
-      this.shopExpanses -= item.cost;
+      this.shopExpanses += cost;
+      Debug.Log("Gastos: " + this.shopExpanses);
    }
 
-   public void resetExpenses(Item item)
+   public void removeExpenses(float cost)
+   {
+      this.shopExpanses -= cost;
+      Debug.Log("Gastos: " + this.shopExpanses);
+   }
+
+   public void resetExpenses()
    {
       this.shopExpanses = 0.0f;
    }

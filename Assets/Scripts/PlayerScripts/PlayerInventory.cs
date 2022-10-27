@@ -7,9 +7,10 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] GameObject itemPrefab;
     IngotPileMockedInventory ingotPileInventory;
     public Item heldItem;
+    public Inventory inventory = new Inventory();
 
     void Awake()
-    {
+    {      
         ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
     }
 
@@ -28,6 +29,11 @@ public class PlayerInventory : MonoBehaviour
             heldItem.SetIsMelted(ingotPileInventory.ingots[0].isMelted);
             heldItem.SetItemQuality(ingotPileInventory.ingots[0].quality);
             heldItem.ChangeSprite();
+            
+            inventory.addExpenses(heldItem.GetItemCost());
+        } else {
+            inventory.removeExpenses(heldItem.GetItemCost());
+            DestroyChildren();
         }
     }
 
