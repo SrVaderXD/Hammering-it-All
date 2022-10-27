@@ -7,12 +7,16 @@ public class CollisionHandler : MonoBehaviour
     PlayerInventory playerInventory;
     IngotProcessor ingotProcessor;
     MeltedIngotProcessor meltedIngotProcessor;
+    IngotPileMockedInventory ingotPileInventory;
+    MiscChestMockedInventory miscChestMockedInventory;
 
     void Start()
     {
         playerInventory = GetComponent<PlayerInventory>();
+        ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
+        miscChestMockedInventory = FindObjectOfType<MiscChestMockedInventory>();
     }
-    
+
     void OnCollisionEnter2D(Collision2D col)
     {
         if (col.gameObject.CompareTag("Anvil"))
@@ -24,15 +28,17 @@ public class CollisionHandler : MonoBehaviour
         {
             Debug.Log("Open Furnace1 Menu");
             ingotProcessor = col.gameObject.transform.parent.GetComponent<IngotProcessor>();
-            ingotProcessor.ValidateInputInFurnace(playerInventory);
-            playerInventory.PickItemFromFurnace(ingotProcessor);
+            ingotProcessor.ValidateHeldItem(playerInventory);
+            if (ingotProcessor.GetItemIsPickable())
+                playerInventory.PickItemFromFurnace(ingotProcessor);
         }
         else if (col.gameObject.CompareTag("Furnace2"))
         {
             Debug.Log("Open Furnace2 Menu");
             ingotProcessor = col.gameObject.transform.parent.GetComponent<IngotProcessor>();
-            ingotProcessor.ValidateInputInFurnace(playerInventory);
-            playerInventory.PickItemFromFurnace(ingotProcessor);
+            ingotProcessor.ValidateHeldItem(playerInventory);
+            if (ingotProcessor.GetItemIsPickable())
+                playerInventory.PickItemFromFurnace(ingotProcessor);
         }
         else if (col.gameObject.CompareTag("SmithingTable"))
         {
@@ -41,11 +47,12 @@ public class CollisionHandler : MonoBehaviour
         else if (col.gameObject.CompareTag("MiscChest"))
         {
             Debug.Log("Open MiscChest Menu");
+            playerInventory.PickItemFromStorage(miscChestMockedInventory.miscMaterials, 0);
         }
         else if (col.gameObject.CompareTag("IngotPile"))
         {
             Debug.Log("Open IngotPile Menu");
-            playerInventory.PickItemFromStorage();
+            playerInventory.PickItemFromStorage(ingotPileInventory.ingots, 0);
         }
     }
 }

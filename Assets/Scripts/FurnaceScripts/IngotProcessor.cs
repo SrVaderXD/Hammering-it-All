@@ -46,13 +46,13 @@ public class IngotProcessor : MonoBehaviour
         inFurnace = null;
     }
 
-    public void ValidateInputInFurnace(PlayerInventory playerInventory)
+    public void ValidateHeldItem(PlayerInventory playerInventory)
     {
         if (!isBusy && !furnaceState.GetIsBroken())
         {
             if (playerInventory.heldItem != null && !playerInventory.heldItem.GetIsMelted())
             {
-                if (playerInventory.heldItem.GetItemType() == "ingot" && !isBusy)
+                if (playerInventory.heldItem.GetItemType() == "Ingot" && !isBusy)
                 {
                     Debug.Log("Ingot Placed in the furnace.");
                     isBusy = true;
@@ -60,9 +60,9 @@ public class IngotProcessor : MonoBehaviour
                     playerInventory.heldItem = null;
                 }
 
-                else if (playerInventory.heldItem.GetItemType() == "misc" && !isBusy)
+                else if (playerInventory.heldItem.GetItemType() == "Misc" && !isBusy)
                 {
-                    Debug.Log("I have lost money ;D");
+                    playerInventory.DestroyChildren();
                 }
 
                 else
