@@ -6,6 +6,7 @@ public class CollisionHandler : MonoBehaviour
 {
     PlayerInventory playerInventory;
     IngotProcessor ingotProcessor;
+    MeltedIngotProcessor meltedIngotProcessor;
 
     void Start()
     {
@@ -16,7 +17,8 @@ public class CollisionHandler : MonoBehaviour
     {
         if (col.gameObject.CompareTag("Anvil"))
         {
-            Debug.Log("Open Anvil Menu");
+            meltedIngotProcessor = col.gameObject.transform.parent.GetComponent<MeltedIngotProcessor>();
+            meltedIngotProcessor.VaildateHeldItem(playerInventory);
         }
         else if (col.gameObject.CompareTag("Furnace1"))
         {

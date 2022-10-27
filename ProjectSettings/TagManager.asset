@@ -64,3 +64,6 @@ TagManager:
   - name: TableAnvilChest
     uniqueID: 4100198789
     locked: 0
+  - name: ItemOnAnvil
+    uniqueID: 2596090339
+    locked: 0
