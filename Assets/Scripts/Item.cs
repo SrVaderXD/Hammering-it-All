@@ -14,6 +14,33 @@ public class Item : MonoBehaviour
     [SerializeField] bool isMelted;
     [SerializeField] float quality;
 
+    public enum ItemType {
+        Ingot,  
+        Sword,
+        Hilt,
+        Blade,
+        Misc,
+    }
+
+    public enum ItemName {
+        bronzeIngot,
+        ironIngot,
+        goldIngot,
+        woodMisc,
+    }
+
+    public Sprite GetSprite()
+    {
+        switch (itemName)
+        {
+            default:
+            case "bronzeIngot":  return ItemAssets.Instance.bronzeIngotSprite;
+            case "ironIngot":    return ItemAssets.Instance.ironIngotSprite;
+            case "goldIngot":    return ItemAssets.Instance.goldIngotSprite;
+            case "woodMisc":     return ItemAssets.Instance.woodMiscSprite;
+        }
+    }
+
     //GETTERS
     public string GetItemName()
     {
@@ -102,3 +129,5 @@ public class Item : MonoBehaviour
         spriteRenderer.sprite = itemSprite;
     }
 }
+
+    

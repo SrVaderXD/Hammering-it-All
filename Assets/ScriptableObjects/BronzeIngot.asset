@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c93638ea25054fcc9ec0bebcb367fb8, type: 3}
-  m_Name: IronIngot
+  m_Name: BronzeIngot
   m_EditorClassIdentifier: 
-  itemName: Iron Ingot
+  itemName: Bronze
+  itemSprite: {fileID: 21300000, guid: 9b294423cd6a7481ab2abe0de9d277b6, type: 3}
   type: Ingot
-  itemSprite: {fileID: 21300000, guid: 057301a4a88e742f987611787b95b6fe, type: 3}
-  cost: 2
-  profit: 100
-  hardness: 2
+  cost: 1
+  profit: 0
+  hardness: 0
   isMelted: 0
   quality: 0
