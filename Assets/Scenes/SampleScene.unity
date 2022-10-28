@@ -973,6 +973,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_MaxRayIntersections: 0
+--- !u!1 &639999939 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 853549819362235462, guid: ae7f0cee8f8b04cb08bdec445e3e0194, type: 3}
+  m_PrefabInstance: {fileID: 853549819626524834}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &772283967 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1619274393660020824, guid: 719d2af93d1b7448da253464751bb4c0, type: 3}
@@ -3012,6 +3017,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 853549819511291784, guid: ae7f0cee8f8b04cb08bdec445e3e0194, type: 3}
   m_PrefabInstance: {fileID: 853549819626524834}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &987868973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639999939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54a945bebf3c246d7a5b601008522574, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  miscMaterials:
+  - {fileID: 11400000, guid: f23f71e0f0ad14f569144abf091a2d2c, type: 2}
 --- !u!1 &1127310252
 GameObject:
   m_ObjectHideFlags: 0

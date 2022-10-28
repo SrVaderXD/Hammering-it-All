@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: IronIngot
   m_EditorClassIdentifier: 
   itemName: Iron Ingot
-  type: ingot
+  type: Ingot
   itemSprite: {fileID: 21300000, guid: 057301a4a88e742f987611787b95b6fe, type: 3}
   cost: 2
   profit: 100
