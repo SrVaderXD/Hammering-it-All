@@ -11,7 +11,7 @@ TagManager:
   - SmithingTable
   - Anvil
   - DeliverPoint
-  - Balcony
+  - Assembler
   layers:
   - Default
   - TransparentFX
@@ -63,4 +63,7 @@ TagManager:
     locked: 0
   - name: TableAnvilChest
     uniqueID: 4100198789
+    locked: 0
+  - name: ItemOnAnvil
+    uniqueID: 2596090339
     locked: 0

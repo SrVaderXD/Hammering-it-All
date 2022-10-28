@@ -122,6 +122,7 @@ GameObject:
   - component: {fileID: 853549819511291784}
   - component: {fileID: 853549819511291790}
   - component: {fileID: 853549819511291785}
+  - component: {fileID: 987868973}
   m_Layer: 6
   m_Name: MiscChest
   m_TagString: MiscChest
@@ -184,8 +185,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -194768507
-  m_SortingLayer: 4
+  m_SortingLayerID: -2020927153
+  m_SortingLayer: 1
   m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: 1d18b3c325d984c03a32e75c88699a1a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -209,5 +210,19 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1, y: 0.9443946, z: 0.20000003}
-  m_Center: {x: 0, y: -0.18535185, z: 0}
+  m_Size: {x: 1.215282, y: 1.2826936, z: 0.20000003}
+  m_Center: {x: 0.00000023841858, y: -0.01620233, z: 0}
+--- !u!114 &987868973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 853549819362235462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54a945bebf3c246d7a5b601008522574, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  miscMaterials:
+  - {fileID: 11400000, guid: f23f71e0f0ad14f569144abf091a2d2c, type: 2}

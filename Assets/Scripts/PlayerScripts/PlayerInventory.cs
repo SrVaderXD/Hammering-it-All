@@ -5,7 +5,6 @@ using UnityEngine;
 public class PlayerInventory : MonoBehaviour
 {
     [SerializeField] GameObject itemPrefab;
-    IngotPileMockedInventory ingotPileInventory;
     public Item heldItem;
     public Inventory inventory = new Inventory();
 
@@ -14,20 +13,20 @@ public class PlayerInventory : MonoBehaviour
         ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
     }
 
-    public void PickItemFromStorage()
+    public void PickItemFromStorage(List<ItemSO> storageInventory, int itemIndex)
     {
         if (heldItem == null)
         {
             Instantiate(itemPrefab, transform);
             heldItem = this.GetComponentInChildren<Item>();
-            heldItem.SetItemName(ingotPileInventory.ingots[0].itemName);
-            heldItem.SetItemType(ingotPileInventory.ingots[0].type);
-            heldItem.SetItemSprite(ingotPileInventory.ingots[0].itemSprite);
-            heldItem.SetItemCost(ingotPileInventory.ingots[0].cost);
-            heldItem.SetItemProfit(ingotPileInventory.ingots[0].profit);
-            heldItem.SetItemHardness(ingotPileInventory.ingots[0].hardness);
-            heldItem.SetIsMelted(ingotPileInventory.ingots[0].isMelted);
-            heldItem.SetItemQuality(ingotPileInventory.ingots[0].quality);
+            heldItem.SetItemName(storageInventory[itemIndex].itemName);
+            heldItem.SetItemType(storageInventory[itemIndex].type);
+            heldItem.SetItemSprite(storageInventory[itemIndex].itemSprite);
+            heldItem.SetItemCost(storageInventory[itemIndex].cost);
+            heldItem.SetItemProfit(storageInventory[itemIndex].profit);
+            heldItem.SetItemHardness(storageInventory[itemIndex].hardness);
+            heldItem.SetIsMelted(storageInventory[itemIndex].isMelted);
+            heldItem.SetItemQuality(storageInventory[itemIndex].quality);
             heldItem.ChangeSprite();
             
             inventory.addExpenses(heldItem.GetItemCost());
@@ -37,11 +36,11 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    public void PickItemFromFurnace(IngotProcessor ingotProcessor) 
+    public void PickItemFromFurnace(IngotProcessor ingotProcessor)
     //TODO: tocar no forno quando estiver pronto para pegar, 
-        //talvez colocar uma hitbox que fica ativa quando isPickable = true
+    //talvez colocar uma hitbox que fica ativa quando isPickable = true
     {
-        if (heldItem == null && ingotProcessor.GetItemIsPickable())
+        if (heldItem == null)
         {
             ingotProcessor.ChangeOrderInLayer("Item");
             Transform child = ingotProcessor.transform.GetChild(2);
@@ -55,14 +54,18 @@ public class PlayerInventory : MonoBehaviour
             ingotProcessor.ResetFurnaceInventory();
         }
 
+        else if (heldItem.GetItemType() == "Misc")
+            return;
+
         else
         {
-            Debug.Log("I am holding something or it's not ready yet!");
+            Debug.Log("It doesn't goes there or it's not ready yet!");
         }
     }
 
     public void DestroyChildren()
     {
         Destroy(transform.GetChild(0).gameObject);
+        heldItem = null;
     }
 }
