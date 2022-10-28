@@ -33,7 +33,7 @@ public class MeltedIngotProcessor : MonoBehaviour
         playerInventory.heldItem.SetItemSprite(bladeData.GetSprite(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.ChangeSprite();
         playerInventory.heldItem.SetItemName(bladeData.GetBladeName(playerInventory.heldItem.GetItemName()));
-        playerInventory.heldItem.SetItemType("blade");
+        playerInventory.heldItem.SetItemType("Blade");
         playerInventory.heldItem.SetItemQuality(1f);
         playerInventory.heldItem.SetItemProfit
         (

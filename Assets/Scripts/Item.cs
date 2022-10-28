@@ -17,7 +17,7 @@ public class Item : MonoBehaviour
     public enum ItemType {
         Ingot,  
         Sword,
-        Grip,
+        Hilt,
         Blade,
         Misc,
     }
