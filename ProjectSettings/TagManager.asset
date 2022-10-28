@@ -11,7 +11,7 @@ TagManager:
   - SmithingTable
   - Anvil
   - DeliverPoint
-  - Balcony
+  - Assembler
   layers:
   - Default
   - TransparentFX
