@@ -10,7 +10,7 @@ public class PlayerInventory : MonoBehaviour
 
     void Awake()
     {      
-        ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
+        // ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
     }
 
     public void PickItemFromStorage(List<ItemSO> storageInventory, int itemIndex)
