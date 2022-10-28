@@ -10,6 +10,7 @@ public class CollisionHandler : MonoBehaviour
     MiscProcessor miscProcessor;
     IngotPileMockedInventory ingotPileInventory;
     MiscChestMockedInventory miscChestMockedInventory;
+    AssemblerMocked assemblerMocked;
 
     void Start()
     {
@@ -57,6 +58,8 @@ public class CollisionHandler : MonoBehaviour
         else if (col.gameObject.CompareTag("Assembler"))
         {
             Debug.Log("Open Assembler Menu");
+            assemblerMocked = col.gameObject.transform.parent.GetComponent<AssemblerMocked>();
+            assemblerMocked.ValidateHeldItem(playerInventory);
         }
     }
 }

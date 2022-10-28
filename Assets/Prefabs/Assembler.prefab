@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7268097996100752505}
   - component: {fileID: 8711233593145624106}
   - component: {fileID: 7732272937444908364}
+  - component: {fileID: 1619274392950760533}
   m_Layer: 6
   m_Name: Assembler
   m_TagString: Assembler
@@ -100,6 +101,18 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 2.4378343, y: 1.3461449, z: 0.20000002}
   m_Center: {x: -0.06656718, y: -0.026626468, z: 0}
+--- !u!114 &1619274392950760533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 405348678153740243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5611261d2e78343a9acec2d3d2f661a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6838276409546349244
 GameObject:
   m_ObjectHideFlags: 0
