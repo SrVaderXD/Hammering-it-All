@@ -7,6 +7,7 @@ public class CollisionHandler : MonoBehaviour
     PlayerInventory playerInventory;
     IngotProcessor ingotProcessor;
     MeltedIngotProcessor meltedIngotProcessor;
+    MiscProcessor miscProcessor;
     IngotPileMockedInventory ingotPileInventory;
     MiscChestMockedInventory miscChestMockedInventory;
 
@@ -40,7 +41,8 @@ public class CollisionHandler : MonoBehaviour
         }
         else if (col.gameObject.CompareTag("SmithingTable"))
         {
-            Debug.Log("Open SmithingTable Menu");
+            miscProcessor = col.gameObject.transform.parent.GetComponent<MiscProcessor>();
+            miscProcessor.VaildateHeldItem(playerInventory);
         }
         else if (col.gameObject.CompareTag("MiscChest"))
         {
