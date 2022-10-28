@@ -58,12 +58,9 @@ TagManager:
   - name: Player
     uniqueID: 3680436133
     locked: 0
-  - name: Item
-    uniqueID: 971061305
-    locked: 0
   - name: TableAnvilChest
     uniqueID: 4100198789
     locked: 0
-  - name: ItemOnAnvil
-    uniqueID: 2596090339
+  - name: Item
+    uniqueID: 971061305
     locked: 0

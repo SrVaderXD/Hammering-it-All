@@ -14,15 +14,17 @@ public class Item : MonoBehaviour
     [SerializeField] bool isMelted;
     [SerializeField] float quality;
 
-    public enum ItemType {
-        Ingot,  
+    public enum ItemType
+    {
+        Ingot,
         Sword,
         Hilt,
         Blade,
         Misc,
     }
 
-    public enum ItemName {
+    public enum ItemName
+    {
         bronzeIngot,
         ironIngot,
         goldIngot,
@@ -34,10 +36,10 @@ public class Item : MonoBehaviour
         switch (itemName)
         {
             default:
-            case "bronzeIngot":  return ItemAssets.Instance.bronzeIngotSprite;
-            case "ironIngot":    return ItemAssets.Instance.ironIngotSprite;
-            case "goldIngot":    return ItemAssets.Instance.goldIngotSprite;
-            case "woodMisc":     return ItemAssets.Instance.woodMiscSprite;
+            case "bronzeIngot": return ItemAssets.Instance.bronzeIngotSprite;
+            case "ironIngot": return ItemAssets.Instance.ironIngotSprite;
+            case "goldIngot": return ItemAssets.Instance.goldIngotSprite;
+            case "woodMisc": return ItemAssets.Instance.woodMiscSprite;
         }
     }
 
@@ -128,6 +130,11 @@ public class Item : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.sprite = itemSprite;
     }
+
+    public void ChangeOrderInLayer(string newLayer)
+    {
+        spriteRenderer.sortingLayerName = newLayer;
+
+    }
 }
 
-    
