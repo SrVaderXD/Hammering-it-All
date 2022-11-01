@@ -46,6 +46,9 @@ public class PlayerMovement : MonoBehaviour
             touch = Input.GetTouch(0);
             target = detectTouch.DetectTouchedObject(touch);
 
+            if (target == null)
+                return;
+                
             if (currentTarget == null || currentTarget != target)
             {
                 currentTarget = target;
