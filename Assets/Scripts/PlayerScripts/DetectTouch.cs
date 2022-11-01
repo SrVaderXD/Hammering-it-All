@@ -4,6 +4,13 @@ using UnityEngine;
 
 public class DetectTouch : MonoBehaviour
 {
+    PlayerInventory playerInventory;
+    IngotProcessor ingotProcessor;
+    void Awake()
+    {
+        playerInventory = FindObjectOfType<PlayerInventory>();
+        ingotProcessor = FindObjectOfType<IngotProcessor>();
+    }
     public Transform DetectTouchedObject(Touch touch)
     {
         Ray ray = Camera.main.ScreenPointToRay(touch.position);
@@ -12,10 +19,20 @@ public class DetectTouch : MonoBehaviour
         {
             if (raycastHit.collider.CompareTag("Furnace1"))
             {
+                if (ingotProcessor.GetItemIsPickable())
+                {
+                    playerInventory.PickItemFromFurnace(ingotProcessor);
+                    return null;
+                }
                 return GameObject.FindGameObjectsWithTag("Furnace1")[0].transform.Find("Waypoint");
             }
             else if (raycastHit.collider.CompareTag("Furnace2"))
             {
+                if (ingotProcessor.GetItemIsPickable())
+                {
+                    playerInventory.PickItemFromFurnace(ingotProcessor);
+                    return null;
+                }
                 return GameObject.FindGameObjectsWithTag("Furnace2")[0].transform.Find("Waypoint");
             }
             else if (raycastHit.collider.CompareTag("Anvil"))
