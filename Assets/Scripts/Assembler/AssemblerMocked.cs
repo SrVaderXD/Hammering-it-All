@@ -22,7 +22,7 @@ public class AssemblerMocked : MonoBehaviour
 
     void PlaceItemOnTable(PlayerInventory playerInventory)
     {
-        if (playerInventory.heldItem.GetItemType() == "Blade")
+        if (playerInventory.heldItem.GetItemType() == "Blade" && blade == null)
         {
             Transform child = playerInventory.transform.GetChild(0);
             child.SetParent(this.transform);
@@ -33,7 +33,7 @@ public class AssemblerMocked : MonoBehaviour
             blade.ChangeOrderInLayer("Item");
         }
 
-        else if (playerInventory.heldItem.GetItemType() == "Hilt")
+        else if (playerInventory.heldItem.GetItemType() == "Hilt" && hilt == null)
         {
             Transform child = playerInventory.transform.GetChild(0);
             child.SetParent(this.transform);
@@ -43,5 +43,20 @@ public class AssemblerMocked : MonoBehaviour
             playerInventory.heldItem = null;
             hilt.ChangeOrderInLayer("Item");
         }
+
+        else
+            Debug.Log("Wrong item or it's occupied");
+    }
+
+    public void DestroyHilt()
+    {
+        Destroy(transform.Find("Item").gameObject);
+        hilt = null;
+    }
+
+        public void DestroyBlade()
+    {
+        Destroy(transform.GetChild(2).gameObject);
+        blade = null;
     }
 }
