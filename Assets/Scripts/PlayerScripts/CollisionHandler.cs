@@ -11,6 +11,7 @@ public class CollisionHandler : MonoBehaviour
     IngotPileMockedInventory ingotPileInventory;
     MiscChestMockedInventory miscChestMockedInventory;
     AssemblerMocked assemblerMocked;
+    bool stillColliding;
 
     void Start()
     {
@@ -61,5 +62,23 @@ public class CollisionHandler : MonoBehaviour
             assemblerMocked = col.gameObject.transform.parent.GetComponent<AssemblerMocked>();
             assemblerMocked.ValidateHeldItem(playerInventory);
         }
+    }
+
+    void OnCollisionStay2D(Collision2D col)
+    {
+        if (col.gameObject.CompareTag("Furnace1") || col.gameObject.CompareTag("Furnace2"))
+        {
+            stillColliding = true;
+        }
+
+        else
+        {
+            stillColliding = false;
+        }
+    }
+
+    public bool GetStillColliding()
+    {
+        return stillColliding;
     }
 }
