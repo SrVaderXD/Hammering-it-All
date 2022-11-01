@@ -6,10 +6,12 @@ public class DetectTouch : MonoBehaviour
 {
     PlayerInventory playerInventory;
     IngotProcessor ingotProcessor;
+    CollisionHandler collisionHandler;
     void Awake()
     {
         playerInventory = FindObjectOfType<PlayerInventory>();
         ingotProcessor = FindObjectOfType<IngotProcessor>();
+        collisionHandler = FindObjectOfType<CollisionHandler>();
     }
     public Transform DetectTouchedObject(Touch touch)
     {
@@ -19,7 +21,7 @@ public class DetectTouch : MonoBehaviour
         {
             if (raycastHit.collider.CompareTag("Furnace1"))
             {
-                if (ingotProcessor.GetItemIsPickable())
+                if (ingotProcessor.GetItemIsPickable() && collisionHandler.GetStillColliding())
                 {
                     playerInventory.PickItemFromFurnace(ingotProcessor);
                     return null;
@@ -28,7 +30,7 @@ public class DetectTouch : MonoBehaviour
             }
             else if (raycastHit.collider.CompareTag("Furnace2"))
             {
-                if (ingotProcessor.GetItemIsPickable())
+                if (ingotProcessor.GetItemIsPickable() && collisionHandler.GetStillColliding())
                 {
                     playerInventory.PickItemFromFurnace(ingotProcessor);
                     return null;
