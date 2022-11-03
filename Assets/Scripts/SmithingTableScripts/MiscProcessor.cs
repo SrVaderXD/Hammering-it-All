@@ -7,7 +7,7 @@ public class MiscProcessor : MonoBehaviour
     HiltData hiltData;
     public void VaildateHeldItem(PlayerInventory playerInventory)
     {
-        if (playerInventory.heldItem != null)
+        if (playerInventory.heldItem != null && playerInventory.heldSword == null)
         {
             if (playerInventory.heldItem.GetItemType() == "Misc")
             {

@@ -6,7 +6,8 @@ public class Sword : MonoBehaviour
 {
     [SerializeField] string swordName;
     [SerializeField] float swordPrice;
-    [SerializeField] Sprite[] swordSprites;
+    [SerializeField] Sprite hiltSprite;
+    [SerializeField] Sprite bladeSprite;
 
     //GETTERS
     public string GetSwordName()
@@ -32,13 +33,13 @@ public class Sword : MonoBehaviour
 
     public void SetSprites(Sprite hilt, Sprite blade)
     {
-        this.swordSprites[0] = hilt;
-        this.swordSprites[1] = blade;
+        this.hiltSprite = hilt;
+        this.bladeSprite = blade;
     }
 
     public void ChangeSprites()
     {
-        if (swordSprites[0] == null || swordSprites[1] == null)
+        if (hiltSprite == null || bladeSprite == null)
         {
             return;
         }
@@ -47,7 +48,7 @@ public class Sword : MonoBehaviour
         SpriteRenderer bladeSpriteRenderer;
         hiltSpriteRenderer = transform.GetChild(0).GetComponent<SpriteRenderer>();
         bladeSpriteRenderer = transform.GetChild(1).GetComponent<SpriteRenderer>();
-        hiltSpriteRenderer.sprite = swordSprites[0];
-        bladeSpriteRenderer.sprite = swordSprites[1];
+        hiltSpriteRenderer.sprite = hiltSprite;
+        bladeSpriteRenderer.sprite = bladeSprite;
     }
 }

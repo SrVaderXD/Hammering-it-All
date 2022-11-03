@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class AssemblerMocked : MonoBehaviour
 {
-    Item blade;
-    Item hilt;
+    [SerializeField] Item blade;
+    [SerializeField] Item hilt;
 
     public void ValidateHeldItem(PlayerInventory playerInventory)
     {
@@ -26,9 +26,10 @@ public class AssemblerMocked : MonoBehaviour
         {
             Transform child = playerInventory.transform.GetChild(0);
             child.SetParent(this.transform);
-            blade = GetComponentInChildren<Item>();
+            child.name = "Blade";
             child.transform.parent = this.transform;
             child.localPosition = new Vector3(0.75f, 0f, 0f);
+            blade = transform.Find("Blade").GetComponent<Item>();
             playerInventory.heldItem = null;
             blade.ChangeOrderInLayer("Item");
         }
@@ -37,9 +38,10 @@ public class AssemblerMocked : MonoBehaviour
         {
             Transform child = playerInventory.transform.GetChild(0);
             child.SetParent(this.transform);
-            hilt = GetComponentInChildren<Item>();
+            child.name = "Hilt";
             child.transform.parent = this.transform;
             child.localPosition = Vector3.zero;
+            hilt = transform.Find("Hilt").GetComponent<Item>();
             playerInventory.heldItem = null;
             hilt.ChangeOrderInLayer("Item");
         }
@@ -48,15 +50,40 @@ public class AssemblerMocked : MonoBehaviour
             Debug.Log("Wrong item or it's occupied");
     }
 
-    public void DestroyHilt()
+    public void AssembleItems(PlayerInventory playerInventory)
     {
-        Destroy(transform.Find("Item").gameObject);
+        //TODO: mini game
+        string swordName = hilt.GetItemName() + " " + "Sword";
+        float swordPrice = hilt.GetItemProfit();
+        Sprite bladeSprite = blade.GetItemSprite();
+        Sprite hiltSprite = hilt.GetItemSprite();
+        playerInventory.PickSword(swordName, swordPrice, hiltSprite, bladeSprite);
+        CleanTable();
+    }
+
+    public bool CheckIfTableIsFull()
+    {
+        if (blade != null && hilt != null)
+            return true;
+
+        return false;
+    }
+
+    void DestroyHilt()
+    {
+        Destroy(transform.Find("Hilt").gameObject);
         hilt = null;
     }
 
-        public void DestroyBlade()
+    void DestroyBlade()
     {
-        Destroy(transform.GetChild(2).gameObject);
+        Destroy(transform.Find("Blade").gameObject);
         blade = null;
+    }
+
+    public void CleanTable()
+    {
+        DestroyHilt();
+        DestroyBlade();
     }
 }

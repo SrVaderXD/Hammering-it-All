@@ -7,17 +7,17 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] GameObject itemPrefab;
     [SerializeField] GameObject swordPrefab;
     public Item heldItem;
-    public Sword sword;
+    public Sword heldSword;
     public Inventory inventory = new Inventory();
 
     void Awake()
-    {      
+    {
         // ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
     }
 
     public void PickItemFromStorage(List<ItemSO> storageInventory, int itemIndex)
     {
-        if (heldItem == null)
+        if (heldItem == null && heldSword == null)
         {
             Instantiate(itemPrefab, transform);
             heldItem = this.GetComponentInChildren<Item>();
@@ -30,9 +30,11 @@ public class PlayerInventory : MonoBehaviour
             heldItem.SetIsMelted(storageInventory[itemIndex].isMelted);
             heldItem.SetItemQuality(storageInventory[itemIndex].quality);
             heldItem.ChangeSprite();
-            
+
             inventory.addExpenses(heldItem.GetItemCost());
-        } else {
+        }
+        else
+        {
             inventory.removeExpenses(heldItem.GetItemCost());
             DestroyChildren();
         }
@@ -65,12 +67,15 @@ public class PlayerInventory : MonoBehaviour
 
     public void PickSword(string swordName, float swordPrice, Sprite hilt, Sprite blade)
     {
-        Instantiate(swordPrefab, transform);
-        sword = this.GetComponentInChildren<Sword>();
-        sword.SetSwordName(swordName);
-        sword.SetSwordPrice(swordPrice);
-        sword.SetSprites(hilt, blade);
-        sword.ChangeSprites();
+        if (heldItem == null && heldSword == null)
+        {
+            Instantiate(swordPrefab, transform);
+            heldSword = this.GetComponentInChildren<Sword>();
+            heldSword.SetSwordName(swordName);
+            heldSword.SetSwordPrice(swordPrice);
+            heldSword.SetSprites(hilt, blade);
+            heldSword.ChangeSprites();
+        }
     }
 
     public void DestroyChildren()

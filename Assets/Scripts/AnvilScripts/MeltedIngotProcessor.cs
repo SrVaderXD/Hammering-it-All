@@ -7,7 +7,7 @@ public class MeltedIngotProcessor : MonoBehaviour
     BladeData bladeData;
     public void VaildateHeldItem(PlayerInventory playerInventory)
     {
-        if (playerInventory.heldItem != null)
+        if (playerInventory.heldItem != null && playerInventory.heldSword == null)
         {
             if (playerInventory.heldItem.GetIsMelted())
             {
