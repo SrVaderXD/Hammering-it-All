@@ -30,12 +30,10 @@ public class PlayerInventory : MonoBehaviour
             heldItem.SetIsMelted(storageInventory[itemIndex].isMelted);
             heldItem.SetItemQuality(storageInventory[itemIndex].quality);
             heldItem.ChangeSprite();
-
-            inventory.addExpenses(heldItem.GetItemCost());
-        }
-        else
-        {
-            inventory.removeExpenses(heldItem.GetItemCost());
+            
+            inventory.AddExpenses(heldItem.GetItemCost());
+        } else {
+            inventory.RemoveExpenses(heldItem.GetItemCost());
             DestroyChildren();
         }
     }

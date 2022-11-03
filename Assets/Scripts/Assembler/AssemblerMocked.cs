@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class AssemblerMocked : MonoBehaviour
 {
-    [SerializeField] Item blade;
-    [SerializeField] Item hilt;
+    Item blade;
+    Item hilt;
 
     public void ValidateHeldItem(PlayerInventory playerInventory)
     {
@@ -53,8 +53,8 @@ public class AssemblerMocked : MonoBehaviour
     public void AssembleItems(PlayerInventory playerInventory)
     {
         //TODO: mini game
-        string swordName = hilt.GetItemName() + " " + "Sword";
-        float swordPrice = hilt.GetItemProfit();
+        string swordName = blade.GetItemName() + " " + hilt.GetItemName() + " " + "Sword";
+        float swordPrice = blade.GetItemProfit() + hilt.GetItemProfit();
         Sprite bladeSprite = blade.GetItemSprite();
         Sprite hiltSprite = hilt.GetItemSprite();
         playerInventory.PickSword(swordName, swordPrice, hiltSprite, bladeSprite);
