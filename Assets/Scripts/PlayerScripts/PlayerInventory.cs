@@ -29,9 +29,9 @@ public class PlayerInventory : MonoBehaviour
             heldItem.SetItemQuality(storageInventory[itemIndex].quality);
             heldItem.ChangeSprite();
             
-            inventory.addExpenses(heldItem.GetItemCost());
+            inventory.AddExpenses(heldItem.GetItemCost());
         } else {
-            inventory.removeExpenses(heldItem.GetItemCost());
+            inventory.RemoveExpenses(heldItem.GetItemCost());
             DestroyChildren();
         }
     }
