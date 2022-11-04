@@ -80,5 +80,6 @@ public class PlayerInventory : MonoBehaviour
     {
         Destroy(transform.GetChild(0).gameObject);
         heldItem = null;
+        heldSword = null;
     }
 }

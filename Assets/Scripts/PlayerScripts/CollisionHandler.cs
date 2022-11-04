@@ -11,6 +11,7 @@ public class CollisionHandler : MonoBehaviour
     IngotPileMockedInventory ingotPileInventory;
     MiscChestMockedInventory miscChestMockedInventory;
     AssemblerMocked assemblerMocked;
+    DeliverOrder deliverOrder;
     bool furnace1StillColliding;
     bool furnace2StillColliding;
     bool assemblerStillColliding;
@@ -70,6 +71,12 @@ public class CollisionHandler : MonoBehaviour
             Debug.Log("Open Assembler Menu");
             assemblerMocked = col.gameObject.transform.parent.GetComponent<AssemblerMocked>();
             assemblerMocked.ValidateHeldItem(playerInventory);
+        }
+
+        else if (col.gameObject.CompareTag("DeliverPoint"))
+        {
+            deliverOrder = col.gameObject.transform.parent.GetComponent<DeliverOrder>();
+            deliverOrder.Deliver(playerInventory);
         }
     }
 
