@@ -29,7 +29,7 @@ public class AssemblerMocked : MonoBehaviour
             child.name = "Blade";
             child.transform.parent = this.transform;
             child.localPosition = new Vector3(0.75f, 0f, 0f);
-            blade = transform.Find("Blade").GetComponent<Item>();
+            blade = this.transform.Find("Blade").GetComponent<Item>();
             playerInventory.heldItem = null;
             blade.ChangeOrderInLayer("Item");
         }
@@ -41,7 +41,7 @@ public class AssemblerMocked : MonoBehaviour
             child.name = "Hilt";
             child.transform.parent = this.transform;
             child.localPosition = Vector3.zero;
-            hilt = transform.Find("Hilt").GetComponent<Item>();
+            hilt = this.transform.Find("Hilt").GetComponent<Item>();
             playerInventory.heldItem = null;
             hilt.ChangeOrderInLayer("Item");
         }
