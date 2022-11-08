@@ -839,11 +839,50 @@ Transform:
   m_Father: {fileID: 951821935}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &304891024 stripped
+--- !u!1 &384989950
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 7716241690880322141, guid: d92f6982d8e4c4d95bfbe4124142be92, type: 3}
-  m_PrefabInstance: {fileID: 1905635836}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 384989952}
+  - component: {fileID: 384989951}
+  m_Layer: 0
+  m_Name: PowerBarGame
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &384989951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384989950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43968343ad2614b3a8ff14ac43ef9421, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &384989952
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384989950}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &399707698 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1191768824842134623, guid: 7ff691708c40e4215a59f845263670cd, type: 3}
@@ -4330,18 +4369,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7716241690759381395, guid: d92f6982d8e4c4d95bfbe4124142be92, type: 3}
   m_PrefabInstance: {fileID: 1905635836}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1905635842
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 304891024}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15b685a2b5cdc44498fda83119900ad2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &853549819617433969 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7716241690759381395, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}

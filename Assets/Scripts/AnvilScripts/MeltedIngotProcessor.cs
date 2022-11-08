@@ -4,7 +4,14 @@ using UnityEngine;
 
 public class MeltedIngotProcessor : MonoBehaviour
 {
+    PowerBarMiniGame powerBarMiniGame;
     BladeData bladeData;
+
+    void Start()
+    {
+        powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
+    }
+
     public void VaildateHeldItem(PlayerInventory playerInventory)
     {
         if (playerInventory.heldItem != null && playerInventory.heldSword == null)
@@ -29,6 +36,7 @@ public class MeltedIngotProcessor : MonoBehaviour
     void StartHammering(PlayerInventory playerInventory)
     {
         //TODO:mini game
+        //powerBarMiniGame.SetInMiniGame(true);
         bladeData = GetComponent<BladeData>();
         playerInventory.heldItem.SetItemSprite(bladeData.GetSprite(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.ChangeSprite();

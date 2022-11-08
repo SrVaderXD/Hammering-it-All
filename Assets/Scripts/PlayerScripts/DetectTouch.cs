@@ -8,15 +8,22 @@ public class DetectTouch : MonoBehaviour
     IngotProcessor ingotProcessor;
     AssemblerMocked assemblerMocked;
     CollisionHandler collisionHandler;
+    PowerBarMiniGame powerBarMiniGame;
+
     void Awake()
     {
         playerInventory = FindObjectOfType<PlayerInventory>();
         ingotProcessor = FindObjectOfType<IngotProcessor>();
         assemblerMocked = FindObjectOfType<AssemblerMocked>();
         collisionHandler = FindObjectOfType<CollisionHandler>();
+        powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
     }
+
     public Transform DetectTouchedObject(Touch touch)
     {
+        if (powerBarMiniGame.GetInMiniGame())
+            return null;
+            
         Ray ray = Camera.main.ScreenPointToRay(touch.position);
         RaycastHit raycastHit;
 
