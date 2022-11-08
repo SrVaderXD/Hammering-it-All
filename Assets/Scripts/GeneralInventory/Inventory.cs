@@ -7,12 +7,15 @@ public class Inventory
 {
    private List<Item> itemList;
    public float shopExpanses {get; private set; }
-   public Inventory() {
+   private ItemAssets itemAssets;
+   public Inventory() 
+   {
       itemList = new List<Item>();
+      itemAssets = new ItemAssets();
       Item bronzeIngot = new Item();
       bronzeIngot.SetItemName("bronzeIngot");
       bronzeIngot.SetItemType("ingot");
-      // bronzeIngot.SetItemSprite();
+      bronzeIngot.SetItemSprite(itemAssets.bronzeIngotSprite);
       bronzeIngot.SetItemCost(1.0f);
       bronzeIngot.SetItemProfit(0.0f);
       bronzeIngot.SetItemHardness(1);
@@ -22,7 +25,7 @@ public class Inventory
       Item ironIngot = new Item();
       ironIngot.SetItemName("ironIngot");
       ironIngot.SetItemType("ingot");
-      // ironIngot.SetItemSprite();
+      ironIngot.SetItemSprite(itemAssets.ironIngotSprite);
       ironIngot.SetItemCost(2.0f);
       ironIngot.SetItemProfit(0.0f);
       ironIngot.SetItemHardness(2);
@@ -32,17 +35,27 @@ public class Inventory
       Item goldIngot = new Item();
       goldIngot.SetItemName("goldIngot");
       goldIngot.SetItemType("ingot");
-      // goldIngot.SetItemSprite();
+      goldIngot.SetItemSprite(itemAssets.goldIngotSprite);
       goldIngot.SetItemCost(3.0f);
       goldIngot.SetItemProfit(0.0f);
       goldIngot.SetItemHardness(3);
       goldIngot.SetIsMelted(false);
       goldIngot.SetItemQuality(0.0f);
 
+      Item woodMisc = new Item();
+      woodMisc.SetItemName("woodMisc");
+      woodMisc.SetItemType("misc");
+      woodMisc.SetItemSprite(itemAssets.woodMiscSprite);
+      woodMisc.SetItemCost(3.0f);
+      woodMisc.SetItemProfit(0.0f);
+      woodMisc.SetItemHardness(3);
+      woodMisc.SetIsMelted(false);
+      woodMisc.SetItemQuality(0.0f);
+
       AddItem(bronzeIngot);
       AddItem(ironIngot);
       AddItem(goldIngot);
-      Debug.Log("Itens no inventario: " + itemList.Count);
+      AddItem(woodMisc);
    }
 
    public void AddItem(Item item){
@@ -58,6 +71,18 @@ public class Inventory
       List<Item> resultList = new List<Item>();
       foreach (Item aitem in GetItemList()){
             if(aitem.GetItemType() == "ingot")
+            {
+               resultList.Add(aitem);
+            }
+      }
+      return resultList;
+   }
+
+   public List<Item> GetMiscChestItems()
+   {
+      List<Item> resultList = new List<Item>();
+      foreach (Item aitem in GetItemList()){
+            if(aitem.GetItemType() == "misc")
             {
                resultList.Add(aitem);
             }

@@ -10,7 +10,7 @@ public class ItemAssets : MonoBehaviour
         Instance = this;
     }
 
-    public Sprite bronzeIngotSprite;
+    public Sprite bronzeIngotSprite; 
     public Sprite ironIngotSprite;
     public Sprite goldIngotSprite;
     public Sprite woodMiscSprite;
