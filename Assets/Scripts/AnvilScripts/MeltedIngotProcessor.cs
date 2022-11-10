@@ -35,14 +35,14 @@ public class MeltedIngotProcessor : MonoBehaviour
 
     void StartHammering(PlayerInventory playerInventory)
     {
-        //TODO:mini game
-        //powerBarMiniGame.SetInMiniGame(true);
+        powerBarMiniGame.gameObject.SetActive(true);
+        powerBarMiniGame.StartMiniGame();
+        powerBarMiniGame.SetInMiniGame(true);
         bladeData = GetComponent<BladeData>();
         playerInventory.heldItem.SetItemSprite(bladeData.GetSprite(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.ChangeSprite();
         playerInventory.heldItem.SetItemName(bladeData.GetBladeName(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.SetItemType("Blade");
-        playerInventory.heldItem.SetItemQuality(1f);
         playerInventory.heldItem.SetItemProfit
         (
             playerInventory.heldItem.GetItemProfit() * playerInventory.heldItem.GetItemQuality()
