@@ -13,7 +13,7 @@ public class Item : MonoBehaviour
     [SerializeField] int hardness;
     [SerializeField] bool isMelted;
     [SerializeField] float quality;
-
+    private ItemAssets itemAssets = new ItemAssets();
     public enum ItemType
     {
         Ingot,
