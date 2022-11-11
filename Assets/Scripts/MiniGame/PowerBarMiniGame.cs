@@ -13,11 +13,20 @@ public class PowerBarMiniGame : MonoBehaviour
     bool powerIsIncreasing = true;
     bool barOn = true;
     GameObject miniGameCanvas;
+    int numberOfMiniGames;
+    List<float> qualities = new List<float>();
+    string placeToStartMiniGame;
+    MeltedIngotProcessor meltedIngotProcessor;
+    MiscProcessor miscProcessor;
+    Assembler assembler;
 
     void Start()
     {
         miniGameCanvas = GameObject.Find("MiniGameCanvas");
         miniGameCanvas.SetActive(false);
+        meltedIngotProcessor = FindObjectOfType<MeltedIngotProcessor>();
+        miscProcessor = FindObjectOfType<MiscProcessor>();
+        assembler = FindObjectOfType<Assembler>();
     }
 
     //GETTERS
@@ -32,10 +41,13 @@ public class PowerBarMiniGame : MonoBehaviour
         this.inMiniGame = inMiniGame;
     }
 
-    public void StartMiniGame()
+    public void StartMiniGame(int timesWillPlay, string placeToStartMiniGame)
     {
         miniGameCanvas.SetActive(true);
+        this.placeToStartMiniGame = placeToStartMiniGame;
+        numberOfMiniGames = timesWillPlay;
         barOn = true;
+        currentPowerBarValue = Random.Range(0, 101);
         StartCoroutine(UpdatePowerBar());
     }
 
@@ -49,6 +61,7 @@ public class PowerBarMiniGame : MonoBehaviour
 
                 if (currentPowerBarValue <= 0)
                 {
+                    currentPowerBarValue = 0;
                     powerIsIncreasing = true;
                 }
             }
@@ -65,12 +78,14 @@ public class PowerBarMiniGame : MonoBehaviour
 
             float fill = currentPowerBarValue / maxPowerBarValue;
             powerBarMask.fillAmount = fill;
+
             yield return new WaitForSeconds(0.02f);
 
-            if (Input.touchCount > 0)
+            if ((Input.touchCount > 0) && (Input.GetTouch(0).phase == TouchPhase.Began))
             {
-                SetQuality();
+                AddQualityToList(fill);
                 barOn = false;
+                numberOfMiniGames--;
                 StartCoroutine(TurnOffPowerBar());
             }
         }
@@ -80,13 +95,42 @@ public class PowerBarMiniGame : MonoBehaviour
     IEnumerator TurnOffPowerBar()
     {
         yield return new WaitForSeconds(1f);
-        this.gameObject.SetActive(false);
-        miniGameCanvas.SetActive(false);
-        SetInMiniGame(false);
+        if (numberOfMiniGames > 0)
+        {
+            miniGameCanvas.SetActive(false);
+            StartMiniGame(numberOfMiniGames, placeToStartMiniGame);
+        }
+
+        else
+        {
+            miniGameCanvas.SetActive(false);
+            SetInMiniGame(false);
+
+            if (placeToStartMiniGame == "Anvil")
+                meltedIngotProcessor.CreateBlade(AverageQuality());
+
+            else if (placeToStartMiniGame == "Smithing Table")
+                miscProcessor.CreateHilt(AverageQuality());
+
+            else if (placeToStartMiniGame == "Assembler")
+                assembler.AssembleItems(AverageQuality());
+        }
     }
 
-    public void SetQuality()
+    void AddQualityToList(float quality)
     {
-        Debug.Log("Setting quality to item");
+        qualities.Add(quality);
+    }
+
+    float AverageQuality()
+    {
+        float sumQuality = 0f;
+        for (int i = 0; i < qualities.Count; i++)
+        {
+            sumQuality += qualities[i];
+        }
+        sumQuality = sumQuality / qualities.Count;
+
+        return sumQuality;
     }
 }

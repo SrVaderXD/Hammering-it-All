@@ -6,10 +6,12 @@ public class MeltedIngotProcessor : MonoBehaviour
 {
     PowerBarMiniGame powerBarMiniGame;
     BladeData bladeData;
+    PlayerInventory playerInventory;
 
     void Start()
     {
         powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
+        playerInventory = FindObjectOfType<PlayerInventory>();
     }
 
     public void VaildateHeldItem(PlayerInventory playerInventory)
@@ -18,7 +20,7 @@ public class MeltedIngotProcessor : MonoBehaviour
         {
             if (playerInventory.heldItem.GetIsMelted())
             {
-                StartHammering(playerInventory);
+                StartHammering();
             }
 
             else
@@ -33,16 +35,21 @@ public class MeltedIngotProcessor : MonoBehaviour
         }
     }
 
-    void StartHammering(PlayerInventory playerInventory)
+    void StartHammering()
     {
         powerBarMiniGame.gameObject.SetActive(true);
-        powerBarMiniGame.StartMiniGame();
         powerBarMiniGame.SetInMiniGame(true);
+        powerBarMiniGame.StartMiniGame(playerInventory.heldItem.GetItemHardness(), "Anvil");
+    }
+
+    public void CreateBlade(float averageQuality)
+    {
         bladeData = GetComponent<BladeData>();
         playerInventory.heldItem.SetItemSprite(bladeData.GetSprite(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.ChangeSprite();
         playerInventory.heldItem.SetItemName(bladeData.GetBladeName(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.SetItemType("Blade");
+        playerInventory.heldItem.SetItemQuality(averageQuality);
         playerInventory.heldItem.SetItemProfit
         (
             playerInventory.heldItem.GetItemProfit() * playerInventory.heldItem.GetItemQuality()
