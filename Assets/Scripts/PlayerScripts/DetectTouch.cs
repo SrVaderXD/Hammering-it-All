@@ -6,17 +6,24 @@ public class DetectTouch : MonoBehaviour
 {
     PlayerInventory playerInventory;
     IngotProcessor ingotProcessor;
-    AssemblerMocked assemblerMocked;
+    Assembler assembler;
     CollisionHandler collisionHandler;
+    PowerBarMiniGame powerBarMiniGame;
+
     void Awake()
     {
         playerInventory = FindObjectOfType<PlayerInventory>();
         ingotProcessor = FindObjectOfType<IngotProcessor>();
-        assemblerMocked = FindObjectOfType<AssemblerMocked>();
+        assembler = FindObjectOfType<Assembler>();
         collisionHandler = FindObjectOfType<CollisionHandler>();
+        powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
     }
+
     public Transform DetectTouchedObject(Touch touch)
     {
+        if (powerBarMiniGame.GetInMiniGame())
+            return null;
+
         Ray ray = Camera.main.ScreenPointToRay(touch.position);
         RaycastHit raycastHit;
 
@@ -64,9 +71,9 @@ public class DetectTouch : MonoBehaviour
 
             else if (raycastHit.collider.CompareTag("Assembler"))
             {
-                if (assemblerMocked.CheckIfTableIsFull() && collisionHandler.GetAssemblerStillColliding())
+                if (assembler.CheckIfTableIsFull() && collisionHandler.GetAssemblerStillColliding())
                 {
-                    assemblerMocked.AssembleItems(playerInventory);
+                    assembler.StartHammering();
                     return null;
                 }
                 return GameObject.FindGameObjectsWithTag("Assembler")[0].transform.Find("Waypoint");

@@ -123,6 +123,7 @@ GameObject:
   - component: {fileID: 7716241690759381397}
   - component: {fileID: 7716241690759381394}
   - component: {fileID: 1905635842}
+  - component: {fileID: 6062254539432924212}
   m_Layer: 6
   m_Name: DeliverPoint
   m_TagString: DeliverPoint
@@ -213,6 +214,18 @@ BoxCollider:
   m_Size: {x: 1.0097737, y: 1.0024753, z: 0.20000003}
   m_Center: {x: -0.0051510334, y: 0.0012384653, z: 0}
 --- !u!114 &1905635842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7716241690880322141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15b685a2b5cdc44498fda83119900ad2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6062254539432924212
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

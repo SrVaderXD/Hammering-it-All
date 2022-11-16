@@ -2,16 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AssemblerMocked : MonoBehaviour
+public class Assembler : MonoBehaviour
 {
     Item blade;
     Item hilt;
+    PowerBarMiniGame powerBarMiniGame;
+    PlayerInventory playerInventory;
 
-    public void ValidateHeldItem(PlayerInventory playerInventory)
+    void Start()
+    {
+        powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
+        playerInventory = FindObjectOfType<PlayerInventory>();
+    }
+
+    public void ValidateHeldItem()
     {
         if (playerInventory.heldItem != null)
         {
-            PlaceItemOnTable(playerInventory);
+            PlaceItemOnTable();
         }
 
         else
@@ -20,7 +28,7 @@ public class AssemblerMocked : MonoBehaviour
         }
     }
 
-    void PlaceItemOnTable(PlayerInventory playerInventory)
+    void PlaceItemOnTable()
     {
         if (playerInventory.heldItem.GetItemType() == "Blade" && blade == null)
         {
@@ -50,21 +58,32 @@ public class AssemblerMocked : MonoBehaviour
             Debug.Log("Wrong item or it's occupied");
     }
 
-    public void AssembleItems(PlayerInventory playerInventory)
+    public void StartHammering()
     {
-        //TODO: mini game
+        powerBarMiniGame.gameObject.SetActive(true);
+        powerBarMiniGame.SetInMiniGame(true);
+        powerBarMiniGame.StartMiniGame(1, "Assembler");
+    }
+    public void AssembleItems(float assembleQuality)
+    {
         string swordName = blade.GetItemName() + " " + hilt.GetItemName() + " " + "Sword";
         float swordPrice = blade.GetItemProfit() + hilt.GetItemProfit();
+        float newPrice = swordPrice - (swordPrice * (1 - assembleQuality));
+        newPrice = Mathf.Round(newPrice);
         Sprite bladeSprite = blade.GetItemSprite();
         Sprite hiltSprite = hilt.GetItemSprite();
-        playerInventory.PickSword(swordName, swordPrice, hiltSprite, bladeSprite);
+        playerInventory.PickSword(swordName, newPrice, hiltSprite, bladeSprite);
         CleanTable();
     }
 
     public bool CheckIfTableIsFull()
     {
         if (blade != null && hilt != null)
-            return true;
+            if (playerInventory.heldItem == null && playerInventory.heldSword == null)
+                return true;
+
+            else
+                return false;
 
         return false;
     }
