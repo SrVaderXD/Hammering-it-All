@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 405348678153740243}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.63, y: -4.171, z: 0.15700448}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 0.8}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 8, y: 8, z: 5.3333335}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1835032812059060916}
   - {fileID: 7268097997665374978}
@@ -75,9 +75,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -194768507
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: 4
-  m_Sprite: {fileID: 21300000, guid: 9a1987c561ec24eb5b97fd10c883ca5f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a52600738207c4434ac6602f7c8e2ab2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -99,8 +99,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 2.4378343, y: 1.3461449, z: 0.20000002}
-  m_Center: {x: -0.06656718, y: -0.026626468, z: 0}
+  m_Size: {x: 0.38, y: 0.2, z: 0.20000002}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1619274392950760533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159,7 +159,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.07501888, y: -0.4052452}
+  m_Offset: {x: -0.07501888, y: -0.05}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -170,7 +170,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 5.1015205, y: 2.0864174}
+  m_Size: {x: 0.83, y: 0.29}
   m_EdgeRadius: 0
 --- !u!50 &8261195894734304880
 Rigidbody2D:
