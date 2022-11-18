@@ -3491,31 +3491,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &959317467 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3493561900397772383, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
-  m_PrefabInstance: {fileID: 3493561900177529271}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &959317485
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 959317467}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1 &963815628
 GameObject:
   m_ObjectHideFlags: 0
@@ -5220,8 +5195,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 959317476, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
+    m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
 --- !u!1001 &5211486909628233165
 PrefabInstance:
@@ -5415,7 +5389,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7268097996100752505, guid: 9cc17081c51924ee29a95cf7a15b6fea, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.32
+      value: -4.35
       objectReference: {fileID: 0}
     - target: {fileID: 7268097996100752505, guid: 9cc17081c51924ee29a95cf7a15b6fea, type: 3}
       propertyPath: m_LocalPosition.z
