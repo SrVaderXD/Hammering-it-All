@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1792
     height: 966
   m_ShowMode: 4
-  m_Title: Inspector
+  m_Title: Hierarchy
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 350}
   m_MaxSize: {x: 10000, y: 10000}
@@ -119,7 +119,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 200}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 95
+  controlID: 91
 --- !u!114 &6
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -335,9 +335,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 48610000
-      m_LastClickedID: 24904
-      m_ExpandedIDs: 2cfbffff76610000
+      m_SelectedIDs: 9ca20000
+      m_LastClickedID: 41628
+      m_ExpandedIDs: 8edaffffc6daffff9cdbffff94dcffffccdcffffa2ddffff72deffffaadeffff06e1ffffaee6ffffdae8ffff22e9ffff7eebfffffcf0ffff44f1ffffa0f3ffffbef5ffff06f6ffff62f8ffff24fbffff7c610000e6810000088b0000448b00009c8b0000b28b0000588d0000069e00009aa20000e0a20000f6a20000faa2000006a30000
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -353,7 +353,7 @@ MonoBehaviour:
         m_IsRenaming: 0
         m_OriginalEventType: 11
         m_IsRenamingFilename: 0
-        m_ClientGUIView: {fileID: 0}
+        m_ClientGUIView: {fileID: 8}
       m_SearchString: 
     m_ExpandedScenes: []
     m_CurrenRootInstanceID: 0
@@ -608,9 +608,9 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
-    m_Target: {x: 0.8155177, y: 0.09876173, z: 14.256734}
+    m_Target: {x: -0.49471897, y: 0.16643028, z: 14.211761}
     speed: 2
-    m_Value: {x: 0.8127244, y: 0.09765218, z: 14.256679}
+    m_Value: {x: -0.49471897, y: 0.16643028, z: 14.211761}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -661,9 +661,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 7.313431
+    m_Target: 7.3612013
     speed: 2
-    m_Value: 7.31892
+    m_Value: 7.3612013
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -821,22 +821,22 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scripts/PlayerScripts
+    - Assets/ScriptableObjects
     m_Globs: []
     m_OriginalText: 
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Scripts/PlayerScripts
+  - Assets/ScriptableObjects
   m_LastFoldersGridSize: -1
   m_LastProjectPath: /Users/srvader/Documents/Projects/Games/Hammering-it-All
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
     scrollPos: {x: 0, y: 72}
-    m_SelectedIDs: 22730000
-    m_LastClickedID: 29474
-    m_ExpandedIDs: 000000008463000086630000886300008a6300008c6300008e63000090630000
+    m_SelectedIDs: 1a6f0000
+    m_LastClickedID: 28442
+    m_ExpandedIDs: 000000008a6300008c6300008e63000090630000926300009463000096630000206b000000ca9a3b
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -864,7 +864,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 000000008463000086630000886300008a6300008c6300008e63000090630000
+    m_ExpandedIDs: 000000008a6300008c6300008e63000090630000926300009463000096630000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -889,8 +889,8 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: 5c930000
-    m_LastClickedInstanceID: 37724
+    m_SelectedInstanceIDs: b4c5ffff
+    m_LastClickedInstanceID: -14924
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: c6230000406f0000e0610000f4610000
     m_RenameOverlay:

@@ -130,7 +130,7 @@ public class PowerBarMiniGame : MonoBehaviour
             sumQuality += qualities[i];
         }
         sumQuality = sumQuality / qualities.Count;
-
+        qualities.Clear();
         return sumQuality;
     }
 }
