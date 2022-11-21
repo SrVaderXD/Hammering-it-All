@@ -19,6 +19,7 @@ public class UI_Request : MonoBehaviour
     private Inventory inventory;
     private int x = 1207;
     private int y = 0;
+    
     void Awake() 
     {
         request = new Request();
