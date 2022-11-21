@@ -5,19 +5,17 @@ using UnityEngine;
 public class PlayerInventory : MonoBehaviour
 {
     [SerializeField] GameObject itemPrefab;
-    [SerializeField] GameObject swordPrefab;
     public Item heldItem;
-    public Sword heldSword;
     public Inventory inventory = new Inventory();
 
     void Awake()
-    {
+    {      
         // ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
     }
 
     public void PickItemFromStorage(List<ItemSO> storageInventory, int itemIndex)
     {
-        if (heldItem == null && heldSword == null)
+        if (heldItem == null)
         {
             Instantiate(itemPrefab, transform);
             heldItem = this.GetComponentInChildren<Item>();
@@ -31,14 +29,16 @@ public class PlayerInventory : MonoBehaviour
             heldItem.SetItemQuality(storageInventory[itemIndex].quality);
             heldItem.ChangeSprite();
             
-            inventory.AddExpenses(heldItem.GetItemCost());
+            inventory.addExpenses(heldItem.GetItemCost());
         } else {
-            inventory.RemoveExpenses(heldItem.GetItemCost());
+            inventory.removeExpenses(heldItem.GetItemCost());
             DestroyChildren();
         }
     }
 
     public void PickItemFromFurnace(IngotProcessor ingotProcessor)
+    //TODO: tocar no forno quando estiver pronto para pegar, 
+    //talvez colocar uma hitbox que fica ativa quando isPickable = true
     {
         if (heldItem == null)
         {
@@ -63,23 +63,9 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    public void PickSword(string swordName, float swordPrice, Sprite hilt, Sprite blade)
-    {
-        if (heldItem == null && heldSword == null)
-        {
-            Instantiate(swordPrefab, transform);
-            heldSword = this.GetComponentInChildren<Sword>();
-            heldSword.SetSwordName(swordName);
-            heldSword.SetSwordPrice(swordPrice);
-            heldSword.SetSprites(hilt, blade);
-            heldSword.ChangeSprites();
-        }
-    }
-
     public void DestroyChildren()
     {
         Destroy(transform.GetChild(0).gameObject);
         heldItem = null;
-        heldSword = null;
     }
 }

@@ -77,7 +77,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.20931768, y: -0.43646756}
+  m_Offset: {x: -0.2093178, y: -0.40524518}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -88,7 +88,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 4.832923, y: 2.0239727}
+  m_Size: {x: 4.832923, y: 2.0864174}
   m_EdgeRadius: 0
 --- !u!50 &1142962769
 Rigidbody2D:
@@ -187,7 +187,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -194768507
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: 9a1987c561ec24eb5b97fd10c883ca5f, type: 3}
   m_Color: {r: 0.9150943, g: 0.6580737, b: 0.2978373, a: 1}

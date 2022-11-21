@@ -204,6 +204,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemPrefab: {fileID: 4097368211831636270, guid: a0dcd6fa18d2146d0b3a6a37c6e4128d, type: 3}
-  swordPrefab: {fileID: 6227841092470465491, guid: eda2c1b487c494dc18d40300cb1c0253, type: 3}
   heldItem: {fileID: 0}
-  sword: {fileID: 0}

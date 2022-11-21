@@ -90,22 +90,19 @@ public class Inventory
       return resultList;
    }
 
-   public float GetExpenses(){
-      return this.shopExpanses;
-   }
-   public void AddExpenses(float cost)
+   public void addExpenses(float cost)
    {
       this.shopExpanses += cost;
-      Debug.Log("Gastos: " + GetExpenses());
+      Debug.Log("Gastos: " + this.shopExpanses);
    }
 
-   public void RemoveExpenses(float cost)
+   public void removeExpenses(float cost)
    {
       this.shopExpanses -= cost;
       Debug.Log("Gastos: " + this.shopExpanses);
    }
 
-   public void ResetExpenses()
+   public void resetExpenses()
    {
       this.shopExpanses = 0.0f;
    }
