@@ -5,9 +5,17 @@ using UnityEngine;
 public class MiscProcessor : MonoBehaviour
 {
     HiltData hiltData;
+    PowerBarMiniGame powerBarMiniGame;
+    PlayerInventory playerInventory;
+
+    void Start()
+    {
+        powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
+        playerInventory = FindObjectOfType<PlayerInventory>();
+    }
     public void VaildateHeldItem(PlayerInventory playerInventory)
     {
-        if (playerInventory.heldItem != null)
+        if (playerInventory.heldItem != null && playerInventory.heldSword == null)
         {
             if (playerInventory.heldItem.GetItemType() == "Misc")
             {
@@ -28,13 +36,19 @@ public class MiscProcessor : MonoBehaviour
 
     void StartHammering(PlayerInventory playerInventory)
     {
-        //TODO:mini game
+        powerBarMiniGame.gameObject.SetActive(true);
+        powerBarMiniGame.SetInMiniGame(true);
+        powerBarMiniGame.StartMiniGame(playerInventory.heldItem.GetItemHardness(), "Smithing Table");
+    }
+
+    public void CreateHilt(float averageQuality)
+    {
         hiltData = GetComponent<HiltData>();
         playerInventory.heldItem.SetItemSprite(hiltData.GetSprite(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.ChangeSprite();
         playerInventory.heldItem.SetItemName(hiltData.GetHiltName(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.SetItemType("Hilt");
-        playerInventory.heldItem.SetItemQuality(1f);
+        playerInventory.heldItem.SetItemQuality(averageQuality);
         playerInventory.heldItem.SetItemProfit
         (
             playerInventory.heldItem.GetItemProfit() * playerInventory.heldItem.GetItemQuality()

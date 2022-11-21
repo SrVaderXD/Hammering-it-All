@@ -10,8 +10,12 @@ public class CollisionHandler : MonoBehaviour
     MiscProcessor miscProcessor;
     IngotPileMockedInventory ingotPileInventory;
     MiscChestMockedInventory miscChestMockedInventory;
-    AssemblerMocked assemblerMocked;
-    bool stillColliding;
+    Assembler assembler;
+    DeliverOrder deliverOrder;
+    bool furnace1StillColliding;
+    bool furnace2StillColliding;
+    bool assemblerStillColliding;
+
 
     void Start()
     {
@@ -27,6 +31,7 @@ public class CollisionHandler : MonoBehaviour
             meltedIngotProcessor = col.gameObject.transform.parent.GetComponent<MeltedIngotProcessor>();
             meltedIngotProcessor.VaildateHeldItem(playerInventory);
         }
+
         else if (col.gameObject.CompareTag("Furnace1"))
         {
             ingotProcessor = col.gameObject.transform.parent.GetComponent<IngotProcessor>();
@@ -34,6 +39,7 @@ public class CollisionHandler : MonoBehaviour
             if (ingotProcessor.GetItemIsPickable())
                 playerInventory.PickItemFromFurnace(ingotProcessor);
         }
+
         else if (col.gameObject.CompareTag("Furnace2"))
         {
             ingotProcessor = col.gameObject.transform.parent.GetComponent<IngotProcessor>();
@@ -41,44 +47,70 @@ public class CollisionHandler : MonoBehaviour
             if (ingotProcessor.GetItemIsPickable())
                 playerInventory.PickItemFromFurnace(ingotProcessor);
         }
+
         else if (col.gameObject.CompareTag("SmithingTable"))
         {
             miscProcessor = col.gameObject.transform.parent.GetComponent<MiscProcessor>();
             miscProcessor.VaildateHeldItem(playerInventory);
         }
+
         else if (col.gameObject.CompareTag("MiscChest"))
         {
             Debug.Log("Open MiscChest Menu");
             playerInventory.PickItemFromStorage(miscChestMockedInventory.miscMaterials, 0);
         }
+
         else if (col.gameObject.CompareTag("IngotPile"))
         {
             Debug.Log("Open IngotPile Menu");
             playerInventory.PickItemFromStorage(ingotPileInventory.ingots, 0);
         }
+
         else if (col.gameObject.CompareTag("Assembler"))
         {
             Debug.Log("Open Assembler Menu");
-            assemblerMocked = col.gameObject.transform.parent.GetComponent<AssemblerMocked>();
-            assemblerMocked.ValidateHeldItem(playerInventory);
+            assembler = col.gameObject.transform.parent.GetComponent<Assembler>();
+            assembler.ValidateHeldItem();
+        }
+
+        else if (col.gameObject.CompareTag("DeliverPoint"))
+        {
+            deliverOrder = col.gameObject.transform.parent.GetComponent<DeliverOrder>();
+            deliverOrder.Deliver(playerInventory);
         }
     }
 
     void OnCollisionStay2D(Collision2D col)
     {
-        if (col.gameObject.CompareTag("Furnace1") || col.gameObject.CompareTag("Furnace2"))
-        {
-            stillColliding = true;
-        }
+        if (col.gameObject.CompareTag("Furnace1"))
+            furnace1StillColliding = true;
+
+        else if (col.gameObject.CompareTag("Furnace2"))
+            furnace2StillColliding = true;
+
+        else if (col.gameObject.CompareTag("Assembler"))
+            assemblerStillColliding = true;
 
         else
         {
-            stillColliding = false;
+            furnace1StillColliding = false;
+            furnace2StillColliding = false;
+            assemblerStillColliding = false;
         }
     }
 
-    public bool GetStillColliding()
+    public bool GetFurnace1StillColliding()
     {
-        return stillColliding;
+        return furnace1StillColliding;
+    }
+
+    public bool GetFurnace2StillColliding()
+    {
+        return furnace2StillColliding;
+    }
+
+    public bool GetAssemblerStillColliding()
+    {
+        return assemblerStillColliding;
     }
 }
