@@ -54,7 +54,7 @@ public class PlayerMovement : MonoBehaviour
             if (currentTarget == null || currentTarget != target)
             {
                 currentTarget = target;
-                Move();
+                // Move();
                 FollowPath();
             }
         }
