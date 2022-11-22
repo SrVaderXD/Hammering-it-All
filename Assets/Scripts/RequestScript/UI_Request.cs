@@ -31,7 +31,7 @@ public class UI_Request : MonoBehaviour
         requestSlotContainer = transform.Find("requestSlotContainer");
         requestSlotTemplate = requestSlotContainer.Find("requestSlotTemplate");
         itemsData = FindObjectOfType<ItemsData>();
-        createRequest(true, 1);
+        createRequest(true, 3);
     }
 
     private void createRequest(bool showRequest, int numberOfRequests)
@@ -50,7 +50,7 @@ public class UI_Request : MonoBehaviour
             RectTransform requestSlotRectTransform = Instantiate(requestSlotTemplate, requestSlotContainer).GetComponent<RectTransform>();
             requestSlotRectTransform.name = requestName(hiltMaterial, bladeMaterial);
             requestSlotRectTransform.gameObject.SetActive(showRequest);
-            requestSlotRectTransform.anchoredPosition = new Vector2(0, y);
+            requestSlotRectTransform.anchoredPosition = new Vector2(30, y);
             
             Image bladeMaterialImage = requestSlotRectTransform.Find("bladeMaterialSlot").GetComponent<Image>();
             Image hiltMaterialImage = requestSlotRectTransform.Find("hiltMaterialSlot").GetComponent<Image>();
