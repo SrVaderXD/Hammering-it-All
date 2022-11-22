@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9242f5138571b4773b17be6cb71b2ac9
+guid: c33e53f458b89413899ff0351984b6e0
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -129,13 +129,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tableSkin_blade
+      name: chest-sprite_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 37
-        height: 18
+        width: 12
+        height: 12
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,19 +143,61 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb7098c6aaaf849169d7f638d08ff767
-      internalID: 1519700245
+      spriteID: 6ab4ad1b513c94186b29c16e0cd0bf80
+      internalID: -198081227
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tableSkin_hilt
+      name: chest-sprite_1
       rect:
         serializedVersion: 2
-        x: 37
+        x: 16
         y: 0
-        width: 37
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f958ce440bd2740be8bc54e8a522ca37
+      internalID: -648397585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest-sprite_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76edbcf30ccb0469f8fe6a25a4713cc3
+      internalID: 931696954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest-sprite_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
         height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -164,8 +206,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f953ca7ae14644fe68b7578e26238e7d
-      internalID: -1928165247
+      spriteID: 5be0385862eea40f1b04a385ea375448
+      internalID: 2060469116
       vertices: []
       indices: 
       edges: []
@@ -181,8 +223,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      tableSkin_hilt: -1928165247
-      tableSkin_blade: 1519700245
+      chest-sprite_2: 931696954
+      chest-sprite_0: -198081227
+      chest-sprite_1: -648397585
+      chest-sprite_3: 2060469116
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
