@@ -46,7 +46,7 @@ public class PlayerInventory : MonoBehaviour
             Transform child = ingotProcessor.transform.GetChild(2);
             child.SetParent(this.transform);
             child.transform.parent = this.transform;
-            child.transform.localPosition = new Vector3(0f, -0.35f, 0);
+            child.transform.localPosition = new Vector3(-0.01f, -0.04f, 0);
             heldItem = GetComponentInChildren<Item>();
             ingotProcessor.SetItemIsPickable(false);
             ingotProcessor.SetIsBusy(false);
