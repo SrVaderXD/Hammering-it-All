@@ -867,7 +867,7 @@ GameObject:
   m_Component:
   - component: {fileID: 384989952}
   - component: {fileID: 384989951}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: PowerBarGame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -888,7 +888,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inMiniGame: 0
   powerBarMask: {fileID: 1322047226}
-  barSpeed: 7
+  barSpeed: 12
 --- !u!4 &384989952
 Transform:
   m_ObjectHideFlags: 0
@@ -920,7 +920,7 @@ GameObject:
   - component: {fileID: 425138915}
   - component: {fileID: 425138917}
   - component: {fileID: 425138916}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1269,7 +1269,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 710408717}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: MiniGame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3502,7 +3502,7 @@ GameObject:
   - component: {fileID: 963815629}
   - component: {fileID: 963815631}
   - component: {fileID: 963815630}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: PowerIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4459,7 +4459,7 @@ GameObject:
   - component: {fileID: 1322047227}
   - component: {fileID: 1322047226}
   - component: {fileID: 1322047225}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Mask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4550,7 +4550,7 @@ GameObject:
   - component: {fileID: 1468826996}
   - component: {fileID: 1468826995}
   - component: {fileID: 1468826994}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: MiniGameCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
