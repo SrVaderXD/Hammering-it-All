@@ -9,7 +9,8 @@ public class UI_Request : MonoBehaviour
     private Transform requestUIBackgroundImage;
     private Transform requestSlotContainer;
     private Transform requestSlotTemplate;
-    private Transform swordSlot;
+    private Transform hiltSlot;
+    private Transform bladeSlot;
     private Request request;
     private bool showRequest;
     private string blade;
@@ -53,9 +54,14 @@ public class UI_Request : MonoBehaviour
             
             Image bladeMaterialImage = requestSlotRectTransform.Find("bladeMaterialSlot").GetComponent<Image>();
             Image hiltMaterialImage = requestSlotRectTransform.Find("hiltMaterialSlot").GetComponent<Image>();
+            Image hiltSlotImage = requestSlotRectTransform.Find("hiltSlot").GetComponent<Image>();
+            Image bladeSlotImage = requestSlotRectTransform.Find("bladeSlot").GetComponent<Image>();
 
             bladeMaterialImage.sprite = itemsData.GetIngotSprite(bladeMaterial.GetItemName());
             hiltMaterialImage.sprite = itemsData.GetMiscSprite(hiltMaterial.GetItemName());
+            hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.GetItemName());
+            bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.GetItemName());
+
             numberOfRequests -= 1;
             y = y - 300;
             Debug.Log("Request x = " + x);

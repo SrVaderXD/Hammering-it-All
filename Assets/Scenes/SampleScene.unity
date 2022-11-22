@@ -1487,9 +1487,9 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   blades:
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 048e3bc41ced344e3b84fb24076b08f6, type: 3}
   - {fileID: 21300000, guid: 742a2d3d193cb40a2b4b468e3a1801d7, type: 3}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 048e3bc41ced344e3b84fb24076b08f6, type: 3}
   hilts:
   - {fileID: 21300000, guid: b4c6b9677d8104eb881ac2fa831b1111, type: 3}
   - {fileID: -1490442160, guid: 896048acda7c04310b8b9fa99586ae7b, type: 3}
@@ -5197,7 +5197,7 @@ RectTransform:
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5254,7 +5254,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1955428088
 RectTransform:
   m_ObjectHideFlags: 0
