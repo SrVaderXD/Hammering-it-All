@@ -122,7 +122,6 @@ GameObject:
   - component: {fileID: 1619274393660020824}
   - component: {fileID: 738921469111208459}
   - component: {fileID: 1867626745178919277}
-  - component: {fileID: 852997014863457278}
   - component: {fileID: 6916857546049388158}
   m_Layer: 6
   m_Name: SmithingTable
@@ -187,7 +186,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -194768507
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: 9a1987c561ec24eb5b97fd10c883ca5f, type: 3}
   m_Color: {r: 0.9150943, g: 0.6580737, b: 0.2978373, a: 1}
@@ -213,20 +212,6 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 2.4378343, y: 1.3461449, z: 0.20000002}
   m_Center: {x: -0.06656718, y: -0.026626468, z: 0}
---- !u!114 &852997014863457278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8576471743779738610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dc5f5749899044e0b9fc5fb6f614bd3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hilts:
-  - {fileID: 21300000, guid: b4c6b9677d8104eb881ac2fa831b1111, type: 3}
 --- !u!114 &6916857546049388158
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -7,15 +7,15 @@ public class Inventory
 {
    private List<Item> itemList;
    public float shopExpanses {get; private set; }
-   private ItemAssets itemAssets;
+   //private ItemAssets itemAssets;
    public Inventory() 
    {
       itemList = new List<Item>();
-      itemAssets = new ItemAssets();
+      //itemAssets = new ItemAssets();
       Item bronzeIngot = new Item();
       bronzeIngot.SetItemName("bronzeIngot");
       bronzeIngot.SetItemType("ingot");
-      bronzeIngot.SetItemSprite(itemAssets.bronzeIngotSprite);
+      //bronzeIngot.SetItemSprite(itemAssets.bronzeIngotSprite);
       bronzeIngot.SetItemCost(1.0f);
       bronzeIngot.SetItemProfit(0.0f);
       bronzeIngot.SetItemHardness(1);
@@ -25,7 +25,7 @@ public class Inventory
       Item ironIngot = new Item();
       ironIngot.SetItemName("ironIngot");
       ironIngot.SetItemType("ingot");
-      ironIngot.SetItemSprite(itemAssets.ironIngotSprite);
+      // ironIngot.SetItemSprite(itemAssets.ironIngotSprite);
       ironIngot.SetItemCost(2.0f);
       ironIngot.SetItemProfit(0.0f);
       ironIngot.SetItemHardness(2);
@@ -35,7 +35,7 @@ public class Inventory
       Item goldIngot = new Item();
       goldIngot.SetItemName("goldIngot");
       goldIngot.SetItemType("ingot");
-      goldIngot.SetItemSprite(itemAssets.goldIngotSprite);
+      // goldIngot.SetItemSprite(itemAssets.goldIngotSprite);
       goldIngot.SetItemCost(3.0f);
       goldIngot.SetItemProfit(0.0f);
       goldIngot.SetItemHardness(3);
@@ -45,7 +45,7 @@ public class Inventory
       Item woodMisc = new Item();
       woodMisc.SetItemName("woodMisc");
       woodMisc.SetItemType("misc");
-      woodMisc.SetItemSprite(itemAssets.woodMiscSprite);
+      // woodMisc.SetItemSprite(itemAssets.woodMiscSprite);
       woodMisc.SetItemCost(3.0f);
       woodMisc.SetItemProfit(0.0f);
       woodMisc.SetItemHardness(3);

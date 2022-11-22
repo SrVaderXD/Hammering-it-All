@@ -4,7 +4,13 @@ using UnityEngine;
 
 public class MiscProcessor : MonoBehaviour
 {
-    HiltData hiltData;
+    ItemsData hiltData;
+
+    void Start()
+    {
+        hiltData = FindObjectOfType<ItemsData>();
+    }
+
     public void VaildateHeldItem(PlayerInventory playerInventory)
     {
         if (playerInventory.heldItem != null)
@@ -29,10 +35,9 @@ public class MiscProcessor : MonoBehaviour
     void StartHammering(PlayerInventory playerInventory)
     {
         //TODO:mini game
-        hiltData = GetComponent<HiltData>();
-        playerInventory.heldItem.SetItemSprite(hiltData.GetSprite(playerInventory.heldItem.GetItemName()));
+        playerInventory.heldItem.SetItemSprite(hiltData.GetHiltSprite(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.ChangeSprite();
-        playerInventory.heldItem.SetItemName(hiltData.GetHiltName(playerInventory.heldItem.GetItemName()));
+        playerInventory.heldItem.SetItemName(hiltData.SetHiltName(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.SetItemType("Hilt");
         playerInventory.heldItem.SetItemQuality(1f);
         playerInventory.heldItem.SetItemProfit

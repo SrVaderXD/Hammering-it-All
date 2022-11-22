@@ -4,7 +4,13 @@ using UnityEngine;
 
 public class MeltedIngotProcessor : MonoBehaviour
 {
-    BladeData bladeData;
+    ItemsData bladeData;
+
+    void Start()
+    {
+        bladeData = FindObjectOfType<ItemsData>();
+    }
+
     public void VaildateHeldItem(PlayerInventory playerInventory)
     {
         if (playerInventory.heldItem != null)
@@ -29,10 +35,9 @@ public class MeltedIngotProcessor : MonoBehaviour
     void StartHammering(PlayerInventory playerInventory)
     {
         //TODO:mini game
-        bladeData = GetComponent<BladeData>();
-        playerInventory.heldItem.SetItemSprite(bladeData.GetSprite(playerInventory.heldItem.GetItemName()));
+        playerInventory.heldItem.SetItemSprite(bladeData.GetBladeSprite(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.ChangeSprite();
-        playerInventory.heldItem.SetItemName(bladeData.GetBladeName(playerInventory.heldItem.GetItemName()));
+        playerInventory.heldItem.SetItemName(bladeData.SetBladeName(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.SetItemType("Blade");
         playerInventory.heldItem.SetItemQuality(1f);
         playerInventory.heldItem.SetItemProfit
