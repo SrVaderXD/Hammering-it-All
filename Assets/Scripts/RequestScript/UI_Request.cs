@@ -19,8 +19,9 @@ public class UI_Request : MonoBehaviour
     private Inventory inventory;
     private int x = 1207;
     private int y = 0;
-    
-    void Awake() 
+    ItemsData itemsData;
+
+    void Awake()
     {
         request = new Request();
         inventory = new Inventory();
@@ -28,39 +29,36 @@ public class UI_Request : MonoBehaviour
         requestUIBackgroundImage = requestUIBackground.Find("requestUIBackgroundImage");
         requestSlotContainer = transform.Find("requestSlotContainer");
         requestSlotTemplate = requestSlotContainer.Find("requestSlotTemplate");
-
-        createRequest(true, 3);
-    } 
+        itemsData = FindObjectOfType<ItemsData>();
+        createRequest(true, 1);
+    }
 
     private void createRequest(bool showRequest, int numberOfRequests)
-    {   
-        while(numberOfRequests > 0)
+    {
+        while (numberOfRequests > 0)
         {
-        index = Random.Range(0,request.GetIngotList().Count);
-        this.bladeMaterial = request.GetIngotList()[index];
-        index = Random.Range(0,request.GetMiscList().Count);
-        this.hiltMaterial = request.GetMiscList()[0];
+            index = Random.Range(0, request.GetIngotList().Count);
+            this.bladeMaterial = request.GetIngotList()[index];
+            index = Random.Range(0, request.GetMiscList().Count);
+            this.hiltMaterial = request.GetMiscList()[0];
 
-        Debug.Log("UI_Request.createRequest + hiltMaterial " + hiltMaterial.GetItemName());
-        Debug.Log("UI_Request.createRequest + bladeMaterial " + bladeMaterial.GetItemName());
+            RectTransform itemBackgoundRectTransform = Instantiate(requestUIBackground, requestUIBackgroundImage).GetComponent<RectTransform>();
+            itemBackgoundRectTransform.gameObject.SetActive(true);
+            itemBackgoundRectTransform.anchoredPosition = new Vector2(x, y);
 
-        RectTransform itemBackgoundRectTransform = Instantiate(requestUIBackground, requestUIBackgroundImage).GetComponent<RectTransform>();
-        itemBackgoundRectTransform.gameObject.SetActive(true);
-        itemBackgoundRectTransform.anchoredPosition = new Vector2(x,y);
+            RectTransform requestSlotRectTransform = Instantiate(requestSlotTemplate, requestSlotContainer).GetComponent<RectTransform>();
+            requestSlotRectTransform.name = requestName(hiltMaterial, bladeMaterial);
+            requestSlotRectTransform.gameObject.SetActive(showRequest);
+            requestSlotRectTransform.anchoredPosition = new Vector2(0, y);
+            
+            Image bladeMaterialImage = requestSlotRectTransform.Find("bladeMaterialSlot").GetComponent<Image>();
+            Image hiltMaterialImage = requestSlotRectTransform.Find("hiltMaterialSlot").GetComponent<Image>();
 
-
-        RectTransform requestSlotRectTransform = Instantiate(requestSlotTemplate, requestSlotContainer).GetComponent<RectTransform>();
-        requestSlotRectTransform.name = requestName(hiltMaterial, bladeMaterial);
-        requestSlotRectTransform.gameObject.SetActive(showRequest);
-        requestSlotRectTransform.anchoredPosition = new Vector2(0, y);
-        Image bladeMaterialImage = requestSlotRectTransform.Find("bladeMaterialSlot").GetComponent<Image>();
-        Image hiltMaterialImage = requestSlotRectTransform.Find("hiltMaterialSlot").GetComponent<Image>();
-
-        bladeMaterialImage.sprite = bladeMaterial.GetItemSprite();
-        hiltMaterialImage.sprite = hiltMaterial.GetItemSprite();
-        numberOfRequests -= 1;
-        y = y - 300;
-        Debug.Log("Request x = " + x);
+            bladeMaterialImage.sprite = itemsData.GetIngotSprite(bladeMaterial.GetItemName());
+            hiltMaterialImage.sprite = itemsData.GetMiscSprite(hiltMaterial.GetItemName());
+            numberOfRequests -= 1;
+            y = y - 300;
+            Debug.Log("Request x = " + x);
         }
     }
 

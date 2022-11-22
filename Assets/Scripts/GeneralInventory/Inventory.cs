@@ -13,7 +13,7 @@ public class Inventory
       itemList = new List<Item>();
       //itemAssets = new ItemAssets();
       Item bronzeIngot = new Item();
-      bronzeIngot.SetItemName("bronzeIngot");
+      bronzeIngot.SetItemName("Bronze Ingot");
       bronzeIngot.SetItemType("ingot");
       //bronzeIngot.SetItemSprite(itemAssets.bronzeIngotSprite);
       bronzeIngot.SetItemCost(1.0f);
@@ -23,7 +23,7 @@ public class Inventory
       bronzeIngot.SetItemQuality(0.0f);
 
       Item ironIngot = new Item();
-      ironIngot.SetItemName("ironIngot");
+      ironIngot.SetItemName("Iron Ingot");
       ironIngot.SetItemType("ingot");
       // ironIngot.SetItemSprite(itemAssets.ironIngotSprite);
       ironIngot.SetItemCost(2.0f);
@@ -33,7 +33,7 @@ public class Inventory
       ironIngot.SetItemQuality(0.0f);
 
       Item goldIngot = new Item();
-      goldIngot.SetItemName("goldIngot");
+      goldIngot.SetItemName("Gold Ingot");
       goldIngot.SetItemType("ingot");
       // goldIngot.SetItemSprite(itemAssets.goldIngotSprite);
       goldIngot.SetItemCost(3.0f);
@@ -43,7 +43,7 @@ public class Inventory
       goldIngot.SetItemQuality(0.0f);
 
       Item woodMisc = new Item();
-      woodMisc.SetItemName("woodMisc");
+      woodMisc.SetItemName("Wood");
       woodMisc.SetItemType("misc");
       // woodMisc.SetItemSprite(itemAssets.woodMiscSprite);
       woodMisc.SetItemCost(3.0f);
