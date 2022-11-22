@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Bronze
   type: Ingot
-  itemSprite: {fileID: 21300000, guid: 9b294423cd6a7481ab2abe0de9d277b6, type: 3}
-  cost: 30
-  profit: 60
-  hardness: 3
+  itemSprite: {fileID: 789411001, guid: c0bb0fdc385454c298429fb8d33b7a63, type: 3}
+  cost: 1
+  profit: 0
+  hardness: 0
   isMelted: 0
   quality: 0
