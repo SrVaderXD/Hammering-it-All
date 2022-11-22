@@ -5265,6 +5265,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: IngotPile
       objectReference: {fileID: 0}
+    - target: {fileID: 5375625065115179970, guid: af2e97e31914b45b8ac25b31631d213e, type: 3}
+      propertyPath: m_Size.x
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375625065115179970, guid: af2e97e31914b45b8ac25b31631d213e, type: 3}
+      propertyPath: m_Size.y
+      value: 0.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375625065115179970, guid: af2e97e31914b45b8ac25b31631d213e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1016437909, guid: 73aa70866f27d40a0bf6ccc4c5e65c7b, type: 3}
+    - target: {fileID: 5375625065115179970, guid: af2e97e31914b45b8ac25b31631d213e, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6210739362035056013, guid: af2e97e31914b45b8ac25b31631d213e, type: 3}
       propertyPath: m_RootOrder
       value: 3
