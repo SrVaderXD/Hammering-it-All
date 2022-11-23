@@ -9,11 +9,7 @@ public class UI_Request : MonoBehaviour
     private Transform requestUIBackgroundImage;
     private Transform requestSlotContainer;
     private Transform requestSlotTemplate;
-    private Transform hiltSlot;
-    private Transform bladeSlot;
     private Request request;
-    private bool showRequest;
-    private string blade;
     private Item hiltMaterial;
     private Item bladeMaterial;
     private int index;
@@ -63,8 +59,7 @@ public class UI_Request : MonoBehaviour
             bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.GetItemName());
 
             numberOfRequests -= 1;
-            y = y - 300;
-            Debug.Log("Request x = " + x);
+            y = y - 350;
         }
     }
 
