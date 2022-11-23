@@ -52,6 +52,10 @@ public class ItemsData : MonoBehaviour
         {
             case "Wood":
                 return miscs[0];
+            case "Leather":
+                return miscs[1];
+            case "Metal Misc":
+                return miscs[2];
 
             default:
                 return null;
@@ -64,6 +68,10 @@ public class ItemsData : MonoBehaviour
         {
             case "Wood":
                 return hilts[0];
+            case "Leather":
+                return hilts[1];
+            case "Metal Misc":
+                return hilts[2];
 
             default:
                 return null;

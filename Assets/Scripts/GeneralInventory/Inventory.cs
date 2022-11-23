@@ -42,20 +42,42 @@ public class Inventory
       goldIngot.SetIsMelted(false);
       goldIngot.SetItemQuality(0.0f);
 
-      Item woodMisc = new Item();
-      woodMisc.SetItemName("Wood");
-      woodMisc.SetItemType("misc");
+      Item wood = new Item();
+      wood.SetItemName("Wood");
+      wood.SetItemType("misc");
+      // wood.SetItemSprite(itemAssets.woodMiscSprite);
+      wood.SetItemCost(3.0f);
+      wood.SetItemProfit(0.0f);
+      wood.SetItemHardness(3);
+      wood.SetIsMelted(false);
+      wood.SetItemQuality(0.0f);
+
+      Item leather = new Item();
+      leather.SetItemName("Leather");
+      leather.SetItemType("misc");
+      // leather.SetItemSprite(itemAssets.woodMiscSprite);
+      leather.SetItemCost(3.0f);
+      leather.SetItemProfit(0.0f);
+      leather.SetItemHardness(3);
+      leather.SetIsMelted(false);
+      leather.SetItemQuality(0.0f);
+
+      Item metalMisc = new Item();
+      metalMisc.SetItemName("Metal Misc");
+      metalMisc.SetItemType("misc");
       // woodMisc.SetItemSprite(itemAssets.woodMiscSprite);
-      woodMisc.SetItemCost(3.0f);
-      woodMisc.SetItemProfit(0.0f);
-      woodMisc.SetItemHardness(3);
-      woodMisc.SetIsMelted(false);
-      woodMisc.SetItemQuality(0.0f);
+      metalMisc.SetItemCost(3.0f);
+      metalMisc.SetItemProfit(0.0f);
+      metalMisc.SetItemHardness(3);
+      metalMisc.SetIsMelted(false);
+      metalMisc.SetItemQuality(0.0f);
 
       AddItem(bronzeIngot);
       AddItem(ironIngot);
       AddItem(goldIngot);
-      AddItem(woodMisc);
+      AddItem(wood);
+      AddItem(leather);
+      AddItem(metalMisc);
    }
 
    public void AddItem(Item item){
