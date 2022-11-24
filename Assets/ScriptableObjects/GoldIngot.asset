@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c93638ea25054fcc9ec0bebcb367fb8, type: 3}
   m_Name: GoldIngot
   m_EditorClassIdentifier: 
-  itemName: Gold
-  type: ingot
-  itemSprite: {fileID: 2097111115, guid: c0bb0fdc385454c298429fb8d33b7a63, type: 3}
-  cost: 4
-  profit: 0
-  hardness: 4
+  itemName: Gold Ingot
+  type: Ingot
+  itemSprite: {fileID: -1741542542, guid: 99b0b4b0a59094fb2892c6b8d08138cf, type: 3}
+  cost: 80
+  profit: 160
+  hardness: 2
   isMelted: 0
   quality: 0

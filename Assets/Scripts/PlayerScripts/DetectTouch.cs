@@ -55,14 +55,34 @@ public class DetectTouch : MonoBehaviour
                 return GameObject.Find("Anvil").transform.Find("Waypoint");
             }
 
-            else if (raycastHit.collider.CompareTag("MiscChest"))
+            else if (raycastHit.collider.CompareTag("BronzePile"))
             {
-                return GameObject.Find("MiscChest").transform.Find("Waypoint");
+                return GameObject.Find("BronzePile").transform.Find("Waypoint");
             }
 
-            else if (raycastHit.collider.CompareTag("IngotPile"))
+            else if (raycastHit.collider.CompareTag("IronPile"))
             {
-                return GameObject.Find("IngotPile").transform.Find("Waypoint");
+                return GameObject.Find("IronPile").transform.Find("Waypoint");
+            }
+
+            else if (raycastHit.collider.CompareTag("GoldPile"))
+            {
+                return GameObject.Find("GoldPile").transform.Find("Waypoint");
+            }
+
+            else if (raycastHit.collider.CompareTag("WoodChest"))
+            {
+                return GameObject.Find("WoodChest").transform.Find("Waypoint");
+            }
+
+            else if (raycastHit.collider.CompareTag("LeatherChest"))
+            {
+                return GameObject.Find("LeatherChest").transform.Find("Waypoint");
+            }
+
+            else if (raycastHit.collider.CompareTag("MetalChest"))
+            {
+                return GameObject.Find("MetalChest").transform.Find("Waypoint");
             }
 
             else if (raycastHit.collider.CompareTag("SmithingTable"))
