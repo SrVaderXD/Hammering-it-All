@@ -21,10 +21,6 @@ public class IngotProcessor : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
-    void Update() {
-        furnaceAnimation();
-    }
-
     //GETTERS
     public bool GetIsBusy()
     {
