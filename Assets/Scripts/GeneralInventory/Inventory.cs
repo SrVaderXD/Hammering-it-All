@@ -3,61 +3,46 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Inventory
+public class Inventory : MonoBehaviour
 {
-   private List<Item> itemList;
+   private List<ItemSO> itemList;
    public float shopExpanses {get; private set; }
-   public Inventory() {
-      itemList = new List<Item>();
-      Item bronzeIngot = new Item();
-      bronzeIngot.SetItemName("bronzeIngot");
-      bronzeIngot.SetItemType("ingot");
-      // bronzeIngot.SetItemSprite();
-      bronzeIngot.SetItemCost(1.0f);
-      bronzeIngot.SetItemProfit(0.0f);
-      bronzeIngot.SetItemHardness(1);
-      bronzeIngot.SetIsMelted(false);
-      bronzeIngot.SetItemQuality(0.0f);
+   [SerializeField] ItemSO bronzeIngot;
+   [SerializeField] ItemSO ironIngot;
+   [SerializeField] ItemSO goldIngot;
+   [SerializeField] ItemSO woodMisc;
+   [SerializeField] ItemSO leatherMisc;
+   [SerializeField] ItemSO metalMisc;
+   
+   //private ItemAssets itemAssets;
+   public Inventory() 
+   {
+      
+   }
 
-      Item ironIngot = new Item();
-      ironIngot.SetItemName("ironIngot");
-      ironIngot.SetItemType("ingot");
-      // ironIngot.SetItemSprite();
-      ironIngot.SetItemCost(2.0f);
-      ironIngot.SetItemProfit(0.0f);
-      ironIngot.SetItemHardness(2);
-      ironIngot.SetIsMelted(false);
-      ironIngot.SetItemQuality(0.0f);
-
-      Item goldIngot = new Item();
-      goldIngot.SetItemName("goldIngot");
-      goldIngot.SetItemType("ingot");
-      // goldIngot.SetItemSprite();
-      goldIngot.SetItemCost(3.0f);
-      goldIngot.SetItemProfit(0.0f);
-      goldIngot.SetItemHardness(3);
-      goldIngot.SetIsMelted(false);
-      goldIngot.SetItemQuality(0.0f);
-
+   private void Awake() {
+      itemList = new List<ItemSO>();
+      
       AddItem(bronzeIngot);
       AddItem(ironIngot);
       AddItem(goldIngot);
-      Debug.Log("Itens no inventario: " + itemList.Count);
+      AddItem(woodMisc);
+      AddItem(leatherMisc);
+      AddItem(metalMisc);
    }
-
-   public void AddItem(Item item){
+   public void AddItem(ItemSO item){
       itemList.Add(item);
    }
 
-   public List<Item> GetItemList(){
+   public List<ItemSO> GetItemList(){
       return itemList;
    }
 
-   public List<Item> GetIngotPileItems()
+   public List<ItemSO> GetIngotPileItems()
    {
-      List<Item> resultList = new List<Item>();
-      foreach (Item aitem in GetItemList()){
-            if(aitem.GetItemType() == "ingot")
+      List<ItemSO> resultList = new List<ItemSO>();
+      foreach (ItemSO aitem in this.itemList){
+            if(aitem.type == "ingot")
             {
                resultList.Add(aitem);
             }
@@ -65,13 +50,22 @@ public class Inventory
       return resultList;
    }
 
-   public float GetExpenses(){
-      return this.shopExpanses;
+   public List<ItemSO> GetMiscChestItems()
+   {
+      List<ItemSO> resultList = new List<ItemSO>();
+      foreach (ItemSO aitem in this.itemList){
+            if(aitem.type == "misc")
+            {
+               resultList.Add(aitem);
+            }
+      }
+      return resultList;
    }
+
    public void AddExpenses(float cost)
    {
       this.shopExpanses += cost;
-      Debug.Log("Gastos: " + GetExpenses());
+      Debug.Log("Gastos: " + this.shopExpanses);
    }
 
    public void RemoveExpenses(float cost)

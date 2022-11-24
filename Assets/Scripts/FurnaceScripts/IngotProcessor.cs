@@ -12,11 +12,17 @@ public class IngotProcessor : MonoBehaviour
     [SerializeField] Sprite furnaceSprite;
     [SerializeField] Sprite furnaceIsReadyToPick;
     [SerializeField] Sprite meltedIngot;
+    [SerializeField] Animator animator;
 
     void Awake()
     {
         furnaceState = GetComponent<FurnaceState>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+    }
+
+    void Update() {
+        
     }
 
     //GETTERS
@@ -117,5 +123,10 @@ public class IngotProcessor : MonoBehaviour
     {
         yield return new WaitForSeconds(4);
         MeltIngot();
+    }
+
+    private void furnaceAnimation()
+    {
+        this.animator.SetBool("Level1_On", this.isBusy);
     }
 }

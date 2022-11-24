@@ -8,7 +8,7 @@ public class GeneralInventory : MonoBehaviour
     [SerializeField] private UI_Inventory uiInventory;
 
     private void Awake(){
-        inventory = new Inventory();
+        // inventory = FindObjectOfType<Inventory>();
         // uiInventory.SetInventory(inventory, "ingot", true);
     }
 }
