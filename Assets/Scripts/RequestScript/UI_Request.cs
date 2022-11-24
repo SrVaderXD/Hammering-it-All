@@ -37,7 +37,7 @@ public class UI_Request : MonoBehaviour
             index = Random.Range(0, request.GetIngotList().Count);
             this.bladeMaterial = request.GetIngotList()[index];
             index = Random.Range(0, request.GetMiscList().Count);
-            this.hiltMaterial = request.GetMiscList()[0];
+            this.hiltMaterial = request.GetMiscList()[index];
 
             RectTransform itemBackgoundRectTransform = Instantiate(requestUIBackground, requestUIBackgroundImage).GetComponent<RectTransform>();
             itemBackgoundRectTransform.gameObject.SetActive(true);
@@ -55,8 +55,9 @@ public class UI_Request : MonoBehaviour
 
             bladeMaterialImage.sprite = itemsData.GetIngotSprite(bladeMaterial.GetItemName());
             hiltMaterialImage.sprite = itemsData.GetMiscSprite(hiltMaterial.GetItemName());
-            hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.GetItemName());
+            
             bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.GetItemName());
+            hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.GetItemName());
 
             numberOfRequests -= 1;
             y = y - 350;
