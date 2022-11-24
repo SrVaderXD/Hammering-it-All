@@ -10,8 +10,8 @@ public class UI_Request : MonoBehaviour
     private Transform requestSlotContainer;
     private Transform requestSlotTemplate;
     private Request request;
-    private Item hiltMaterial;
-    private Item bladeMaterial;
+    private ItemSO hiltMaterial;
+    private ItemSO bladeMaterial;
     private int index;
     private Inventory inventory;
     private int x = 1207;
@@ -21,7 +21,7 @@ public class UI_Request : MonoBehaviour
     void Awake()
     {
         request = new Request();
-        inventory = new Inventory();
+        inventory = FindObjectOfType<Inventory>();
         requestUIBackground = transform.Find("requestUIBackground");
         requestUIBackgroundImage = requestUIBackground.Find("requestUIBackgroundImage");
         requestSlotContainer = transform.Find("requestSlotContainer");
@@ -53,21 +53,20 @@ public class UI_Request : MonoBehaviour
             Image hiltSlotImage = requestSlotRectTransform.Find("hiltSlot").GetComponent<Image>();
             Image bladeSlotImage = requestSlotRectTransform.Find("bladeSlot").GetComponent<Image>();
 
-            bladeMaterialImage.sprite = itemsData.GetIngotSprite(bladeMaterial.GetItemName());
-            hiltMaterialImage.sprite = itemsData.GetMiscSprite(hiltMaterial.GetItemName());
+            bladeMaterialImage.sprite = itemsData.GetIngotSprite(bladeMaterial.itemName);
+            hiltMaterialImage.sprite = itemsData.GetMiscSprite(hiltMaterial.itemName);
             
-            bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.GetItemName());
-            hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.GetItemName());
+            bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.itemName);
+            hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.itemName);
 
             numberOfRequests -= 1;
             y = y - 350;
         }
     }
 
-    public string requestName(Item held, Item blade)
+    public string requestName(ItemSO held, ItemSO blade)
     {
-        string requestName = this.bladeMaterial.GetItemName() + this.hiltMaterial.GetItemName();
-        this.bladeMaterial.GetItemName();
+        string requestName = this.bladeMaterial.name + this.hiltMaterial.name;
         return requestName;
     }
 }

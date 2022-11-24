@@ -22,7 +22,7 @@ public class IngotProcessor : MonoBehaviour
     }
 
     void Update() {
-        furnaceAnimation();
+        
     }
 
     //GETTERS
