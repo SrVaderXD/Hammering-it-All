@@ -31,17 +31,17 @@ public class Item : MonoBehaviour
         woodMisc,
     }
 
-    public Sprite GetSprite()
-    {
-        switch (itemName)
-        {
-            default:
-            case "bronzeIngot": return ItemAssets.Instance.bronzeIngotSprite;
-            case "ironIngot": return ItemAssets.Instance.ironIngotSprite;
-            case "goldIngot": return ItemAssets.Instance.goldIngotSprite;
-            case "woodMisc": return ItemAssets.Instance.woodMiscSprite;
-        }
-    }
+    // public Sprite GetSprite()
+    // {
+    //     switch (itemName)
+    //     {
+    //         default:
+    //         case "bronzeIngot": return ItemAssets.Instance.bronzeIngotSprite;
+    //         case "ironIngot": return ItemAssets.Instance.ironIngotSprite;
+    //         case "goldIngot": return ItemAssets.Instance.goldIngotSprite;
+    //         case "woodMisc": return ItemAssets.Instance.woodMiscSprite;
+    //     }
+    // }
 
     //GETTERS
     public string GetItemName()

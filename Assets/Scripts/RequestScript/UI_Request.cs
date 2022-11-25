@@ -1,0 +1,72 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class UI_Request : MonoBehaviour
+{
+    private Transform requestUIBackground;
+    private Transform requestUIBackgroundImage;
+    private Transform requestSlotContainer;
+    private Transform requestSlotTemplate;
+    private Request request;
+    private ItemSO hiltMaterial;
+    private ItemSO bladeMaterial;
+    private int index;
+    private Inventory inventory;
+    private int x = 1207;
+    private int y = 0;
+    ItemsData itemsData;
+
+    void Awake()
+    {
+        request = new Request();
+        inventory = FindObjectOfType<Inventory>();
+        requestUIBackground = transform.Find("requestUIBackground");
+        requestUIBackgroundImage = requestUIBackground.Find("requestUIBackgroundImage");
+        requestSlotContainer = transform.Find("requestSlotContainer");
+        requestSlotTemplate = requestSlotContainer.Find("requestSlotTemplate");
+        itemsData = FindObjectOfType<ItemsData>();
+        createRequest(true, 3);
+    }
+
+    private void createRequest(bool showRequest, int numberOfRequests)
+    {
+        while (numberOfRequests > 0)
+        {
+            index = Random.Range(0, request.GetIngotList().Count);
+            this.bladeMaterial = request.GetIngotList()[index];
+            index = Random.Range(0, request.GetMiscList().Count);
+            this.hiltMaterial = request.GetMiscList()[index];
+
+            RectTransform itemBackgoundRectTransform = Instantiate(requestUIBackground, requestUIBackgroundImage).GetComponent<RectTransform>();
+            itemBackgoundRectTransform.gameObject.SetActive(true);
+            itemBackgoundRectTransform.anchoredPosition = new Vector2(x, y);
+
+            RectTransform requestSlotRectTransform = Instantiate(requestSlotTemplate, requestSlotContainer).GetComponent<RectTransform>();
+            requestSlotRectTransform.name = requestName(hiltMaterial, bladeMaterial);
+            requestSlotRectTransform.gameObject.SetActive(showRequest);
+            requestSlotRectTransform.anchoredPosition = new Vector2(30, y);
+            
+            Image bladeMaterialImage = requestSlotRectTransform.Find("bladeMaterialSlot").GetComponent<Image>();
+            Image hiltMaterialImage = requestSlotRectTransform.Find("hiltMaterialSlot").GetComponent<Image>();
+            Image hiltSlotImage = requestSlotRectTransform.Find("hiltSlot").GetComponent<Image>();
+            Image bladeSlotImage = requestSlotRectTransform.Find("bladeSlot").GetComponent<Image>();
+
+            bladeMaterialImage.sprite = itemsData.GetIngotSprite(bladeMaterial.itemName);
+            hiltMaterialImage.sprite = itemsData.GetMiscSprite(hiltMaterial.itemName);
+            
+            bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.itemName);
+            hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.itemName);
+
+            numberOfRequests -= 1;
+            y = y - 350;
+        }
+    }
+
+    public string requestName(ItemSO held, ItemSO blade)
+    {
+        string requestName = this.bladeMaterial.name + this.hiltMaterial.name;
+        return requestName;
+    }
+}
