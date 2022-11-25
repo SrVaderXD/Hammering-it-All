@@ -37,13 +37,13 @@ public class UI_Inventory : MonoBehaviour
         int x = 0;
         int y = 0;
         float itemSlotCellSize = 100f;
-        foreach (Item aitem in inventory.GetItemList())
+        foreach (ItemSO aitem in inventory.GetItemList())
         {
-            if (aitem.GetItemType() == this.itemType)
+            if (aitem.type == this.itemType)
             {
                 RectTransform itemSlotRectTransform = Instantiate(itemSlotTemplate, itemSlotContainer).GetComponent<RectTransform>();
                 // itemSlotRectTransform.tag = aitem.GetItemType();
-                itemSlotRectTransform.name = aitem.GetItemName();
+                itemSlotRectTransform.name = aitem.name;
                 itemSlotRectTransform.gameObject.SetActive(showInventory);
                 itemSlotRectTransform.anchoredPosition = new Vector2(x * itemSlotCellSize, y * itemSlotCellSize);
                 Image image = itemSlotRectTransform.Find("Image").GetComponent<Image>();

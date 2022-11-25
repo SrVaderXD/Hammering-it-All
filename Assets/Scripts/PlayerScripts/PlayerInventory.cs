@@ -9,10 +9,11 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] GameObject swordPrefab;
     public Item heldItem;
     public Sword heldSword;
-    public Inventory inventory = new Inventory();
+    public Inventory inventory;
 
     void Awake()
     {
+        inventory = FindObjectOfType<Inventory>();
         // ingotPileInventory = FindObjectOfType<IngotPileMockedInventory>();
     }
 
