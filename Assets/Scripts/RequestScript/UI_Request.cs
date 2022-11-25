@@ -27,7 +27,7 @@ public class UI_Request : MonoBehaviour
         requestSlotContainer = transform.Find("requestSlotContainer");
         requestSlotTemplate = requestSlotContainer.Find("requestSlotTemplate");
         itemsData = FindObjectOfType<ItemsData>();
-        createRequest(true, 3);
+        createRequest(true, 1);
     }
 
     private void createRequest(bool showRequest, int numberOfRequests)

@@ -5,13 +5,14 @@ using UnityEngine;
 public class MeltedIngotProcessor : MonoBehaviour
 {
     PowerBarMiniGame powerBarMiniGame;
-    BladeData bladeData;
+    ItemsData bladeData;
     PlayerInventory playerInventory;
 
     void Start()
     {
         powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
         playerInventory = FindObjectOfType<PlayerInventory>();
+        bladeData = FindObjectOfType<ItemsData>();
     }
 
     public void VaildateHeldItem(PlayerInventory playerInventory)
@@ -44,10 +45,9 @@ public class MeltedIngotProcessor : MonoBehaviour
 
     public void CreateBlade(float averageQuality)
     {
-        bladeData = GetComponent<BladeData>();
-        playerInventory.heldItem.SetItemSprite(bladeData.GetSprite(playerInventory.heldItem.GetItemName()));
+        playerInventory.heldItem.SetItemSprite(bladeData.GetBladeSprite(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.ChangeSprite();
-        playerInventory.heldItem.SetItemName(bladeData.GetBladeName(playerInventory.heldItem.GetItemName()));
+        playerInventory.heldItem.SetItemName(bladeData.SetBladeName(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.SetItemType("Blade");
         playerInventory.heldItem.SetItemQuality(averageQuality);
         playerInventory.heldItem.SetItemProfit

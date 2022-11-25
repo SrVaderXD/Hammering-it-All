@@ -205,6 +205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5923efdd2f0fb41f5a9c54b88b9f3864, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  materialPrefab: {fileID: 4097368211831636270, guid: 1b2effd34f10a43d19f771e5e5fad36b, type: 3}
   itemPrefab: {fileID: 4097368211831636270, guid: a0dcd6fa18d2146d0b3a6a37c6e4128d, type: 3}
   swordPrefab: {fileID: 6227841092470465491, guid: eda2c1b487c494dc18d40300cb1c0253, type: 3}
   heldItem: {fileID: 0}

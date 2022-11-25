@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class MiscProcessor : MonoBehaviour
 {
-    HiltData hiltData;
+    ItemsData hiltData;
     PowerBarMiniGame powerBarMiniGame;
     PlayerInventory playerInventory;
 
@@ -12,6 +12,7 @@ public class MiscProcessor : MonoBehaviour
     {
         powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
         playerInventory = FindObjectOfType<PlayerInventory>();
+        hiltData = FindObjectOfType<ItemsData>();
     }
     public void VaildateHeldItem(PlayerInventory playerInventory)
     {
@@ -43,10 +44,9 @@ public class MiscProcessor : MonoBehaviour
 
     public void CreateHilt(float averageQuality)
     {
-        hiltData = GetComponent<HiltData>();
-        playerInventory.heldItem.SetItemSprite(hiltData.GetSprite(playerInventory.heldItem.GetItemName()));
+        playerInventory.heldItem.SetItemSprite(hiltData.GetHiltSprite(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.ChangeSprite();
-        playerInventory.heldItem.SetItemName(hiltData.GetHiltName(playerInventory.heldItem.GetItemName()));
+        playerInventory.heldItem.SetItemName(hiltData.SetHiltName(playerInventory.heldItem.GetItemName()));
         playerInventory.heldItem.SetItemType("Hilt");
         playerInventory.heldItem.SetItemQuality(averageQuality);
         playerInventory.heldItem.SetItemProfit

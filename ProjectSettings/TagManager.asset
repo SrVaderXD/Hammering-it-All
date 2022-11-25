@@ -4,14 +4,18 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - MiscChest
-  - IngotPile
   - Furnace1
   - Furnace2
   - SmithingTable
   - Anvil
   - DeliverPoint
   - Assembler
+  - BronzePile
+  - IronPile
+  - GoldPile
+  - WoodChest
+  - LeatherChest
+  - MetalChest
   layers:
   - Default
   - TransparentFX
@@ -61,6 +65,9 @@ TagManager:
   - name: TableAnvilChest
     uniqueID: 4100198789
     locked: 0
-  - name: Item
+  - name: ItemBlade
     uniqueID: 971061305
+    locked: 0
+  - name: Hilt
+    uniqueID: 2562257969
     locked: 0

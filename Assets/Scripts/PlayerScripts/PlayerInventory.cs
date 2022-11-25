@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour
 {
+    [SerializeField] GameObject materialPrefab;
     [SerializeField] GameObject itemPrefab;
     [SerializeField] GameObject swordPrefab;
     public Item heldItem;
@@ -20,7 +21,7 @@ public class PlayerInventory : MonoBehaviour
     {
         if (heldItem == null && heldSword == null)
         {
-            Instantiate(itemPrefab, transform);
+            Instantiate(materialPrefab, transform);
             heldItem = this.GetComponentInChildren<Item>();
             heldItem.SetItemName(storageInventory[itemIndex].itemName);
             heldItem.SetItemType(storageInventory[itemIndex].type);
@@ -31,9 +32,11 @@ public class PlayerInventory : MonoBehaviour
             heldItem.SetIsMelted(storageInventory[itemIndex].isMelted);
             heldItem.SetItemQuality(storageInventory[itemIndex].quality);
             heldItem.ChangeSprite();
-            
+
             inventory.AddExpenses(heldItem.GetItemCost());
-        } else {
+        }
+        else
+        {
             inventory.RemoveExpenses(heldItem.GetItemCost());
             DestroyChildren();
         }
@@ -43,7 +46,7 @@ public class PlayerInventory : MonoBehaviour
     {
         if (heldItem == null)
         {
-            ingotProcessor.ChangeOrderInLayer("Item");
+            ingotProcessor.ChangeOrderInLayer("ItemBlade");
             Transform child = ingotProcessor.transform.GetChild(2);
             child.SetParent(this.transform);
             child.transform.parent = this.transform;

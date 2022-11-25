@@ -10,7 +10,6 @@ public class IngotProcessor : MonoBehaviour
     SpriteRenderer spriteRenderer;
     bool itemIsPickable;
     [SerializeField] Sprite furnaceSprite;
-    [SerializeField] Sprite furnaceIsReadyToPick;
     [SerializeField] Sprite meltedIngot;
     [SerializeField] Animator animator;
 
@@ -57,6 +56,7 @@ public class IngotProcessor : MonoBehaviour
                 if (playerInventory.heldItem.GetItemType() == "Ingot" && !isBusy)
                 {
                     Debug.Log("Ingot Placed in the furnace.");
+                    furnaceAnimation(true);
                     isBusy = true;
                     PlaceIngotInFurnace(playerInventory);
                     playerInventory.heldItem = null;
@@ -96,11 +96,12 @@ public class IngotProcessor : MonoBehaviour
 
     void MeltIngot()
     {
-        spriteRenderer.sprite = furnaceIsReadyToPick;
         inFurnace.SetItemSprite(meltedIngot);
         inFurnace.ChangeSprite();
         inFurnace.SetIsMelted(true);
         SetItemIsPickable(true);
+        ChangeOrderInLayer("ItemBlade");
+        furnaceAnimation(false);
     }
 
     public void ChangeSpriteBack()
@@ -113,6 +114,9 @@ public class IngotProcessor : MonoBehaviour
         SpriteRenderer childSpriteRenderer;
         childSpriteRenderer = transform.GetChild(2).GetComponent<SpriteRenderer>();
         childSpriteRenderer.sortingLayerName = newLayer;
+        Transform child = this.transform.GetChild(2);
+        child.transform.parent = this.transform;
+        child.transform.localPosition = new Vector3(0f, -0.07f, 0);
     }
 
     IEnumerator WaitMeltTiming()
@@ -121,8 +125,8 @@ public class IngotProcessor : MonoBehaviour
         MeltIngot();
     }
 
-    private void furnaceAnimation()
+    private void furnaceAnimation(bool state)
     {
-        this.animator.SetBool("Level1_On", this.isBusy);
+        this.animator.SetBool("Level1_On", state);
     }
 }

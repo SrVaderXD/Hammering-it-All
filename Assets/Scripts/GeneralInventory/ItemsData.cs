@@ -72,7 +72,6 @@ public class ItemsData : MonoBehaviour
                 return hilts[1];
             case "Metal":
                 return hilts[2];
-
             default:
                 return null;
         }

@@ -42,7 +42,7 @@ public class Inventory : MonoBehaviour
    {
       List<ItemSO> resultList = new List<ItemSO>();
       foreach (ItemSO aitem in this.itemList){
-            if(aitem.type == "ingot")
+            if(aitem.type == "Ingot")
             {
                resultList.Add(aitem);
             }
@@ -54,7 +54,7 @@ public class Inventory : MonoBehaviour
    {
       List<ItemSO> resultList = new List<ItemSO>();
       foreach (ItemSO aitem in this.itemList){
-            if(aitem.type == "misc")
+            if(aitem.type == "Misc")
             {
                resultList.Add(aitem);
             }
