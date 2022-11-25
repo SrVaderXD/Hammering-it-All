@@ -7,11 +7,12 @@ public class MeltedIngotProcessor : MonoBehaviour
     PowerBarMiniGame powerBarMiniGame;
     BladeData bladeData;
     PlayerInventory playerInventory;
-
+    PlayerAnimation playerAnimation;
     void Start()
     {
         powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
         playerInventory = FindObjectOfType<PlayerInventory>();
+        playerAnimation = FindObjectOfType<PlayerAnimation>();
     }
 
     public void VaildateHeldItem(PlayerInventory playerInventory)
@@ -20,6 +21,7 @@ public class MeltedIngotProcessor : MonoBehaviour
         {
             if (playerInventory.heldItem.GetIsMelted())
             {
+                playerAnimation.Hammering(true);
                 StartHammering();
             }
 
