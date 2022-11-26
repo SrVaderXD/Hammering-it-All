@@ -3,18 +3,21 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class requestTimer : MonoBehaviour
+public class RequestTimer : MonoBehaviour
 {
     public GameObject timerPanel;
     public Slider timerBar;
+    UI_Request uI_Request;
 
     void Start()
     {
-
+        StartCoroutine(DestroyOrder());
+        uI_Request = FindObjectOfType<UI_Request>();
     }
 
-    void Update()
+    IEnumerator DestroyOrder()
     {
-
+        yield return new WaitForSeconds(3);
+        Destroy(this.gameObject);
     }
 }

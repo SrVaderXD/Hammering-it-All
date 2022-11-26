@@ -17,6 +17,12 @@ public class UI_Request : MonoBehaviour
     private int y = 0;
     ItemsData itemsData;
 
+//STRINGS PARA OS NOMES
+//TIMER
+//ADICIONA COMO FILHO NUM OBJETO VAZIO E DEPOIS NUM ARRAY
+//VALIDA STRING DO NOME
+//DELETA
+//OBJETO VAZIO VAI COORDENAR TUDO
     void Awake()
     {
         request = new Request();
@@ -28,7 +34,7 @@ public class UI_Request : MonoBehaviour
         createRequest();
     }
 
-    private void createRequest()
+    public void createRequest()
     {
         index = Random.Range(0, request.GetIngotList().Count);
         this.bladeMaterial = request.GetIngotList()[index];
@@ -50,6 +56,8 @@ public class UI_Request : MonoBehaviour
 
         bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.itemName);
         hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.itemName);
+        
+        requestSlotRectTransform.gameObject.AddComponent<RequestTimer>();
     }
 
     public string requestName(ItemSO held, ItemSO blade)
