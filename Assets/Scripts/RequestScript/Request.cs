@@ -16,6 +16,7 @@ public class Request : MonoBehaviour
         miscList = new List<ItemSO>();
         miscList.AddRange(inventory.GetMiscChestItems());
     }
+
     public void SetMiscList()
     {
         this.miscList = inventory.GetMiscChestItems();

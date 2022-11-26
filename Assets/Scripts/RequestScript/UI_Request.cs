@@ -6,7 +6,6 @@ using UnityEngine.UI;
 public class UI_Request : MonoBehaviour
 {
     private Transform requestUIBackground;
-    private Transform requestUIBackgroundImage;
     private Transform requestSlotContainer;
     private Transform requestSlotTemplate;
     private Request request;
@@ -23,45 +22,34 @@ public class UI_Request : MonoBehaviour
         request = new Request();
         inventory = FindObjectOfType<Inventory>();
         requestUIBackground = transform.Find("requestUIBackground");
-        requestUIBackgroundImage = requestUIBackground.Find("requestUIBackgroundImage");
         requestSlotContainer = transform.Find("requestSlotContainer");
         requestSlotTemplate = requestSlotContainer.Find("requestSlotTemplate");
         itemsData = FindObjectOfType<ItemsData>();
-        createRequest(true, 1);
+        createRequest();
     }
 
-    private void createRequest(bool showRequest, int numberOfRequests)
+    private void createRequest()
     {
-        while (numberOfRequests > 0)
-        {
-            index = Random.Range(0, request.GetIngotList().Count);
-            this.bladeMaterial = request.GetIngotList()[index];
-            index = Random.Range(0, request.GetMiscList().Count);
-            this.hiltMaterial = request.GetMiscList()[index];
+        index = Random.Range(0, request.GetIngotList().Count);
+        this.bladeMaterial = request.GetIngotList()[index];
+        index = Random.Range(0, request.GetMiscList().Count);
+        this.hiltMaterial = request.GetMiscList()[index];
 
-            RectTransform itemBackgoundRectTransform = Instantiate(requestUIBackground, requestUIBackgroundImage).GetComponent<RectTransform>();
-            itemBackgoundRectTransform.gameObject.SetActive(true);
-            itemBackgoundRectTransform.anchoredPosition = new Vector2(x, y);
+        RectTransform requestSlotRectTransform = Instantiate(requestSlotTemplate, requestSlotContainer).GetComponent<RectTransform>();
+        requestSlotRectTransform.name = requestName(hiltMaterial, bladeMaterial);
+        requestSlotRectTransform.gameObject.SetActive(true);
+        requestSlotRectTransform.anchoredPosition = new Vector2(30, y);
 
-            RectTransform requestSlotRectTransform = Instantiate(requestSlotTemplate, requestSlotContainer).GetComponent<RectTransform>();
-            requestSlotRectTransform.name = requestName(hiltMaterial, bladeMaterial);
-            requestSlotRectTransform.gameObject.SetActive(showRequest);
-            requestSlotRectTransform.anchoredPosition = new Vector2(30, y);
-            
-            Image bladeMaterialImage = requestSlotRectTransform.Find("bladeMaterialSlot").GetComponent<Image>();
-            Image hiltMaterialImage = requestSlotRectTransform.Find("hiltMaterialSlot").GetComponent<Image>();
-            Image hiltSlotImage = requestSlotRectTransform.Find("hiltSlot").GetComponent<Image>();
-            Image bladeSlotImage = requestSlotRectTransform.Find("bladeSlot").GetComponent<Image>();
+        Image bladeMaterialImage = requestSlotRectTransform.Find("bladeMaterialSlot").GetComponent<Image>();
+        Image hiltMaterialImage = requestSlotRectTransform.Find("hiltMaterialSlot").GetComponent<Image>();
+        Image hiltSlotImage = requestSlotRectTransform.Find("hiltSlot").GetComponent<Image>();
+        Image bladeSlotImage = requestSlotRectTransform.Find("bladeSlot").GetComponent<Image>();
 
-            bladeMaterialImage.sprite = itemsData.GetIngotSprite(bladeMaterial.itemName);
-            hiltMaterialImage.sprite = itemsData.GetMiscSprite(hiltMaterial.itemName);
-            
-            bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.itemName);
-            hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.itemName);
+        bladeMaterialImage.sprite = itemsData.GetIngotSprite(bladeMaterial.itemName);
+        hiltMaterialImage.sprite = itemsData.GetMiscSprite(hiltMaterial.itemName);
 
-            numberOfRequests -= 1;
-            y = y - 350;
-        }
+        bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.itemName);
+        hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.itemName);
     }
 
     public string requestName(ItemSO held, ItemSO blade)

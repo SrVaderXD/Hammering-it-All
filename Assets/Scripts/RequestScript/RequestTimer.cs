@@ -8,15 +8,13 @@ public class requestTimer : MonoBehaviour
     public GameObject timerPanel;
     public Slider timerBar;
 
-    // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+
     }
 }
