@@ -17,12 +17,12 @@ public class UI_Request : MonoBehaviour
     private int y = 0;
     ItemsData itemsData;
 
-//STRINGS PARA OS NOMES
-//TIMER
-//ADICIONA COMO FILHO NUM OBJETO VAZIO E DEPOIS NUM ARRAY
-//VALIDA STRING DO NOME
-//DELETA
-//OBJETO VAZIO VAI COORDENAR TUDO
+    //STRINGS PARA OS NOMES
+    //TIMER
+    //ADICIONA COMO FILHO NUM OBJETO VAZIO E DEPOIS NUM ARRAY
+    //VALIDA STRING DO NOME
+    //DELETA
+    //OBJETO VAZIO VAI COORDENAR TUDO
     void Awake()
     {
         request = new Request();
@@ -42,7 +42,7 @@ public class UI_Request : MonoBehaviour
         this.hiltMaterial = request.GetMiscList()[index];
 
         RectTransform requestSlotRectTransform = Instantiate(requestSlotTemplate, requestSlotContainer).GetComponent<RectTransform>();
-        requestSlotRectTransform.name = requestName(hiltMaterial, bladeMaterial);
+        requestSlotRectTransform.name = this.MaterialIngotToHash(bladeMaterial.itemName) + this.MaterialMiscToHash(hiltMaterial.itemName);
         requestSlotRectTransform.gameObject.SetActive(true);
         requestSlotRectTransform.anchoredPosition = new Vector2(30, y);
 
@@ -56,13 +56,43 @@ public class UI_Request : MonoBehaviour
 
         bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.itemName);
         hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.itemName);
-        
+
         requestSlotRectTransform.gameObject.AddComponent<RequestTimer>();
     }
 
-    public string requestName(ItemSO held, ItemSO blade)
+    string MaterialIngotToHash(string ingotName)
     {
-        string requestName = this.bladeMaterial.name + this.hiltMaterial.name;
-        return requestName;
+        switch (ingotName)
+        {
+            case "Bronze Ingot":
+                return "1";
+
+            case "Iron Ingot":
+                return "9";
+
+            case "Gold Ingot":
+                return "5";
+
+            default:
+                return "";
+        }
+    }
+
+    string MaterialMiscToHash(string miscName)
+    {
+        switch (miscName)
+        {
+            case "Wood":
+                return "8";
+
+            case "Leather":
+                return "10";
+
+            case "Metal":
+                return "26";
+
+            default:
+                return "";
+        }
     }
 }

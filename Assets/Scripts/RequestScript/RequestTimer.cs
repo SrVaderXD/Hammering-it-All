@@ -7,12 +7,12 @@ public class RequestTimer : MonoBehaviour
 {
     public GameObject timerPanel;
     public Slider timerBar;
-    UI_Request uI_Request;
+    //UI_Request uI_Request;
 
     void Start()
     {
-        StartCoroutine(DestroyOrder());
-        uI_Request = FindObjectOfType<UI_Request>();
+        //StartCoroutine(DestroyOrder());
+        //uI_Request = FindObjectOfType<UI_Request>();
     }
 
     IEnumerator DestroyOrder()
