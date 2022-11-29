@@ -1157,6 +1157,40 @@ MonoBehaviour:
   - {fileID: -1934448054, guid: cf9a0ad5a66e642c1ae517f79f4acb1b, type: 3}
   - {fileID: 1571056880, guid: cf9a0ad5a66e642c1ae517f79f4acb1b, type: 3}
   - {fileID: 586405563, guid: cf9a0ad5a66e642c1ae517f79f4acb1b, type: 3}
+--- !u!1 &657441443 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3493561900397772383, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
+  m_PrefabInstance: {fileID: 3493561900177529271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &657441454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 657441443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847a14d4dc9cc43679ab34fc78e0182f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 4
+  autoRepath:
+    mode: 0
+    interval: 0.5
+    sensitivity: 10
+    maximumInterval: 2
+    visualizeSensitivity: 0
+  canMove: 1
+  speed: 4
+  orientation: 0
+  enableRotation: 0
+  rotationSpeed: 10
+  interpolatePathSwitches: 1
+  switchPathInterpolationSpeed: 5
+  targetCompatibility: {fileID: 0}
+  repathRateCompatibility: NaN
+  canSearchCompability: 0
 --- !u!1 &702047625
 GameObject:
   m_ObjectHideFlags: 0
@@ -5613,6 +5647,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3493561900397772377, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
+      propertyPath: startEndModifier.exactEndPoint
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3493561900397772377, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
+      propertyPath: startEndModifier.useRaycasting
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3493561900397772377, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
+      propertyPath: startEndModifier.useGraphRaycasting
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3493561900397772381, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
       propertyPath: m_RootOrder
       value: 4
