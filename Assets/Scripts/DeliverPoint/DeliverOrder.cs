@@ -20,3 +20,7 @@ public class DeliverOrder : MonoBehaviour
         }
     }
 }
+
+//checar hash, se for igual:
+//entrega
+//apaga na fila
