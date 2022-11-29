@@ -10,7 +10,6 @@ public class IngotProcessor : MonoBehaviour
     SpriteRenderer spriteRenderer;
     bool itemIsPickable;
     [SerializeField] Sprite furnaceSprite;
-    [SerializeField] Sprite furnaceIsReadyToPick;
     [SerializeField] Sprite meltedIngot;
     [SerializeField] Animator animator;
 
@@ -97,11 +96,11 @@ public class IngotProcessor : MonoBehaviour
 
     void MeltIngot()
     {
-        spriteRenderer.sprite = furnaceIsReadyToPick;
         inFurnace.SetItemSprite(meltedIngot);
         inFurnace.ChangeSprite();
         inFurnace.SetIsMelted(true);
         SetItemIsPickable(true);
+        ChangeOrderInLayer("ItemBlade");
         furnaceAnimation(false);
     }
 
@@ -115,6 +114,9 @@ public class IngotProcessor : MonoBehaviour
         SpriteRenderer childSpriteRenderer;
         childSpriteRenderer = transform.GetChild(2).GetComponent<SpriteRenderer>();
         childSpriteRenderer.sortingLayerName = newLayer;
+        Transform child = this.transform.GetChild(2);
+        child.transform.parent = this.transform;
+        child.transform.localPosition = new Vector3(0f, -0.07f, 0);
     }
 
     IEnumerator WaitMeltTiming()

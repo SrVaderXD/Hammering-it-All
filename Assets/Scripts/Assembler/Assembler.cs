@@ -36,10 +36,10 @@ public class Assembler : MonoBehaviour
             child.SetParent(this.transform);
             child.name = "Blade";
             child.transform.parent = this.transform;
-            child.localPosition = new Vector3(0.75f, 0f, 0f);
+            child.localPosition = new Vector3(0.05f, 0.05f, 0f);
             blade = this.transform.Find("Blade").GetComponent<Item>();
             playerInventory.heldItem = null;
-            blade.ChangeOrderInLayer("Item");
+            blade.ChangeOrderInLayer("ItemBlade");
         }
 
         else if (playerInventory.heldItem.GetItemType() == "Hilt" && hilt == null)
@@ -48,10 +48,10 @@ public class Assembler : MonoBehaviour
             child.SetParent(this.transform);
             child.name = "Hilt";
             child.transform.parent = this.transform;
-            child.localPosition = Vector3.zero;
+            child.localPosition = new Vector3(-0.1f, 0.05f, 0f);
             hilt = this.transform.Find("Hilt").GetComponent<Item>();
             playerInventory.heldItem = null;
-            hilt.ChangeOrderInLayer("Item");
+            hilt.ChangeOrderInLayer("Hilt");
         }
 
         else

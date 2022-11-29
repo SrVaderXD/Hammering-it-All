@@ -16,7 +16,6 @@ public class CollisionHandler : MonoBehaviour
     bool furnace2StillColliding;
     bool assemblerStillColliding;
 
-
     void Start()
     {
         playerInventory = GetComponent<PlayerInventory>();
@@ -54,16 +53,40 @@ public class CollisionHandler : MonoBehaviour
             miscProcessor.VaildateHeldItem(playerInventory);
         }
 
-        else if (col.gameObject.CompareTag("MiscChest"))
+        else if (col.gameObject.CompareTag("BronzePile"))
         {
-            Debug.Log("Open MiscChest Menu");
+            Debug.Log("Get item from BronzePile");
+            playerInventory.PickItemFromStorage(ingotPileInventory.ingots, 0);
+        }
+
+        else if (col.gameObject.CompareTag("IronPile"))
+        {
+            Debug.Log("Get item from IronPile");
+            playerInventory.PickItemFromStorage(ingotPileInventory.ingots, 1);
+        }
+
+        else if (col.gameObject.CompareTag("GoldPile"))
+        {
+            Debug.Log("Get item from GoldPile");
+            playerInventory.PickItemFromStorage(ingotPileInventory.ingots, 2);
+        }
+
+        else if (col.gameObject.CompareTag("WoodChest"))
+        {
+            Debug.Log("Get item from WoodChest");
             playerInventory.PickItemFromStorage(miscChestMockedInventory.miscMaterials, 0);
         }
 
-        else if (col.gameObject.CompareTag("IngotPile"))
+        else if (col.gameObject.CompareTag("LeatherChest"))
         {
-            Debug.Log("Open IngotPile Menu");
-            playerInventory.PickItemFromStorage(ingotPileInventory.ingots, 0);
+            Debug.Log("Get item from LeatherChest");
+            playerInventory.PickItemFromStorage(miscChestMockedInventory.miscMaterials, 1);
+        }
+
+        else if (col.gameObject.CompareTag("MetalChest"))
+        {
+            Debug.Log("Get item from MetalChest");
+            playerInventory.PickItemFromStorage(miscChestMockedInventory.miscMaterials, 2);
         }
 
         else if (col.gameObject.CompareTag("Assembler"))
@@ -90,13 +113,18 @@ public class CollisionHandler : MonoBehaviour
 
         else if (col.gameObject.CompareTag("Assembler"))
             assemblerStillColliding = true;
+    }
 
-        else
-        {
+    void OnCollisionExit2D(Collision2D col)
+    {
+        if (col.gameObject.CompareTag("Furnace1"))
             furnace1StillColliding = false;
+
+        else if (col.gameObject.CompareTag("Furnace2"))
             furnace2StillColliding = false;
+
+        else if (col.gameObject.CompareTag("Assembler"))
             assemblerStillColliding = false;
-        }
     }
 
     public bool GetFurnace1StillColliding()

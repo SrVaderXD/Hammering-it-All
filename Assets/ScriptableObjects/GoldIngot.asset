@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Gold Ingot
   type: Ingot
-  itemSprite: {fileID: 2097111115, guid: c0bb0fdc385454c298429fb8d33b7a63, type: 3}
-  cost: 4
-  profit: 0
-  hardness: 4
+  itemSprite: {fileID: -1741542542, guid: 99b0b4b0a59094fb2892c6b8d08138cf, type: 3}
+  cost: 80
+  profit: 160
+  hardness: 2
   isMelted: 0
   quality: 0

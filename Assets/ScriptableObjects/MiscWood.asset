@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Wood
   type: Misc
-  itemSprite: {fileID: 21300000, guid: eb1765b6e07f241df925b2e6527e46b7, type: 3}
+  itemSprite: {fileID: 1187369391, guid: 365a8fff5599a41efac53bac76d2671a, type: 3}
   cost: 4
   profit: 8
   hardness: 1
