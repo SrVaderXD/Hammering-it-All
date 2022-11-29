@@ -3,38 +3,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UI_Request : MonoBehaviour
+public class CreateOrder : MonoBehaviour
 {
-    private Transform requestUIBackground;
-    private Transform requestSlotContainer;
-    private Transform requestSlotTemplate;
-    private Request request;
-    private ItemSO hiltMaterial;
-    private ItemSO bladeMaterial;
-    private int index;
-    private Inventory inventory;
-    private int x = 1207;
-    private int y = 0;
+    Transform requestUIBackground;
+    Transform requestSlotContainer;
+    Transform requestSlotTemplate;
+    OrderLists request;
+    ItemSO hiltMaterial;
+    ItemSO bladeMaterial;
+    int index;
+    Inventory inventory;
     ItemsData itemsData;
 
-    //STRINGS PARA OS NOMES
-    //TIMER
     //ADICIONA COMO FILHO NUM OBJETO VAZIO E DEPOIS NUM ARRAY
     //VALIDA STRING DO NOME
     //DELETA
-    //OBJETO VAZIO VAI COORDENAR TUDO
     void Awake()
     {
-        request = new Request();
+        request = new OrderLists();
         inventory = FindObjectOfType<Inventory>();
         requestUIBackground = transform.Find("requestUIBackground");
         requestSlotContainer = transform.Find("requestSlotContainer");
         requestSlotTemplate = requestSlotContainer.Find("requestSlotTemplate");
         itemsData = FindObjectOfType<ItemsData>();
-        createRequest();
     }
 
-    public void createRequest()
+    public RectTransform CreateOrders(int yOffSet)
     {
         index = Random.Range(0, request.GetIngotList().Count);
         this.bladeMaterial = request.GetIngotList()[index];
@@ -44,7 +38,7 @@ public class UI_Request : MonoBehaviour
         RectTransform requestSlotRectTransform = Instantiate(requestSlotTemplate, requestSlotContainer).GetComponent<RectTransform>();
         requestSlotRectTransform.name = this.MaterialIngotToHash(bladeMaterial.itemName) + this.MaterialMiscToHash(hiltMaterial.itemName);
         requestSlotRectTransform.gameObject.SetActive(true);
-        requestSlotRectTransform.anchoredPosition = new Vector2(30, y);
+        requestSlotRectTransform.anchoredPosition = new Vector2(30, yOffSet);
 
         Image bladeMaterialImage = requestSlotRectTransform.Find("bladeMaterialSlot").GetComponent<Image>();
         Image hiltMaterialImage = requestSlotRectTransform.Find("hiltMaterialSlot").GetComponent<Image>();
@@ -57,7 +51,7 @@ public class UI_Request : MonoBehaviour
         bladeSlotImage.sprite = itemsData.GetBladeSprite(bladeMaterial.itemName);
         hiltSlotImage.sprite = itemsData.GetHiltSprite(hiltMaterial.itemName);
 
-        requestSlotRectTransform.gameObject.AddComponent<RequestTimer>();
+        return requestSlotRectTransform;
     }
 
     string MaterialIngotToHash(string ingotName)
