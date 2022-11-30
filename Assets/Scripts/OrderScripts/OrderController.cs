@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class OrderController : MonoBehaviour
 {
-    [SerializeField] RectTransform[] orders;
+    public RectTransform[] orders;
     CreateOrder createOrder;
+    bool startChecking = false;
 
     void Start()
     {
@@ -13,26 +14,31 @@ public class OrderController : MonoBehaviour
         StartCoroutine(AddOrderToQueue());
     }
 
-    // bool CheckEmptyQueue()
-    // {
-    //     int count = 0;
-    //     for (int i = 0; i < 3; i++)
-    //     {
-    //         if (orders[i] == null)
-    //             count++;
-    //     }
+    void Update()
+    {
+        ManageQueue();
+    }
 
-    //     if (count == 3)
-    //         return true;
-            
-    //     return false;
-    // }
+    bool CheckEmptyQueue()
+    {
+        int count = 0;
+        for (int i = 0; i < 3; i++)
+        {
+            if (orders[i] == null)
+                count++;
+        }
+
+        if (count == 3)
+            return true;
+
+        return false;
+    }
 
     IEnumerator AddOrderToQueue()
     {
         for (int i = 0; i < 3; i++)
         {
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSeconds(20);
             if (orders[i] == null)
             {
                 if (i == 0)
@@ -48,11 +54,25 @@ public class OrderController : MonoBehaviour
                 if (i == 2)
                 {
                     orders[i] = createOrder.CreateOrders(-800);
+                    startChecking = true;
                 }
 
                 Transform child = orders[i].transform;
                 child.SetParent(this.transform);
             }
+        }
+    }
+    public void RemoveOrderFromQueue(int index)
+    {
+        orders[index] = null;
+        Destroy(transform.GetChild(index).gameObject);
+    }
+
+    void ManageQueue()
+    {
+        if (startChecking)
+        {
+            
         }
     }
 }
