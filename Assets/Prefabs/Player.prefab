@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 1548290292}
   - component: {fileID: 1548290291}
   - component: {fileID: 959317485}
+  - component: {fileID: 860103175}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -178,9 +179,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fff1ce18000b4c5786dd95a66673e00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 4
+  speed: 5
   nextWayPointDistance: 0.1
-  animator: {fileID: 0}
 --- !u!114 &1548290292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,6 +210,7 @@ MonoBehaviour:
   swordPrefab: {fileID: 6227841092470465491, guid: eda2c1b487c494dc18d40300cb1c0253, type: 3}
   heldItem: {fileID: 0}
   heldSword: {fileID: 0}
+  inventory: {fileID: 0}
 --- !u!95 &959317485
 Animator:
   serializedVersion: 4
@@ -230,3 +231,16 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!114 &860103175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3493561900397772383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f850ba8a175c54c41bb13aa44161f008, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 0}

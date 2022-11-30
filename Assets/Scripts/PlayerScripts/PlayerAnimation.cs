@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerAnimation : MonoBehaviour
 {
+    bool facingRight = true;
     [SerializeField] Animator animator;
     void Start()
     {
@@ -14,28 +15,72 @@ public class PlayerAnimation : MonoBehaviour
     {
         this.animator.SetBool("Hammering", state);
     }
-
-    public void Iddle(bool state)
+    public void Move(string direction)
     {
-        this.animator.SetBool("Iddle", state);
+        switch (direction)
+        {
+            case "right":
+                MoveRight();
+            break;
+            case "left":
+                MoveLeft();
+            break;
+            case "up":
+                MoveUp();
+            break;
+            case "down":
+                MoveDown();
+            break;
+            case "iddle":
+                Iddle();
+            break;
+        }
     }
 
-    void Move(){
-        Vector3 horizontalMovement = new Vector3(Input.GetAxis("Horizontal"), 0f, 0f);
-        transform.position += horizontalMovement * Time.deltaTime;
-        if(Input.GetAxis("Horizontal") > 0f){
-            animator.SetBool("walkHorizontal", true);
-            transform.eulerAngles = new Vector3(0f,0f,0f);
-            Debug.Log("1111111");
+    void MoveUp()
+    {
+        this.animator.SetBool("walkingUp", true);
+        this.animator.SetBool("walkingDown", false);
+        this.animator.SetBool("walkingSide", false);
+    }
+
+    void MoveDown()
+    {
+        this.animator.SetBool("walkingUp", false);
+        this.animator.SetBool("walkingDown", true);
+        this.animator.SetBool("walkingSide", false);
+    }
+    void MoveRight()
+    {
+        this.animator.SetBool("walkingUp", false);
+        this.animator.SetBool("walkingDown", false);
+        this.animator.SetBool("walkingSide", true);
+        if (!facingRight)
+        {
+            Flip();
         }
-        if(Input.GetAxis("Horizontal") < 0f){
-            animator.SetBool("walkHorizontal", true);
-            transform.eulerAngles = new Vector3(0f,180f,0f);
-            Debug.Log("2222222");
+    }
+    void MoveLeft()
+    {
+        this.animator.SetBool("walkingUp", false);
+        this.animator.SetBool("walkingDown", false);
+        this.animator.SetBool("walkingSide", true);
+        if (facingRight)
+        {
+            Flip();
         }
-        if(Input.GetAxis("walkHorizontal") == 0f){
-            animator.SetBool("walk", false);
-            Debug.Log("333333333");
-        }
+    }
+    void Iddle()
+    {
+        this.animator.SetBool("walkingUp", false);
+        this.animator.SetBool("walkingDown", false);
+        this.animator.SetBool("walkingSide", false);
+    }
+    void Flip()
+    {
+        Vector3 currentScale = this.transform.localScale;
+        currentScale.x *= -1;
+        this.transform.localScale = currentScale;
+        facingRight = !facingRight;
     }
 }

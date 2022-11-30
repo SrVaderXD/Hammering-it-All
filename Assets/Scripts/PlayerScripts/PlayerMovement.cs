@@ -16,14 +16,19 @@ public class PlayerMovement : MonoBehaviour
     int currentWayPoint = 0;
     bool reachedEndOfPath = false;
     Seeker seeker;
+    PlayerAnimation playerAnimation;
+    bool right = false;
+    bool left = false;
+    bool up = false;
+    bool down = false;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         detectTouch = FindObjectOfType<DetectTouch>();
         seeker = GetComponent<Seeker>();
+        playerAnimation = FindObjectOfType<PlayerAnimation>();
     }
-
     void OnPathComplete(Path p)
     {
         if (!p.error)
@@ -32,11 +37,16 @@ public class PlayerMovement : MonoBehaviour
             currentWayPoint = 0;
         }
     }
-
+    void Update()
+    {
+        
+    }
     void FixedUpdate()
     {
         BeingTouched();
         AStarMove();
+        SetDirections();
+
     }
 
     void BeingTouched()
@@ -48,12 +58,12 @@ public class PlayerMovement : MonoBehaviour
 
             if (target == null)
                 return;
-                
+
             if (currentTarget == null || currentTarget != target)
             {
                 currentTarget = target;
-                // Move();
                 FollowPath();
+                ResetDirection();
             }
         }
     }
@@ -94,5 +104,38 @@ public class PlayerMovement : MonoBehaviour
             seeker.StartPath(rb.position, currentTarget.position, OnPathComplete);
     }
 
-    
+    void SetDirections()
+    {
+        if (rb.velocity.x > 0f && !left)
+        {
+            playerAnimation.Move("right");
+            right = true;
+        }
+        else if (rb.velocity.x < 0f && !right)
+        {
+            playerAnimation.Move("left");
+            left = true;
+        }else if (rb.velocity.y > 0f && !true)
+        {
+            playerAnimation.Move("up");
+            up = true;
+        }
+        else if (rb.velocity.y < 0f && !true)
+        {
+            playerAnimation.Move("down");
+            down = true;
+        }
+        else
+        {
+            playerAnimation.Move("iddle");
+        }
+    }
+    void ResetDirection()
+    {
+        right = false;
+        left = false;
+        up = false;
+        down = false;
+        Debug.Log("reseted");
+    }
 }
