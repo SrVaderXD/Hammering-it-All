@@ -5,22 +5,16 @@ using Pathfinding;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] float speed;
-    [SerializeField] float nextWayPointDistance = -3f;
     Rigidbody2D rb;
     Touch touch;
     DetectTouch detectTouch;
     Transform target;
     Transform currentTarget;
     Path path;
-    int currentWayPoint = 0;
-    bool reachedEndOfPath = false;
     Seeker seeker;
+
+    AILerp ai;
     PlayerAnimation playerAnimation;
-    bool right = false;
-    bool left = false;
-    bool up = false;
-    bool down = false;
 
     void Start()
     {
@@ -28,25 +22,23 @@ public class PlayerMovement : MonoBehaviour
         detectTouch = FindObjectOfType<DetectTouch>();
         seeker = GetComponent<Seeker>();
         playerAnimation = FindObjectOfType<PlayerAnimation>();
+        
+        ai = GetComponent<AILerp>();
     }
     void OnPathComplete(Path p)
     {
         if (!p.error)
         {
             path = p;
-            currentWayPoint = 0;
         }
     }
     void Update()
     {
-        
+        SetDirections();
     }
     void FixedUpdate()
     {
         BeingTouched();
-        AStarMove();
-        SetDirections();
-
     }
 
     void BeingTouched()
@@ -63,38 +55,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 currentTarget = target;
                 FollowPath();
-                ResetDirection();
             }
-        }
-    }
-
-    void AStarMove()
-    {
-        if (path == null)
-            return;
-
-        if (currentWayPoint >= path.vectorPath.Count)
-        {
-            reachedEndOfPath = true;
-            target = null;
-            return;
-        }
-
-        else
-        {
-            reachedEndOfPath = false;
-        }
-
-        Vector2 direction = ((Vector2)path.vectorPath[currentWayPoint] - rb.position).normalized;
-        Vector2 velocity = direction * speed;
-
-        rb.velocity = velocity;
-
-        float distance = Vector2.Distance(rb.position, path.vectorPath[currentWayPoint]);
-
-        if (distance <= nextWayPointDistance)
-        {
-            currentWayPoint++;
         }
     }
 
@@ -106,36 +67,24 @@ public class PlayerMovement : MonoBehaviour
 
     void SetDirections()
     {
-        if (rb.velocity.x > 0f && !left)
+        if (ai.velocity.x > 0f && ai.remainingDistance > 1)
         {
             playerAnimation.Move("right");
-            right = true;
         }
-        else if (rb.velocity.x < 0f && !right)
+        else if (ai.velocity.x < 0f && ai.remainingDistance > 1)
         {
             playerAnimation.Move("left");
-            left = true;
-        }else if (rb.velocity.y > 0f && !true)
+        }else if (ai.velocity.y > 0f && ai.remainingDistance > 1)
         {
             playerAnimation.Move("up");
-            up = true;
         }
-        else if (rb.velocity.y < 0f && !true)
+        else if (ai.velocity.y < 0f && ai.remainingDistance > 1)
         {
             playerAnimation.Move("down");
-            down = true;
         }
         else
         {
             playerAnimation.Move("iddle");
         }
-    }
-    void ResetDirection()
-    {
-        right = false;
-        left = false;
-        up = false;
-        down = false;
-        Debug.Log("reseted");
     }
 }

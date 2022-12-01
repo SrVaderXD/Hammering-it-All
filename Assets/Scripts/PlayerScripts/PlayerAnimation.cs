@@ -6,14 +6,25 @@ public class PlayerAnimation : MonoBehaviour
 {
     bool facingRight = true;
     [SerializeField] Animator animator;
+    [SerializeField] MeltedIngotProcessor meltedIngotProcessor;
+    [SerializeField] PlayerInventory playerInventory;
+    Transform item;
+
     void Start()
     {
         animator = GetComponent<Animator>();
+        playerInventory = PlayerInventory.FindObjectOfType<PlayerInventory>();
+        
     }
 
     public void Hammering(bool state)
     {
         this.animator.SetBool("Hammering", state);
+        meltedIngotProcessor.GetComponent<Renderer>().enabled = false;
+        // item = this.transform.GetChild(0);
+        // SpriteRenderer ingotrender;
+        // ingotrender = item.GetComponent<SpriteRenderer>();
+        // ingotrender.enabled = false;
     }
     public void Move(string direction)
     {
@@ -75,6 +86,10 @@ public class PlayerAnimation : MonoBehaviour
         this.animator.SetBool("walkingUp", false);
         this.animator.SetBool("walkingDown", false);
         this.animator.SetBool("walkingSide", false);
+        // item = this.transform.GetChild(0);
+        // SpriteRenderer ingotrender;
+        // ingotrender = item.GetComponent<SpriteRenderer>();
+        // ingotrender.enabled = false;
     }
     void Flip()
     {

@@ -8,6 +8,8 @@ public class MeltedIngotProcessor : MonoBehaviour
     ItemsData bladeData;
     PlayerInventory playerInventory;
     PlayerAnimation playerAnimation;
+    Transform item;
+    
     void Start()
     {
         powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
@@ -22,6 +24,11 @@ public class MeltedIngotProcessor : MonoBehaviour
         {
             if (playerInventory.heldItem.GetIsMelted())
             {
+                item = playerInventory.transform.GetChild(0);
+                SpriteRenderer ingotrender;
+                ingotrender = item.GetComponent<SpriteRenderer>();
+                ingotrender.enabled = false;
+
                 playerAnimation.Hammering(true);
                 StartHammering();
             }
@@ -57,5 +64,12 @@ public class MeltedIngotProcessor : MonoBehaviour
             playerInventory.heldItem.GetItemProfit() * playerInventory.heldItem.GetItemQuality()
         );
         playerInventory.heldItem.SetIsMelted(false);
+
+        item = this.transform.GetChild(0);
+        SpriteRenderer ingotrender;
+        ingotrender = item.GetComponent<SpriteRenderer>();
+        ingotrender.enabled = true;
+        
+        this.GetComponent<Renderer>().enabled = true;
     }
 }

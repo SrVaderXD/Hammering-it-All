@@ -3,20 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class requestTimer : MonoBehaviour
+public class OrderTimer : MonoBehaviour
 {
     public GameObject timerPanel;
     public Slider timerBar;
 
-    // Start is called before the first frame update
     void Start()
     {
-        
+        //StartCoroutine(DestroyOrder());
     }
 
-    // Update is called once per frame
-    void Update()
+    IEnumerator DestroyOrder()
     {
-        
+        yield return new WaitForSeconds(3);
+        Destroy(this.gameObject);
     }
 }

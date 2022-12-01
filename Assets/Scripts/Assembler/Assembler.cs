@@ -64,9 +64,10 @@ public class Assembler : MonoBehaviour
         powerBarMiniGame.SetInMiniGame(true);
         powerBarMiniGame.StartMiniGame(1, "Assembler");
     }
+
     public void AssembleItems(float assembleQuality)
     {
-        string swordName = blade.GetItemName() + " " + hilt.GetItemName() + " " + "Sword";
+        string swordName = BladeNameToHash(blade.GetItemName()) + HiltNameToHash(hilt.GetItemName());
         float swordPrice = blade.GetItemProfit() + hilt.GetItemProfit();
         float newPrice = swordPrice - (swordPrice * (1 - assembleQuality));
         newPrice = Mathf.Round(newPrice);
@@ -104,5 +105,41 @@ public class Assembler : MonoBehaviour
     {
         DestroyHilt();
         DestroyBlade();
+    }
+
+    string BladeNameToHash(string bladeName)
+    {
+        switch (bladeName)
+        {
+            case "Bronze Blade":
+                return "1";
+
+            case "Iron Blade":
+                return "9";
+
+            case "Gold Blade":
+                return "5";
+
+            default:
+                return "";
+        }
+    }
+
+    string HiltNameToHash(string hiltName)
+    {
+        switch (hiltName)
+        {
+            case "Wood Hilt":
+                return "8";
+
+            case "Leather Hilt":
+                return "10";
+
+            case "Metal Hilt":
+                return "26";
+
+            default:
+                return "";
+        }
     }
 }
