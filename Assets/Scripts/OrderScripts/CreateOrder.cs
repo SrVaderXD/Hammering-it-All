@@ -15,9 +15,6 @@ public class CreateOrder : MonoBehaviour
     Inventory inventory;
     ItemsData itemsData;
 
-    //ADICIONA COMO FILHO NUM OBJETO VAZIO E DEPOIS NUM ARRAY
-    //VALIDA STRING DO NOME
-    //DELETA
     void Awake()
     {
         request = new OrderLists();

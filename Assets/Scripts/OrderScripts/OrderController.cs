@@ -38,7 +38,7 @@ public class OrderController : MonoBehaviour
     {
         for (int i = 0; i < 3; i++)
         {
-            yield return new WaitForSeconds(20);
+            yield return new WaitForSeconds(4);
             if (orders[i] == null)
             {
                 if (i == 0)
@@ -72,14 +72,50 @@ public class OrderController : MonoBehaviour
     {
         if (startChecking)
         {
-            
+            if (orders[0] == null)
+            {
+                startChecking = false;
+                StartCoroutine(MoveToFirstOrder());
+                StartCoroutine(FillOrder());
+            }
+
+            if (orders[1] == null)
+            {
+                startChecking = false;
+                StartCoroutine(MoveToSecondOrder());
+                StartCoroutine(FillOrder());
+            }
+
+            if (orders[2] == null)
+            {
+                startChecking = false;
+                StartCoroutine(FillOrder());
+            }
         }
     }
-}
 
-//primeiro verificar se a fila ta vazia
-//se tiver, adicionar no 0, 1 e 2 respectivamente (com delay)
-//senão:
-//  caso1: i0 vazio e o resto cheio -> i1 sobe para i0, i2 para i1 e adiciona um novo no i2(com delay)
-//  caso2: i1 vazio e o resto cheio -> i0 mantem, i2 sobe para i1 e adiciona um novo no i2(com delay)
-//  caso3: i2 vazio e o resto cheio -> mantem todos e adiciona novo no i2
+    IEnumerator MoveToFirstOrder()
+    {
+        yield return new WaitForSeconds(0.8f);
+        orders[1].anchoredPosition = new Vector2(2381, 1090);
+        orders[2].anchoredPosition = new Vector2(2381, 690);
+        orders[0] = orders[1];
+        orders[1] = orders[2];
+    }
+
+    IEnumerator MoveToSecondOrder()
+    {
+        yield return new WaitForSeconds(0.8f);
+        orders[2].anchoredPosition = new Vector2(2381, 690);
+        orders[1] = orders[2];
+    }
+
+    IEnumerator FillOrder()
+    {
+        yield return new WaitForSeconds(2.8f);
+        orders[2] = createOrder.CreateOrders(-800);
+        startChecking = true;
+        Transform child = orders[2].transform;
+        child.SetParent(this.transform);
+    }
+}
