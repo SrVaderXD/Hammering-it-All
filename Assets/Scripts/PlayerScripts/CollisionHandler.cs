@@ -99,7 +99,7 @@ public class CollisionHandler : MonoBehaviour
         else if (col.gameObject.CompareTag("DeliverPoint"))
         {
             deliverOrder = col.gameObject.transform.parent.GetComponent<DeliverOrder>();
-            deliverOrder.Deliver(playerInventory);
+            deliverOrder.Deliver();
         }
     }
 
