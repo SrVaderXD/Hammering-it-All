@@ -7,14 +7,17 @@ public class MiscProcessor : MonoBehaviour
     ItemsData hiltData;
     PowerBarMiniGame powerBarMiniGame;
     PlayerInventory playerInventory;
+    PlayerAnimation playerAnimation;
 
     void Start()
     {
         powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
         playerInventory = FindObjectOfType<PlayerInventory>();
         hiltData = FindObjectOfType<ItemsData>();
+        playerAnimation = FindObjectOfType<PlayerAnimation>();
     }
-    public void VaildateHeldItem(PlayerInventory playerInventory)
+
+    public void VaildateHeldItem()
     {
         if (playerInventory.heldItem != null && playerInventory.heldSword == null)
         {
@@ -37,6 +40,7 @@ public class MiscProcessor : MonoBehaviour
 
     void StartHammering(PlayerInventory playerInventory)
     {
+        playerAnimation.ActivateTableHammering();
         powerBarMiniGame.gameObject.SetActive(true);
         powerBarMiniGame.SetInMiniGame(true);
         powerBarMiniGame.StartMiniGame(playerInventory.heldItem.GetItemHardness(), "Smithing Table");
@@ -54,5 +58,6 @@ public class MiscProcessor : MonoBehaviour
             playerInventory.heldItem.GetItemProfit() * playerInventory.heldItem.GetItemQuality()
         );
         playerInventory.heldItem.SetIsMelted(false);
+        playerAnimation.DeactivateTableHammering();
     }
 }

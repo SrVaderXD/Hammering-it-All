@@ -19,7 +19,6 @@ public class PowerBarMiniGame : MonoBehaviour
     MeltedIngotProcessor meltedIngotProcessor;
     MiscProcessor miscProcessor;
     Assembler assembler;
-    PlayerAnimation playerAnimation;
 
     void Start()
     {
@@ -28,7 +27,6 @@ public class PowerBarMiniGame : MonoBehaviour
         meltedIngotProcessor = FindObjectOfType<MeltedIngotProcessor>();
         miscProcessor = FindObjectOfType<MiscProcessor>();
         assembler = FindObjectOfType<Assembler>();
-        playerAnimation = FindObjectOfType<PlayerAnimation>();
     }
 
     //GETTERS
@@ -107,7 +105,6 @@ public class PowerBarMiniGame : MonoBehaviour
         {
             miniGameCanvas.SetActive(false);
             SetInMiniGame(false);
-            playerAnimation.Hammering(false);
             if (placeToStartMiniGame == "Anvil")
                 meltedIngotProcessor.CreateBlade(AverageQuality());
 

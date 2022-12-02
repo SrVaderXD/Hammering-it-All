@@ -6,7 +6,6 @@ public class PlayerAnimation : MonoBehaviour
 {
     bool facingRight = true;
     [SerializeField] Animator animator;
-    [SerializeField] MeltedIngotProcessor meltedIngotProcessor;
     [SerializeField] PlayerInventory playerInventory;
     Transform item;
 
@@ -14,18 +13,30 @@ public class PlayerAnimation : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         playerInventory = PlayerInventory.FindObjectOfType<PlayerInventory>();
-        
     }
 
-    public void Hammering(bool state)
+    public void ActivateHammering()
     {
-        this.animator.SetBool("Hammering", state);
-        meltedIngotProcessor.GetComponent<Renderer>().enabled = false;
-        // item = this.transform.GetChild(0);
-        // SpriteRenderer ingotrender;
-        // ingotrender = item.GetComponent<SpriteRenderer>();
-        // ingotrender.enabled = false;
+        this.animator.SetBool("Hammering", true);
     }
+
+    public void DeactivateHammering()
+    {
+        this.animator.SetBool("Hammering", false);
+        Iddle();
+    }
+
+    public void ActivateTableHammering()
+ {
+        this.animator.SetBool("TableHammering", true);
+    }
+
+    public void DeactivateTableHammering()
+    {
+        this.animator.SetBool("TableHammering", false);
+        Iddle();
+    }
+
     public void Move(string direction)
     {
         switch (direction)
@@ -61,6 +72,7 @@ public class PlayerAnimation : MonoBehaviour
         this.animator.SetBool("walkingDown", true);
         this.animator.SetBool("walkingSide", false);
     }
+
     void MoveRight()
     {
         this.animator.SetBool("walkingUp", false);
@@ -71,6 +83,7 @@ public class PlayerAnimation : MonoBehaviour
             Flip();
         }
     }
+
     void MoveLeft()
     {
         this.animator.SetBool("walkingUp", false);
@@ -81,16 +94,14 @@ public class PlayerAnimation : MonoBehaviour
             Flip();
         }
     }
+
     void Iddle()
     {
         this.animator.SetBool("walkingUp", false);
         this.animator.SetBool("walkingDown", false);
         this.animator.SetBool("walkingSide", false);
-        // item = this.transform.GetChild(0);
-        // SpriteRenderer ingotrender;
-        // ingotrender = item.GetComponent<SpriteRenderer>();
-        // ingotrender.enabled = false;
     }
+
     void Flip()
     {
         Vector3 currentScale = this.transform.localScale;

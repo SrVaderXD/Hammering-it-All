@@ -153,7 +153,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 9
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &53145832
 MonoBehaviour:
@@ -994,7 +994,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 8
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &475957108
 PrefabInstance:
@@ -1141,7 +1141,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &519420033
 MonoBehaviour:
@@ -1189,7 +1189,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &599102341
 MonoBehaviour:
@@ -1292,7 +1292,7 @@ Transform:
   - {fileID: 384989952}
   - {fileID: 1468826993}
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &772283967 stripped
 Transform:
@@ -3485,7 +3485,7 @@ Transform:
   - {fileID: 1517461574}
   - {fileID: 2074467925}
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &947947807
 GameObject:
@@ -3532,7 +3532,7 @@ Transform:
   - {fileID: 172584970}
   - {fileID: 1127310253}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &951821934
 GameObject:
@@ -3566,7 +3566,7 @@ Transform:
   - {fileID: 266492194}
   - {fileID: 1585469896}
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &953599613
 GameObject:
@@ -4441,7 +4441,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 7
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1133985050
 MonoBehaviour:
@@ -5431,17 +5431,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7716241690759381395, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}
   m_PrefabInstance: {fileID: 6975499569561901282}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &853549819617433970 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 853549819617433973, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}
-  m_PrefabInstance: {fileID: 6975499569561901282}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97a86e028076c4620ab53e0c7b34eea3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &853549819626524834
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5687,13 +5676,9 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 657441465, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
-      propertyPath: meltedIngotProcessor
-      value: 
-      objectReference: {fileID: 853549819617433970}
     - target: {fileID: 3493561900397772381, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3493561900397772381, guid: 2a3bd262a901147a39f4f5bdb4bf7f29, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5939,7 +5924,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7716241690759381395, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.55
+      value: -3.42
       objectReference: {fileID: 0}
     - target: {fileID: 7716241690759381395, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5972,18 +5957,6 @@ PrefabInstance:
     - target: {fileID: 7716241690759381395, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7716241690759381397, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}
-      propertyPath: m_SortingLayer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7716241690759381397, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}
-      propertyPath: m_SortingOrder
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7716241690759381397, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -194768507
       objectReference: {fileID: 0}
     - target: {fileID: 7716241690880322141, guid: 97202a25d16e94d0ba9857e0c1e03294, type: 3}
       propertyPath: m_Name

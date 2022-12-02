@@ -9,7 +9,7 @@ public class MeltedIngotProcessor : MonoBehaviour
     PlayerInventory playerInventory;
     PlayerAnimation playerAnimation;
     Transform item;
-    
+
     void Start()
     {
         powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
@@ -24,12 +24,6 @@ public class MeltedIngotProcessor : MonoBehaviour
         {
             if (playerInventory.heldItem.GetIsMelted())
             {
-                item = playerInventory.transform.GetChild(0);
-                SpriteRenderer ingotrender;
-                ingotrender = item.GetComponent<SpriteRenderer>();
-                ingotrender.enabled = false;
-
-                playerAnimation.Hammering(true);
                 StartHammering();
             }
 
@@ -47,9 +41,11 @@ public class MeltedIngotProcessor : MonoBehaviour
 
     void StartHammering()
     {
+        playerAnimation.ActivateHammering();
         powerBarMiniGame.gameObject.SetActive(true);
         powerBarMiniGame.SetInMiniGame(true);
         powerBarMiniGame.StartMiniGame(playerInventory.heldItem.GetItemHardness(), "Anvil");
+        DisableSprites();
     }
 
     public void CreateBlade(float averageQuality)
@@ -64,12 +60,19 @@ public class MeltedIngotProcessor : MonoBehaviour
             playerInventory.heldItem.GetItemProfit() * playerInventory.heldItem.GetItemQuality()
         );
         playerInventory.heldItem.SetIsMelted(false);
+        playerAnimation.DeactivateHammering();
+        ActivateSprites();
+    }
 
-        item = this.transform.GetChild(0);
-        SpriteRenderer ingotrender;
-        ingotrender = item.GetComponent<SpriteRenderer>();
-        ingotrender.enabled = true;
-        
-        this.GetComponent<Renderer>().enabled = true;
+    void DisableSprites()
+    {
+        SpriteRenderer spriteRenderer = this.GetComponent<SpriteRenderer>();
+        spriteRenderer.enabled = false;
+    }
+
+    void ActivateSprites()
+    {
+        SpriteRenderer spriteRenderer = this.GetComponent<SpriteRenderer>();
+        spriteRenderer.enabled = true;
     }
 }
