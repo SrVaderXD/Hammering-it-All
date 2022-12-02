@@ -12,6 +12,7 @@ public class CollisionHandler : MonoBehaviour
     MiscChestMockedInventory miscChestMockedInventory;
     Assembler assembler;
     DeliverOrder deliverOrder;
+    TrashScript trashScript;
     bool furnace1StillColliding;
     bool furnace2StillColliding;
     bool assemblerStillColliding;
@@ -100,6 +101,12 @@ public class CollisionHandler : MonoBehaviour
         {
             deliverOrder = col.gameObject.transform.parent.GetComponent<DeliverOrder>();
             deliverOrder.Deliver();
+        }
+
+        else if (col.gameObject.CompareTag("Trash"))
+        {
+            trashScript = col.gameObject.transform.parent.GetComponent<TrashScript>();
+            trashScript.DestroyEverything();
         }
     }
 

@@ -105,6 +105,11 @@ public class DetectTouch : MonoBehaviour
                 return GameObject.Find("DeliverPoint").transform.Find("Waypoint");
             }
 
+            else if (raycastHit.collider.CompareTag("Trash"))
+            {
+                return GameObject.Find("Trash").transform.Find("Waypoint");
+            }
+
             else
                 return null;
         }

@@ -16,6 +16,7 @@ TagManager:
   - WoodChest
   - LeatherChest
   - MetalChest
+  - Trash
   layers:
   - Default
   - TransparentFX
