@@ -13,9 +13,11 @@ public class Inventory : MonoBehaviour
    [SerializeField] ItemSO woodMisc;
    [SerializeField] ItemSO leatherMisc;
    [SerializeField] ItemSO metalMisc;
+   [SerializeField] CoinsEarned coinsEarned;
    
    //private ItemAssets itemAssets;
    private void Awake() {
+      coinsEarned = FindObjectOfType<CoinsEarned>();
       itemList = new List<ItemSO>();
       
       AddItem(bronzeIngot);
@@ -60,6 +62,7 @@ public class Inventory : MonoBehaviour
    public void AddExpenses(float cost)
    {
       this.shopExpanses += cost;
+      coinsEarned.SetCoinsSpent(cost);
       Debug.Log("Gastos: " + this.shopExpanses);
    }
 
