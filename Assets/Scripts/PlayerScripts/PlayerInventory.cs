@@ -31,6 +31,7 @@ public class PlayerInventory : MonoBehaviour
             heldItem.SetItemHardness(storageInventory[itemIndex].hardness);
             heldItem.SetIsMelted(storageInventory[itemIndex].isMelted);
             heldItem.SetItemQuality(storageInventory[itemIndex].quality);
+            heldItem.SetItemMeltingTime(storageInventory[itemIndex].meltingTime);
             heldItem.ChangeSprite();
 
             inventory.AddExpenses(heldItem.GetItemCost());

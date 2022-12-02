@@ -13,6 +13,7 @@ public class Item : MonoBehaviour
     [SerializeField] int hardness;
     [SerializeField] bool isMelted;
     [SerializeField] float quality;
+    [SerializeField] float meltingTime;
 
     public enum ItemType
     {
@@ -84,6 +85,11 @@ public class Item : MonoBehaviour
         return quality;
     }
 
+    public float GetItemMeltingTime()
+    {
+        return meltingTime;
+    }
+
     //SETTERS
     public void SetItemName(string itemName)
     {
@@ -123,6 +129,11 @@ public class Item : MonoBehaviour
     public void SetItemQuality(float quality)
     {
         this.quality = quality;
+    }
+
+    public void SetItemMeltingTime(float meltingTime)
+    {
+        this.meltingTime = meltingTime;
     }
 
     public void ChangeSprite()

@@ -13,4 +13,5 @@ public class ItemSO : ScriptableObject
     public int hardness;
     public bool isMelted;
     public float quality;
+    public float meltingTime;
 }

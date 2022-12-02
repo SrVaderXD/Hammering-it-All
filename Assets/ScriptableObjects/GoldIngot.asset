@@ -20,3 +20,4 @@ MonoBehaviour:
   hardness: 2
   isMelted: 0
   quality: 0
+  meltingTime: 10

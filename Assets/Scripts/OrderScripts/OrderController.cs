@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class OrderController : MonoBehaviour
 {
-    [SerializeField] RectTransform[] orders;
+    public RectTransform[] orders;
     CreateOrder createOrder;
+    bool startChecking = false;
 
     void Start()
     {
@@ -13,26 +14,31 @@ public class OrderController : MonoBehaviour
         StartCoroutine(AddOrderToQueue());
     }
 
-    // bool CheckEmptyQueue()
-    // {
-    //     int count = 0;
-    //     for (int i = 0; i < 3; i++)
-    //     {
-    //         if (orders[i] == null)
-    //             count++;
-    //     }
+    void Update()
+    {
+        ManageQueue();
+    }
 
-    //     if (count == 3)
-    //         return true;
-            
-    //     return false;
-    // }
+    bool CheckEmptyQueue()
+    {
+        int count = 0;
+        for (int i = 0; i < 3; i++)
+        {
+            if (orders[i] == null)
+                count++;
+        }
+
+        if (count == 3)
+            return true;
+
+        return false;
+    }
 
     IEnumerator AddOrderToQueue()
     {
         for (int i = 0; i < 3; i++)
         {
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSeconds(6);
             if (orders[i] == null)
             {
                 if (i == 0)
@@ -48,6 +54,7 @@ public class OrderController : MonoBehaviour
                 if (i == 2)
                 {
                     orders[i] = createOrder.CreateOrders(-800);
+                    startChecking = true;
                 }
 
                 Transform child = orders[i].transform;
@@ -55,11 +62,60 @@ public class OrderController : MonoBehaviour
             }
         }
     }
-}
+    public void RemoveOrderFromQueue(int index)
+    {
+        orders[index] = null;
+        Destroy(transform.GetChild(index).gameObject);
+    }
 
-//primeiro verificar se a fila ta vazia
-//se tiver, adicionar no 0, 1 e 2 respectivamente (com delay)
-//senão:
-//  caso1: i0 vazio e o resto cheio -> i1 sobe para i0, i2 para i1 e adiciona um novo no i2(com delay)
-//  caso2: i1 vazio e o resto cheio -> i0 mantem, i2 sobe para i1 e adiciona um novo no i2(com delay)
-//  caso3: i2 vazio e o resto cheio -> mantem todos e adiciona novo no i2
+    void ManageQueue()
+    {
+        if (startChecking)
+        {
+            if (orders[0] == null)
+            {
+                startChecking = false;
+                StartCoroutine(MoveToFirstOrder());
+                StartCoroutine(FillOrder());
+            }
+
+            if (orders[1] == null)
+            {
+                startChecking = false;
+                StartCoroutine(MoveToSecondOrder());
+                StartCoroutine(FillOrder());
+            }
+
+            if (orders[2] == null)
+            {
+                startChecking = false;
+                StartCoroutine(FillOrder());
+            }
+        }
+    }
+
+    IEnumerator MoveToFirstOrder()
+    {
+        yield return new WaitForSeconds(0.8f);
+        orders[1].anchoredPosition = new Vector2(2381, 1090);
+        orders[2].anchoredPosition = new Vector2(2381, 690);
+        orders[0] = orders[1];
+        orders[1] = orders[2];
+    }
+
+    IEnumerator MoveToSecondOrder()
+    {
+        yield return new WaitForSeconds(0.8f);
+        orders[2].anchoredPosition = new Vector2(2381, 690);
+        orders[1] = orders[2];
+    }
+
+    IEnumerator FillOrder()
+    {
+        yield return new WaitForSeconds(3.8f);
+        orders[2] = createOrder.CreateOrders(-800);
+        startChecking = true;
+        Transform child = orders[2].transform;
+        child.SetParent(this.transform);
+    }
+}
