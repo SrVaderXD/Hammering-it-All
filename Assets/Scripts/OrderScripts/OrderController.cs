@@ -38,7 +38,7 @@ public class OrderController : MonoBehaviour
     {
         for (int i = 0; i < 3; i++)
         {
-            yield return new WaitForSeconds(4);
+            yield return new WaitForSeconds(6);
             if (orders[i] == null)
             {
                 if (i == 0)
@@ -112,7 +112,7 @@ public class OrderController : MonoBehaviour
 
     IEnumerator FillOrder()
     {
-        yield return new WaitForSeconds(2.8f);
+        yield return new WaitForSeconds(3.8f);
         orders[2] = createOrder.CreateOrders(-800);
         startChecking = true;
         Transform child = orders[2].transform;

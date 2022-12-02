@@ -91,7 +91,7 @@ public class IngotProcessor : MonoBehaviour
         child.transform.parent = this.transform;
         child.localPosition = Vector3.zero;
         ChangeOrderInLayer("Back");
-        StartCoroutine(WaitMeltTiming());
+        StartCoroutine(WaitMeltTiming(inFurnace.GetItemMeltingTime()));
     }
 
     void MeltIngot()
@@ -119,9 +119,9 @@ public class IngotProcessor : MonoBehaviour
         child.transform.localPosition = new Vector3(0f, -0.07f, 0);
     }
 
-    IEnumerator WaitMeltTiming()
+    IEnumerator WaitMeltTiming(float meltingTime)
     {
-        yield return new WaitForSeconds(4);
+        yield return new WaitForSeconds(meltingTime);
         MeltIngot();
     }
 
