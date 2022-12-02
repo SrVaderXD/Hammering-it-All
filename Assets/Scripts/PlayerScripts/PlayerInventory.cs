@@ -36,11 +36,6 @@ public class PlayerInventory : MonoBehaviour
 
             inventory.AddExpenses(heldItem.GetItemCost());
         }
-        else
-        {
-            inventory.RemoveExpenses(heldItem.GetItemCost());
-            DestroyChildren();
-        }
     }
 
     public void PickItemFromFurnace(IngotProcessor ingotProcessor)
