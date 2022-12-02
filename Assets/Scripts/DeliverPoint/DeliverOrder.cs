@@ -6,11 +6,13 @@ public class DeliverOrder : MonoBehaviour
 {
     PlayerInventory playerInventory;
     OrderController orderController;
+    CoinsEarned coinsEarned;
 
     void Start()
     {
         playerInventory = FindObjectOfType<PlayerInventory>();
         orderController = FindObjectOfType<OrderController>();
+        coinsEarned = FindObjectOfType<CoinsEarned>();
     }
 
     public void Deliver()
@@ -19,8 +21,8 @@ public class DeliverOrder : MonoBehaviour
         {
             if (CheckHash())
             {
-                //TODO: somar e salvar esse valor em algum lugar
                 float moneyGained = playerInventory.heldSword.GetSwordPrice();
+                coinsEarned.SetCoinsEarned(moneyGained);
                 playerInventory.DestroyChildren();
                 playerInventory.heldSword = null;
             }
@@ -55,7 +57,3 @@ public class DeliverOrder : MonoBehaviour
     }
 
 }
-
-//checar hash, se for igual:
-//entrega
-//apaga na fila
