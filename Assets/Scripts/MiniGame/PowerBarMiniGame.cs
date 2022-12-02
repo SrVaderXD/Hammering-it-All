@@ -105,7 +105,6 @@ public class PowerBarMiniGame : MonoBehaviour
         {
             miniGameCanvas.SetActive(false);
             SetInMiniGame(false);
-
             if (placeToStartMiniGame == "Anvil")
                 meltedIngotProcessor.CreateBlade(AverageQuality());
 

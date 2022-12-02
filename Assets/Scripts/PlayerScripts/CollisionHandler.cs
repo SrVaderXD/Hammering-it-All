@@ -51,7 +51,7 @@ public class CollisionHandler : MonoBehaviour
         else if (col.gameObject.CompareTag("SmithingTable"))
         {
             miscProcessor = col.gameObject.transform.parent.GetComponent<MiscProcessor>();
-            miscProcessor.VaildateHeldItem(playerInventory);
+            miscProcessor.VaildateHeldItem();
         }
 
         else if (col.gameObject.CompareTag("BronzePile"))

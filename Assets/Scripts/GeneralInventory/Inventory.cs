@@ -15,11 +15,6 @@ public class Inventory : MonoBehaviour
    [SerializeField] ItemSO metalMisc;
    
    //private ItemAssets itemAssets;
-   public Inventory() 
-   {
-      
-   }
-
    private void Awake() {
       itemList = new List<ItemSO>();
       

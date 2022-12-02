@@ -7,11 +7,14 @@ public class MeltedIngotProcessor : MonoBehaviour
     PowerBarMiniGame powerBarMiniGame;
     ItemsData bladeData;
     PlayerInventory playerInventory;
+    PlayerAnimation playerAnimation;
+    Transform item;
 
     void Start()
     {
         powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
         playerInventory = FindObjectOfType<PlayerInventory>();
+        playerAnimation = FindObjectOfType<PlayerAnimation>();
         bladeData = FindObjectOfType<ItemsData>();
     }
 
@@ -38,9 +41,11 @@ public class MeltedIngotProcessor : MonoBehaviour
 
     void StartHammering()
     {
+        playerAnimation.ActivateHammering();
         powerBarMiniGame.gameObject.SetActive(true);
         powerBarMiniGame.SetInMiniGame(true);
         powerBarMiniGame.StartMiniGame(playerInventory.heldItem.GetItemHardness(), "Anvil");
+        DisableSprites();
     }
 
     public void CreateBlade(float averageQuality)
@@ -55,5 +60,19 @@ public class MeltedIngotProcessor : MonoBehaviour
             playerInventory.heldItem.GetItemProfit() * playerInventory.heldItem.GetItemQuality()
         );
         playerInventory.heldItem.SetIsMelted(false);
+        playerAnimation.DeactivateHammering();
+        ActivateSprites();
+    }
+
+    void DisableSprites()
+    {
+        SpriteRenderer spriteRenderer = this.GetComponent<SpriteRenderer>();
+        spriteRenderer.enabled = false;
+    }
+
+    void ActivateSprites()
+    {
+        SpriteRenderer spriteRenderer = this.GetComponent<SpriteRenderer>();
+        spriteRenderer.enabled = true;
     }
 }

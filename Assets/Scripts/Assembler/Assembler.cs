@@ -8,11 +8,13 @@ public class Assembler : MonoBehaviour
     Item hilt;
     PowerBarMiniGame powerBarMiniGame;
     PlayerInventory playerInventory;
+    PlayerAnimation playerAnimation;
 
     void Start()
     {
         powerBarMiniGame = FindObjectOfType<PowerBarMiniGame>();
         playerInventory = FindObjectOfType<PlayerInventory>();
+        playerAnimation = FindObjectOfType<PlayerAnimation>();
     }
 
     public void ValidateHeldItem()
@@ -60,6 +62,7 @@ public class Assembler : MonoBehaviour
 
     public void StartHammering()
     {
+        playerAnimation.ActivateTableHammering();
         powerBarMiniGame.gameObject.SetActive(true);
         powerBarMiniGame.SetInMiniGame(true);
         powerBarMiniGame.StartMiniGame(1, "Assembler");
@@ -75,6 +78,7 @@ public class Assembler : MonoBehaviour
         Sprite hiltSprite = hilt.GetItemSprite();
         playerInventory.PickSword(swordName, newPrice, hiltSprite, bladeSprite);
         CleanTable();
+        playerAnimation.DeactivateTableHammering();
     }
 
     public bool CheckIfTableIsFull()
