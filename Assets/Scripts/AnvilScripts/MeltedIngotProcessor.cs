@@ -68,11 +68,13 @@ public class MeltedIngotProcessor : MonoBehaviour
     {
         SpriteRenderer spriteRenderer = this.GetComponent<SpriteRenderer>();
         spriteRenderer.enabled = false;
+        playerInventory.DisableIngotSprite();
     }
 
     void ActivateSprites()
     {
         SpriteRenderer spriteRenderer = this.GetComponent<SpriteRenderer>();
         spriteRenderer.enabled = true;
+        playerInventory.ActivateIngotSprite();
     }
 }

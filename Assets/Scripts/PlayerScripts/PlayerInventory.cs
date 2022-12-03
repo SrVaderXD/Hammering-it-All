@@ -82,4 +82,16 @@ public class PlayerInventory : MonoBehaviour
         heldItem = null;
         heldSword = null;
     }
+
+    public void DisableIngotSprite()
+    {
+        SpriteRenderer spriteRenderer = this.transform.GetChild(0).GetComponent<SpriteRenderer>();
+        spriteRenderer.enabled = false;
+    }
+
+    public void ActivateIngotSprite()
+    {
+        SpriteRenderer spriteRenderer = this.transform.GetChild(0).GetComponent<SpriteRenderer>();
+        spriteRenderer.enabled = true;
+    }
 }
